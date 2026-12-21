@@ -11,7 +11,7 @@ import (
 	"gorm.io/gorm/clause"
 )
 
-func Search(db *gorm.DB, query string, user *models.User, limitMedia *int, limitAlbums *int, offsetMedia *int, offsetAlbums *int) (*models.SearchResult, error) {
+func Search(db *gorm.DB, query string, user *models.User, limitMedia *int, limitAlbums *int, offsetMedia *int, offsetAlbums *int, albumID *int) (*models.SearchResult, error) {
 	limitMediaInternal := 10
 	limitAlbumsInternal := 10
 	offsetMediaInternal := 0
@@ -46,6 +46,15 @@ func Search(db *gorm.DB, query string, user *models.User, limitMedia *int, limit
 	}
 	if len(accessibleIDs) == 0 {
 		return &result, nil
+	}
+	if albumID != nil {
+		accessibleIDs, err = scopedAccessibleAlbumIDs(db, accessibleIDs, *albumID)
+		if err != nil {
+			return nil, err
+		}
+		if len(accessibleIDs) == 0 {
+			return &result, nil
+		}
 	}
 
 	media := []*models.Media{}
@@ -83,6 +92,28 @@ func Search(db *gorm.DB, query string, user *models.User, limitMedia *int, limit
 	result.Media = media
 	result.Albums = albums
 	return &result, nil
+}
+
+func scopedAccessibleAlbumIDs(db *gorm.DB, accessibleIDs []int, albumID int) ([]int, error) {
+	accessible := make(map[int]struct{}, len(accessibleIDs))
+	for _, id := range accessibleIDs {
+		accessible[id] = struct{}{}
+	}
+	if _, ok := accessible[albumID]; !ok {
+		return []int{}, nil
+	}
+
+	children, err := models.GetChildrenFromAlbums(db, nil, []int{albumID})
+	if err != nil {
+		return nil, errors.Wrapf(err, "getting album descendants for search")
+	}
+	scopedIDs := make([]int, 0, len(children))
+	for _, child := range children {
+		if _, ok := accessible[child.ID]; ok {
+			scopedIDs = append(scopedIDs, child.ID)
+		}
+	}
+	return scopedIDs, nil
 }
 
 const (

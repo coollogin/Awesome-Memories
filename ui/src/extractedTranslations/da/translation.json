@@ -301,7 +301,9 @@
   },
   "search_page": {
     "empty_query": "Indtast en søgeforespørgsel",
-    "title": "Søgeresultater"
+    "title": "Søgeresultater",
+    "scoped_hint": "Søger i dette album og dets underalbum",
+    "search_everywhere": "Søg overalt"
   },
   "settings": {
     "account": {

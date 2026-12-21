@@ -9,5 +9,13 @@ type SearchResult {
 
 extend type Query {
   "Perform a search query on the contents of the media library"
-  search(query: String!, limitMedia: Int, limitAlbums: Int, offsetMedia: Int, offsetAlbums: Int): SearchResult!
+  search(
+    query: String!
+    limitMedia: Int
+    limitAlbums: Int
+    offsetMedia: Int
+    offsetAlbums: Int
+    "Limit results to this album and its subalbums. Omit for a global search; an unknown or inaccessible album returns no results."
+    albumId: Int
+  ): SearchResult!
 }

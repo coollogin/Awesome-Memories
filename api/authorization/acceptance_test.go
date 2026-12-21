@@ -329,7 +329,7 @@ func TestAcceptanceClosedAlbumHiddenEverywhere(t *testing.T) {
 	timeline, err := actions.MyTimeline(db, closed, nil, nil, nil)
 	require.NoError(t, err)
 	require.Empty(t, timeline)
-	searchResult, err := actions.Search(db, "accept", closed, nil, nil, nil, nil)
+	searchResult, err := actions.Search(db, "accept", closed, nil, nil, nil, nil, nil)
 	require.NoError(t, err)
 	require.Empty(t, searchResult.Albums)
 	require.Empty(t, searchResult.Media)

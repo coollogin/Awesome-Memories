@@ -75,16 +75,16 @@ func TestClosedAlbumHiddenFromListsAndSearch(t *testing.T) {
 	require.NoError(t, err)
 	require.ElementsMatch(t, []int{rootMedia.ID}, mediaIDs(bobMedia))
 
-	bobSearch, err := actions.Search(db, "photo", bob, nil, nil, nil, nil)
+	bobSearch, err := actions.Search(db, "photo", bob, nil, nil, nil, nil, nil)
 	require.NoError(t, err)
 	require.ElementsMatch(t, []int{rootMedia.ID}, mediaIDs(bobSearch.Media))
 	require.Empty(t, bobSearch.Albums)
 
-	aliceSearch, err := actions.Search(db, "photo", alice, nil, nil, nil, nil)
+	aliceSearch, err := actions.Search(db, "photo", alice, nil, nil, nil, nil, nil)
 	require.NoError(t, err)
 	require.ElementsMatch(t, []int{rootMedia.ID, childMedia.ID}, mediaIDs(aliceSearch.Media))
 
-	adminSearch, err := actions.Search(db, "photo", admin, nil, nil, nil, nil)
+	adminSearch, err := actions.Search(db, "photo", admin, nil, nil, nil, nil, nil)
 	require.NoError(t, err)
 	require.ElementsMatch(t, []int{rootMedia.ID, childMedia.ID}, mediaIDs(adminSearch.Media))
 
@@ -97,23 +97,23 @@ func TestClosedAlbumHiddenFromListsAndSearch(t *testing.T) {
 		MediaID: childMedia.ID, Lang: "x-default", Text: "metachilddescription", Position: 0, Origin: "embedded_xmp", ObservedAt: now,
 	}).Error)
 
-	bobRootMetaSearch, err := actions.Search(db, "metaroottoken", bob, nil, nil, nil, nil)
+	bobRootMetaSearch, err := actions.Search(db, "metaroottoken", bob, nil, nil, nil, nil, nil)
 	require.NoError(t, err)
 	require.ElementsMatch(t, []int{rootMedia.ID}, mediaIDs(bobRootMetaSearch.Media))
 
-	bobChildMetaSearch, err := actions.Search(db, "metachildtoken", bob, nil, nil, nil, nil)
+	bobChildMetaSearch, err := actions.Search(db, "metachildtoken", bob, nil, nil, nil, nil, nil)
 	require.NoError(t, err)
 	require.Empty(t, bobChildMetaSearch.Media)
 
-	bobChildDescSearch, err := actions.Search(db, "metachilddescription", bob, nil, nil, nil, nil)
+	bobChildDescSearch, err := actions.Search(db, "metachilddescription", bob, nil, nil, nil, nil, nil)
 	require.NoError(t, err)
 	require.Empty(t, bobChildDescSearch.Media)
 
-	adminChildMetaSearch, err := actions.Search(db, "metachildtoken", admin, nil, nil, nil, nil)
+	adminChildMetaSearch, err := actions.Search(db, "metachildtoken", admin, nil, nil, nil, nil, nil)
 	require.NoError(t, err)
 	require.ElementsMatch(t, []int{childMedia.ID}, mediaIDs(adminChildMetaSearch.Media))
 
-	adminChildDescSearch, err := actions.Search(db, "metachilddescription", admin, nil, nil, nil, nil)
+	adminChildDescSearch, err := actions.Search(db, "metachilddescription", admin, nil, nil, nil, nil, nil)
 	require.NoError(t, err)
 	require.ElementsMatch(t, []int{childMedia.ID}, mediaIDs(adminChildDescSearch.Media))
 
@@ -169,7 +169,7 @@ func TestDenyOnChildOverridesLegacyParent(t *testing.T) {
 	require.ElementsMatch(t, []int{rootMedia.ID, grandchildMedia.ID}, mediaIDs(media))
 	require.NotContains(t, mediaIDs(media), childMedia.ID)
 
-	search, err := actions.Search(db, "photo", alice, nil, nil, nil, nil)
+	search, err := actions.Search(db, "photo", alice, nil, nil, nil, nil, nil)
 	require.NoError(t, err)
 	require.ElementsMatch(t, []int{grandchildMedia.ID}, mediaIDs(search.Media))
 
@@ -188,7 +188,7 @@ func TestDenyOnChildOverridesLegacyParent(t *testing.T) {
 	require.NoError(t, err)
 	require.Empty(t, path)
 
-	bobSearch, err := actions.Search(db, "photo", bob, nil, nil, nil, nil)
+	bobSearch, err := actions.Search(db, "photo", bob, nil, nil, nil, nil, nil)
 	require.NoError(t, err)
 	require.Empty(t, bobSearch.Albums)
 	require.Empty(t, bobSearch.Media)

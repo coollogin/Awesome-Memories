@@ -85,4 +85,5 @@ export interface searchQuery {
 
 export interface searchQueryVariables {
   query: string;
+  albumId?: number | null;
 }

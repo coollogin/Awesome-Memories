@@ -1,21 +1,22 @@
 import React, { useState, useRef, useEffect } from 'react'
 import styled from 'styled-components'
 import { useLazyQuery, gql } from '@apollo/client'
-import { debounce, DebouncedFn } from '../../helpers/utils'
+import { debounce, DebouncedFn, parseSearchAlbumId } from '../../helpers/utils'
 import { ProtectedImage } from '../photoGallery/ProtectedMedia'
-import { NavLink, useNavigate, useLocation } from 'react-router-dom'
+import { matchPath, NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { TextField } from '../../primitives/form/Input'
 import {
   searchQuery,
   searchQuery_search_albums,
   searchQuery_search_media,
+  searchQueryVariables,
 } from './__generated__/searchQuery'
 import classNames from 'classnames'
 
 export const SEARCH_QUERY = gql`
-  query searchQuery($query: String!) {
-    search(query: $query) {
+  query searchQuery($query: String!, $albumId: Int) {
+    search(query: $query, albumId: $albumId) {
       query
       albums {
         id
@@ -47,7 +48,14 @@ const SearchWrapper = styled.div.attrs({
 const SearchBar = () => {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const [fetchSearches, fetchResult] = useLazyQuery<searchQuery>(SEARCH_QUERY)
+  const location = useLocation()
+  const albumId = parseSearchAlbumId(
+    matchPath('/album/:id', location.pathname)?.params.id
+  )
+  const [fetchSearches, fetchResult] = useLazyQuery<
+    searchQuery,
+    searchQueryVariables
+  >(SEARCH_QUERY)
   const [query, setQuery] = useState('')
   const [fetched, setFetched] = useState(false)
   const [expanded, setExpanded] = useState(false)
@@ -58,7 +66,9 @@ const SearchBar = () => {
   const debouncedFetch = useRef<null | DebouncedFn<QueryFn>>(null)
   useEffect(() => {
     debouncedFetch.current = debounce<QueryFn>(query => {
-      fetchSearches({ variables: { query } })
+      fetchSearches({
+        variables: albumId !== null ? { query, albumId } : { query },
+      })
       setFetched(true)
       setExpanded(true)
     }, 250)
@@ -66,7 +76,7 @@ const SearchBar = () => {
     return () => {
       debouncedFetch.current?.cancel()
     }
-  }, [])
+  }, [albumId])
 
   const fetchEvent = (e: React.ChangeEvent<HTMLInputElement>) => {
     e.persist()
@@ -79,7 +89,6 @@ const SearchBar = () => {
     }
   }
 
-  const location = useLocation()
   useEffect(() => {
     setExpanded(false)
     setQuery('')
@@ -112,8 +121,10 @@ const SearchBar = () => {
 
     const selectedLink =
       selectedItem !== null ? resultLinks[selectedItem] : undefined
-    const destination =
-      selectedLink ?? `/search?q=${encodeURIComponent(trimmedQuery)}`
+    const scopedSearch = `/search?q=${encodeURIComponent(trimmedQuery)}${
+      albumId !== null ? `&albumId=${albumId}` : ''
+    }`
+    const destination = selectedLink ?? scopedSearch
 
     setExpanded(false)
     inputEl.current?.blur()

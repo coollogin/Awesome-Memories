@@ -301,7 +301,9 @@
   },
   "search_page": {
     "empty_query": "Introduza um termo de pesquisa",
-    "title": "Resultados da pesquisa"
+    "title": "Resultados da pesquisa",
+    "scoped_hint": "Pesquisando neste álbum e nos seus subálbuns",
+    "search_everywhere": "Pesquisar em todo o lado"
   },
   "settings": {
     "account": {

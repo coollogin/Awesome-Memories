@@ -7,7 +7,7 @@ import React, {
 } from 'react'
 import { ApolloQueryResult, NetworkStatus, gql, useQuery } from '@apollo/client'
 import { useTranslation } from 'react-i18next'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import Layout from '../../components/layout/Layout'
 import AlbumBoxes from '../../components/albumGallery/AlbumBoxes'
 import MediaGallery, {
@@ -15,6 +15,7 @@ import MediaGallery, {
 } from '../../components/photoGallery/MediaGallery'
 import PaginateLoader from '../../components/PaginateLoader'
 import useScrollPagination from '../../hooks/useScrollPagination'
+import { parseSearchAlbumId } from '../../helpers/utils'
 import {
   mediaGalleryReducer,
   urlPresentModeSetupHook,
@@ -28,13 +29,19 @@ import { searchMedia, searchMediaVariables } from './__generated__/searchMedia'
 const PAGE_SIZE = 200
 
 export const SEARCH_ALBUMS_QUERY = gql`
-  query searchAlbums($query: String!, $limit: Int, $offset: Int) {
+  query searchAlbums(
+    $query: String!
+    $limit: Int
+    $offset: Int
+    $albumId: Int
+  ) {
     search(
       query: $query
       limitMedia: 0
       limitAlbums: $limit
       offsetMedia: 0
       offsetAlbums: $offset
+      albumId: $albumId
     ) {
       albums {
         id
@@ -53,13 +60,14 @@ export const SEARCH_ALBUMS_QUERY = gql`
 export const SEARCH_MEDIA_QUERY = gql`
   ${MEDIA_GALLERY_FRAGMENT}
 
-  query searchMedia($query: String!, $limit: Int, $offset: Int) {
+  query searchMedia($query: String!, $limit: Int, $offset: Int, $albumId: Int) {
     search(
       query: $query
       limitMedia: $limit
       limitAlbums: 0
       offsetMedia: $offset
       offsetAlbums: 0
+      albumId: $albumId
     ) {
       media {
         ...MediaGalleryFields
@@ -72,24 +80,51 @@ const SearchPage = () => {
   const { t } = useTranslation()
   const [searchParams] = useSearchParams()
   const query = (searchParams.get('q') || '').trim()
+  const albumId = parseSearchAlbumId(searchParams.get('albumId'))
 
   return (
     <Layout title={t('search_page.title', 'Search results')}>
       <h1 className="mb-4 text-xl font-semibold text-gray-900 dark:text-gray-200">
         {t('search_page.title', 'Search results')}
       </h1>
+      {albumId !== null && query !== '' && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-sm text-blue-900 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-200">
+          <span>
+            {t(
+              'search_page.scoped_hint',
+              'Searching in this album and its subalbums'
+            )}
+          </span>
+          <Link
+            to={`/search?q=${encodeURIComponent(query)}`}
+            className="font-semibold text-blue-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 dark:text-blue-300"
+          >
+            {t('search_page.search_everywhere', 'Search everywhere')}
+          </Link>
+        </div>
+      )}
       {query === '' ? (
         <div className="mt-8 text-center text-gray-700 dark:text-gray-300">
           {t('search_page.empty_query', 'Enter a search query')}
         </div>
       ) : (
-        <SearchPageResults key={query} query={query} />
+        <SearchPageResults
+          key={`${query}:${albumId ?? ''}`}
+          query={query}
+          albumId={albumId}
+        />
       )}
     </Layout>
   )
 }
 
-const SearchPageResults = ({ query }: { query: string }) => {
+const SearchPageResults = ({
+  query,
+  albumId,
+}: {
+  query: string
+  albumId: number | null
+}) => {
   const { t } = useTranslation()
 
   const {
@@ -98,7 +133,12 @@ const SearchPageResults = ({ query }: { query: string }) => {
     error: albumsError,
     fetchMore: fetchMoreAlbumsBase,
   } = useQuery<searchAlbums, searchAlbumsVariables>(SEARCH_ALBUMS_QUERY, {
-    variables: { query, limit: PAGE_SIZE, offset: 0 },
+    variables: {
+      query,
+      limit: PAGE_SIZE,
+      offset: 0,
+      ...(albumId !== null ? { albumId } : {}),
+    },
   })
 
   const {
@@ -107,7 +147,12 @@ const SearchPageResults = ({ query }: { query: string }) => {
     error: mediaError,
     fetchMore: fetchMoreMediaBase,
   } = useQuery<searchMedia, searchMediaVariables>(SEARCH_MEDIA_QUERY, {
-    variables: { query, limit: PAGE_SIZE, offset: 0 },
+    variables: {
+      query,
+      limit: PAGE_SIZE,
+      offset: 0,
+      ...(albumId !== null ? { albumId } : {}),
+    },
   })
 
   const albumsExhausted = useRef(false)
@@ -133,6 +178,7 @@ const SearchPageResults = ({ query }: { query: string }) => {
           query,
           limit: PAGE_SIZE,
           offset: args.variables.offset,
+          ...(albumId !== null ? { albumId } : {}),
         },
         updateQuery: (previous, { fetchMoreResult }) => {
           if (!fetchMoreResult) return previous
@@ -166,7 +212,7 @@ const SearchPageResults = ({ query }: { query: string }) => {
       }
       return result
     },
-    [fetchMoreAlbumsBase, query]
+    [fetchMoreAlbumsBase, query, albumId]
   )
 
   const fetchMoreMedia = useCallback(
@@ -189,6 +235,7 @@ const SearchPageResults = ({ query }: { query: string }) => {
           query,
           limit: PAGE_SIZE,
           offset: args.variables.offset,
+          ...(albumId !== null ? { albumId } : {}),
         },
         updateQuery: (previous, { fetchMoreResult }) => {
           if (!fetchMoreResult) return previous
@@ -222,7 +269,7 @@ const SearchPageResults = ({ query }: { query: string }) => {
       }
       return result
     },
-    [fetchMoreMediaBase, query]
+    [fetchMoreMediaBase, query, albumId]
   )
 
   const { containerElem: albumsContainerElem, finished: albumsFinished } =

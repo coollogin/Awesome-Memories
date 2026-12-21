@@ -301,7 +301,9 @@
   },
   "search_page": {
     "empty_query": "輸入搜尋內容",
-    "title": "搜尋結果"
+    "title": "搜尋結果",
+    "scoped_hint": "正在此相簿及其子相簿中搜尋",
+    "search_everywhere": "全域搜尋"
   },
   "settings": {
     "account": {

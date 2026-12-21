@@ -95,7 +95,7 @@ func TestSearch(t *testing.T) {
 
 	for _, test := range searchTests {
 		t.Run(fmt.Sprintf("Search query: '%s'", test.query), func(t *testing.T) {
-			result, err := actions.Search(db, test.query, user, test.limitMedia, test.limitAlbum, nil, nil)
+			result, err := actions.Search(db, test.query, user, test.limitMedia, test.limitAlbum, nil, nil, nil)
 			assert.NoError(t, err)
 
 			assert.Equal(t, result.Query, test.query)
@@ -155,7 +155,7 @@ func TestSearchMatchesCanonicalMetadataUnderReadACL(t *testing.T) {
 		{MediaID: bothMedia.ID, Lang: "en", Text: "Also mentions sunset", Position: 0, Origin: "embedded_xmp", ObservedAt: now},
 	}).Error)
 
-	result, err := actions.Search(db, "sunset", reader, nil, nil, nil, nil)
+	result, err := actions.Search(db, "sunset", reader, nil, nil, nil, nil, nil)
 	require.NoError(t, err)
 	require.Equal(t, []int{titleMedia.ID, pathMedia.ID, tagMedia.ID, bothMedia.ID, descMedia.ID}, mediaResultIDs(result.Media))
 
@@ -168,17 +168,17 @@ func TestSearchMatchesCanonicalMetadataUnderReadACL(t *testing.T) {
 		{name: "default description", query: "over the sea"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			found, err := actions.Search(db, tc.query, reader, nil, nil, nil, nil)
+			found, err := actions.Search(db, tc.query, reader, nil, nil, nil, nil, nil)
 			require.NoError(t, err)
 			require.Equal(t, []int{descMedia.ID}, mediaResultIDs(found.Media))
 		})
 	}
 
-	deniedResult, err := actions.Search(db, "sunset", denied, nil, nil, nil, nil)
+	deniedResult, err := actions.Search(db, "sunset", denied, nil, nil, nil, nil, nil)
 	require.NoError(t, err)
 	require.Empty(t, deniedResult.Media)
 
-	adminResult, err := actions.Search(db, "sunset", admin, nil, nil, nil, nil)
+	adminResult, err := actions.Search(db, "sunset", admin, nil, nil, nil, nil, nil)
 	require.NoError(t, err)
 	require.Equal(t, 5, len(adminResult.Media))
 }
@@ -246,7 +246,7 @@ func TestSearchPaginationReturnsAllAccessibleResults(t *testing.T) {
 	for offset := 0; offset < 20; offset += 2 {
 		page, err := actions.Search(
 			db, token, reader,
-			intPtr(2), intPtr(2), intPtr(offset), intPtr(offset),
+			intPtr(2), intPtr(2), intPtr(offset), intPtr(offset), nil,
 		)
 		require.NoError(t, err)
 		gotAlbums = append(gotAlbums, albumResultIDs(page.Albums)...)
@@ -264,12 +264,12 @@ func TestSearchPaginationReturnsAllAccessibleResults(t *testing.T) {
 	require.NotContains(t, gotAlbums, hiddenAlbum.ID)
 	require.NotContains(t, gotMedia, hiddenMedia.ID)
 
-	empty, err := actions.Search(db, token, reader, intPtr(0), intPtr(0), nil, nil)
+	empty, err := actions.Search(db, token, reader, intPtr(0), intPtr(0), nil, nil, nil)
 	require.NoError(t, err)
 	require.Empty(t, empty.Albums)
 	require.Empty(t, empty.Media)
 
-	deniedResult, err := actions.Search(db, token, denied, intPtr(10), intPtr(10), intPtr(0), intPtr(0))
+	deniedResult, err := actions.Search(db, token, denied, intPtr(10), intPtr(10), intPtr(0), intPtr(0), nil)
 	require.NoError(t, err)
 	require.Empty(t, deniedResult.Albums)
 	require.Empty(t, deniedResult.Media)
@@ -306,7 +306,7 @@ func TestSearchPaginationUnicode(t *testing.T) {
 
 	var gotMedia []int
 	for offset := 0; offset < 10; offset++ {
-		page, err := actions.Search(db, "ЗАКАТ", reader, intPtr(1), nil, intPtr(offset), nil)
+		page, err := actions.Search(db, "ЗАКАТ", reader, intPtr(1), nil, intPtr(offset), nil, nil)
 		require.NoError(t, err)
 		gotMedia = append(gotMedia, mediaResultIDs(page.Media)...)
 		if len(page.Media) == 0 {
@@ -317,4 +317,90 @@ func TestSearchPaginationUnicode(t *testing.T) {
 	require.Equal(t, []int{
 		titleOne.ID, titleTwo.ID, titleThree.ID, tagMedia.ID, descriptionMedia.ID,
 	}, gotMedia)
+}
+
+func TestSearchScopedToAlbumSubtree(t *testing.T) {
+	db := openMetadataActionsTestDB(t)
+	owner := &models.User{Username: "scope_owner"}
+	reader := &models.User{Username: "scope_reader"}
+	admin := &models.User{Username: "scope_admin", Admin: true}
+	for _, user := range []*models.User{owner, reader, admin} {
+		require.NoError(t, db.Create(user).Error)
+	}
+
+	scopeAlbum := models.Album{Title: "scopedtoken scope", Path: "/lib/scope"}
+	siblingAlbum := models.Album{Title: "scopedtoken sibling", Path: "/lib/scope-sibling"}
+	hiddenAlbum := models.Album{Title: "scopedtoken hidden", Path: "/lib/hidden-scope"}
+	for _, album := range []*models.Album{&scopeAlbum, &siblingAlbum, &hiddenAlbum} {
+		require.NoError(t, db.Create(album).Error)
+		require.NoError(t, db.Model(owner).Association("Albums").Append(album))
+	}
+
+	childAlbum := models.Album{
+		Title:         "scopedtoken child",
+		Path:          "/lib/scope/child",
+		ParentAlbumID: &scopeAlbum.ID,
+	}
+	grandchildAlbum := models.Album{
+		Title:         "scopedtoken grandchild",
+		Path:          "/lib/scope/child/grandchild",
+		ParentAlbumID: &childAlbum.ID,
+	}
+	for _, album := range []*models.Album{&childAlbum, &grandchildAlbum} {
+		require.NoError(t, db.Create(album).Error)
+		require.NoError(t, db.Model(owner).Association("Albums").Append(album))
+	}
+
+	require.NoError(t, db.Create(&models.AlbumACLEntry{
+		AlbumID: scopeAlbum.ID, UserID: &reader.ID, AllowMask: int(authorization.PermissionRead),
+	}).Error)
+	require.NoError(t, db.Create(&models.AlbumACLEntry{
+		AlbumID: grandchildAlbum.ID, UserID: &reader.ID, DenyMask: int(authorization.PermissionRead),
+	}).Error)
+	require.NoError(t, db.Create(&models.AlbumACLEntry{
+		AlbumID: siblingAlbum.ID, UserID: &reader.ID, AllowMask: int(authorization.PermissionRead),
+	}).Error)
+
+	scopeMedia := createMetadataSearchMedia(t, db, scopeAlbum.ID, "scopedtoken-root.jpg", "/lib/scope/root.jpg")
+	childMedia := createMetadataSearchMedia(t, db, childAlbum.ID, "scopedtoken-child.jpg", "/lib/scope/child/child.jpg")
+	grandchildMedia := createMetadataSearchMedia(t, db, grandchildAlbum.ID, "scopedtoken-grandchild.jpg", "/lib/scope/child/grandchild/grandchild.jpg")
+	siblingMedia := createMetadataSearchMedia(t, db, siblingAlbum.ID, "scopedtoken-sibling.jpg", "/lib/scope-sibling/sibling.jpg")
+	hiddenMedia := createMetadataSearchMedia(t, db, hiddenAlbum.ID, "scopedtoken-hidden.jpg", "/lib/hidden-scope/hidden.jpg")
+
+	global, err := actions.Search(db, "scopedtoken", reader, nil, nil, nil, nil, nil)
+	require.NoError(t, err)
+	require.Equal(t, []int{scopeAlbum.ID, siblingAlbum.ID, childAlbum.ID}, albumResultIDs(global.Albums))
+	require.Equal(t, []int{scopeMedia.ID, childMedia.ID, siblingMedia.ID}, mediaResultIDs(global.Media))
+	require.NotContains(t, mediaResultIDs(global.Media), hiddenMedia.ID)
+
+	scoped, err := actions.Search(db, "scopedtoken", reader, nil, nil, nil, nil, intPtr(scopeAlbum.ID))
+	require.NoError(t, err)
+	require.Equal(t, []int{scopeAlbum.ID, childAlbum.ID}, albumResultIDs(scoped.Albums))
+	require.Equal(t, []int{scopeMedia.ID, childMedia.ID}, mediaResultIDs(scoped.Media))
+	require.NotContains(t, mediaResultIDs(scoped.Media), grandchildMedia.ID)
+	require.NotContains(t, mediaResultIDs(scoped.Media), siblingMedia.ID)
+	require.NotContains(t, mediaResultIDs(scoped.Media), hiddenMedia.ID)
+
+	adminScoped, err := actions.Search(db, "scopedtoken", admin, nil, nil, nil, nil, intPtr(scopeAlbum.ID))
+	require.NoError(t, err)
+	require.Equal(t, []int{scopeAlbum.ID, childAlbum.ID, grandchildAlbum.ID}, albumResultIDs(adminScoped.Albums))
+	require.Equal(t, []int{scopeMedia.ID, childMedia.ID, grandchildMedia.ID}, mediaResultIDs(adminScoped.Media))
+	require.NotContains(t, mediaResultIDs(adminScoped.Media), siblingMedia.ID)
+
+	for _, tc := range []struct {
+		name    string
+		albumID int
+	}{
+		{name: "denied subtree album", albumID: grandchildAlbum.ID},
+		{name: "hidden album", albumID: hiddenAlbum.ID},
+		{name: "unknown album", albumID: 999999},
+		{name: "zero album", albumID: 0},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			empty, err := actions.Search(db, "scopedtoken", reader, nil, nil, nil, nil, intPtr(tc.albumID))
+			require.NoError(t, err)
+			require.Empty(t, empty.Albums)
+			require.Empty(t, empty.Media)
+		})
+	}
 }

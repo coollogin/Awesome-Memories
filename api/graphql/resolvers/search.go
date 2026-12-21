@@ -14,11 +14,11 @@ import (
 )
 
 // Search is the resolver for the search field.
-func (r *queryResolver) Search(ctx context.Context, query string, limitMedia *int, limitAlbums *int, offsetMedia *int, offsetAlbums *int) (*models.SearchResult, error) {
+func (r *queryResolver) Search(ctx context.Context, query string, limitMedia *int, limitAlbums *int, offsetMedia *int, offsetAlbums *int, albumID *int) (*models.SearchResult, error) {
 	user := auth.UserFromContext(ctx)
 	if user == nil {
 		return nil, auth.ErrUnauthorized
 	}
 
-	return actions.Search(r.DB(ctx), query, user, limitMedia, limitAlbums, offsetMedia, offsetAlbums)
+	return actions.Search(r.DB(ctx), query, user, limitMedia, limitAlbums, offsetMedia, offsetAlbums, albumID)
 }

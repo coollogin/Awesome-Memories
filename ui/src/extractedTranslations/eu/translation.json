@@ -301,7 +301,9 @@
   },
   "search_page": {
     "empty_query": "Idatzi bilaketa-kontsulta bat",
-    "title": "Bilaketa-emaitzak"
+    "title": "Bilaketa-emaitzak",
+    "scoped_hint": "Bilatzen album honetan eta azpialbumetan",
+    "search_everywhere": "Bilatu leku guztietan"
   },
   "settings": {
     "account": {

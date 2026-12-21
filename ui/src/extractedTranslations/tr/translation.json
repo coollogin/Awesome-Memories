@@ -301,7 +301,9 @@
   },
   "search_page": {
     "empty_query": "Bir arama sorgusu girin",
-    "title": "Arama sonuçları"
+    "title": "Arama sonuçları",
+    "scoped_hint": "Bu albümde ve alt albümlerinde aranıyor",
+    "search_everywhere": "Her yerde ara"
   },
   "settings": {
     "account": {

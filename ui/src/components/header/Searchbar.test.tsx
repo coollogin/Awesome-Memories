@@ -21,10 +21,10 @@ const LocationDisplay = () => {
   )
 }
 
-const searchResultMock = (query: string) => ({
+const searchResultMock = (query: string, albumId?: number) => ({
   request: {
     query: SEARCH_QUERY,
-    variables: { query },
+    variables: albumId === undefined ? { query } : { query, albumId },
   },
   result: {
     data: {
@@ -58,10 +58,13 @@ const searchResultMock = (query: string) => ({
   },
 })
 
-const renderSearchBar = (mocks: ReturnType<typeof searchResultMock>[] = []) =>
+const renderSearchBar = (
+  mocks: ReturnType<typeof searchResultMock>[] = [],
+  initialEntry = '/'
+) =>
   render(
     <MockedProvider addTypename={false} mocks={mocks}>
-      <MemoryRouter initialEntries={['/']}>
+      <MemoryRouter initialEntries={[initialEntry]}>
         <SearchBar />
         <LocationDisplay />
       </MemoryRouter>
@@ -138,6 +141,27 @@ describe('SearchBar', () => {
 
     await waitFor(() =>
       expect(screen.getByTestId('location')).toHaveTextContent('/album/album-1')
+    )
+  })
+
+  test('scopes search to the opened album and keeps the scope in results URL', async () => {
+    renderSearchBar([searchResultMock('cat', 7)], '/album/7')
+
+    const input = screen.getByPlaceholderText('Search')
+    fireEvent.change(input, { target: { value: 'cat' } })
+
+    await waitFor(() =>
+      expect(
+        screen.getByRole('option', { name: /Album for cat/ })
+      ).toBeInTheDocument()
+    )
+
+    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter' })
+
+    await waitFor(() =>
+      expect(screen.getByTestId('location')).toHaveTextContent(
+        '/search?q=cat&albumId=7'
+      )
     )
   })
 })

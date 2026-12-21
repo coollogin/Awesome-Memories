@@ -301,7 +301,9 @@
   },
   "search_page": {
     "empty_query": "Enter a search query",
-    "title": "Search results"
+    "title": "Search results",
+    "scoped_hint": "Searching in this album and its subalbums",
+    "search_everywhere": "Search everywhere"
   },
   "settings": {
     "account": {

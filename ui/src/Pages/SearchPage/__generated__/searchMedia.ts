@@ -83,4 +83,5 @@ export interface searchMediaVariables {
   query: string
   limit?: number | null
   offset?: number | null
+  albumId?: number | null
 }

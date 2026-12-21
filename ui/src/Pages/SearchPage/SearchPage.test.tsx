@@ -69,10 +69,18 @@ const media = (id: string) => ({
   favorite: false,
 })
 
-const albumsMock = (query: string, offset: number, albums: unknown[]) => ({
+const albumsMock = (
+  query: string,
+  offset: number,
+  albums: unknown[],
+  albumId?: number
+) => ({
   request: {
     query: SEARCH_ALBUMS_QUERY,
-    variables: { query, limit: 200, offset },
+    variables:
+      albumId === undefined
+        ? { query, limit: 200, offset }
+        : { query, limit: 200, offset, albumId },
   },
   result: {
     data: {
@@ -85,10 +93,18 @@ const albumsMock = (query: string, offset: number, albums: unknown[]) => ({
   },
 })
 
-const mediaMock = (query: string, offset: number, mediaItems: unknown[]) => ({
+const mediaMock = (
+  query: string,
+  offset: number,
+  mediaItems: unknown[],
+  albumId?: number
+) => ({
   request: {
     query: SEARCH_MEDIA_QUERY,
-    variables: { query, limit: 200, offset },
+    variables:
+      albumId === undefined
+        ? { query, limit: 200, offset }
+        : { query, limit: 200, offset, albumId },
   },
   result: {
     data: {
@@ -216,4 +232,54 @@ test('shows a no-results message when nothing matches', async () => {
   ])
 
   expect(await screen.findByText('No results found')).toBeInTheDocument()
+})
+
+test('keeps album scope for results, pagination and offers a global search link', async () => {
+  renderPage('/search?q=cat&albumId=7', [
+    albumsMock('cat', 0, [album('album-1', 'Scoped album')], 7),
+    albumsMock('cat', 1, [album('album-2', 'Second scoped album')], 7),
+    mediaMock('cat', 0, [media('media-1')], 7),
+    mediaMock('cat', 1, [media('media-2')], 7),
+  ])
+
+  expect(
+    await screen.findByText('Searching in this album and its subalbums')
+  ).toBeInTheDocument()
+  expect(
+    screen.getByRole('link', { name: 'Search everywhere' })
+  ).toHaveAttribute('href', '/search?q=cat')
+  expect(await screen.findByText('Scoped album')).toBeInTheDocument()
+  await screen.findByTestId('photo-gallery-wrapper')
+
+  const calls = useScrollPaginationMock.mock.calls
+  const albumsPagination = calls[calls.length - 2][0]
+  const mediaPagination = calls[calls.length - 1][0]
+
+  await act(async () => {
+    await albumsPagination.fetchMore({ variables: { offset: 1 } })
+  })
+  expect(await screen.findByText('Second scoped album')).toBeInTheDocument()
+
+  await act(async () => {
+    await mediaPagination.fetchMore({ variables: { offset: 1 } })
+  })
+  await waitFor(() =>
+    expect(
+      Array.from(
+        screen.getByTestId('photo-gallery-wrapper').querySelectorAll('img')
+      ).map(img => img.getAttribute('src'))
+    ).toEqual(['/thumb/media-1.jpg', '/thumb/media-2.jpg'])
+  )
+})
+
+test('treats a malformed albumId query parameter as a global search', async () => {
+  renderPage('/search?q=cat&albumId=not-a-number', [
+    albumsMock('cat', 0, [album('album-1', 'Global album')]),
+    mediaMock('cat', 0, [media('media-1')]),
+  ])
+
+  expect(await screen.findByText('Global album')).toBeInTheDocument()
+  expect(
+    screen.queryByText('Searching in this album and its subalbums')
+  ).not.toBeInTheDocument()
 })

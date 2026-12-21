@@ -301,7 +301,9 @@
   },
   "search_page": {
     "empty_query": "Saisissez une requête de recherche",
-    "title": "Résultats de recherche"
+    "title": "Résultats de recherche",
+    "scoped_hint": "Recherche dans cet album et ses sous-albums",
+    "search_everywhere": "Rechercher partout"
   },
   "settings": {
     "account": {

@@ -53,4 +53,5 @@ export interface searchAlbumsVariables {
   query: string
   limit?: number | null
   offset?: number | null
+  albumId?: number | null
 }

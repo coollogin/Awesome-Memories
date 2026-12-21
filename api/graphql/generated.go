@@ -347,7 +347,7 @@ type ComplexityRoot struct {
 		MyUserPreferences          func(childComplexity int) int
 		PrincipalAlbumACL          func(childComplexity int, userID *int, groupID *int) int
 		ScannerStatus              func(childComplexity int) int
-		Search                     func(childComplexity int, query string, limitMedia *int, limitAlbums *int, offsetMedia *int, offsetAlbums *int) int
+		Search                     func(childComplexity int, query string, limitMedia *int, limitAlbums *int, offsetMedia *int, offsetAlbums *int, albumID *int) int
 		ShareToken                 func(childComplexity int, credentials models.ShareTokenCredentials) int
 		ShareTokenValidatePassword func(childComplexity int, credentials models.ShareTokenCredentials) int
 		SiteInfo                   func(childComplexity int) int
@@ -561,7 +561,7 @@ type QueryResolver interface {
 	MediaMetadata(ctx context.Context, mediaID int) (*models.MetadataView, error)
 	MediaMetadataWriteBackPlan(ctx context.Context, mediaID int, expectedRevision int) (*models.WriteBackPlan, error)
 	ScannerStatus(ctx context.Context) (*models.ScannerStatus, error)
-	Search(ctx context.Context, query string, limitMedia *int, limitAlbums *int, offsetMedia *int, offsetAlbums *int) (*models.SearchResult, error)
+	Search(ctx context.Context, query string, limitMedia *int, limitAlbums *int, offsetMedia *int, offsetAlbums *int, albumID *int) (*models.SearchResult, error)
 	ShareToken(ctx context.Context, credentials models.ShareTokenCredentials) (*models.ShareToken, error)
 	ShareTokenValidatePassword(ctx context.Context, credentials models.ShareTokenCredentials) (bool, error)
 	SiteInfo(ctx context.Context) (*models.SiteInfo, error)
@@ -2225,7 +2225,7 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 			return 0, false
 		}
 
-		return e.ComplexityRoot.Query.Search(childComplexity, args["query"].(string), args["limitMedia"].(*int), args["limitAlbums"].(*int), args["offsetMedia"].(*int), args["offsetAlbums"].(*int)), true
+		return e.ComplexityRoot.Query.Search(childComplexity, args["query"].(string), args["limitMedia"].(*int), args["limitAlbums"].(*int), args["offsetMedia"].(*int), args["offsetAlbums"].(*int), args["albumId"].(*int)), true
 	case "Query.shareToken":
 		if e.ComplexityRoot.Query.ShareToken == nil {
 			break
@@ -4843,6 +4843,14 @@ func (ec *executionContext) field_Query_search_args(ctx context.Context, rawArgs
 		return nil, err
 	}
 	args["offsetAlbums"] = arg4
+	arg5, err := graphql.ProcessArgField(ctx, rawArgs, "albumId",
+		func(ctx context.Context, v any) (*int, error) {
+			return ec.unmarshalOInt2ᚖint(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["albumId"] = arg5
 	return args, nil
 }
 
@@ -12130,7 +12138,7 @@ func (ec *executionContext) _Query_search(ctx context.Context, field graphql.Col
 		},
 		func(ctx context.Context) (any, error) {
 			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().Search(ctx, fc.Args["query"].(string), fc.Args["limitMedia"].(*int), fc.Args["limitAlbums"].(*int), fc.Args["offsetMedia"].(*int), fc.Args["offsetAlbums"].(*int))
+			return ec.Resolvers.Query().Search(ctx, fc.Args["query"].(string), fc.Args["limitMedia"].(*int), fc.Args["limitAlbums"].(*int), fc.Args["offsetMedia"].(*int), fc.Args["offsetAlbums"].(*int), fc.Args["albumId"].(*int))
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *models.SearchResult) graphql.Marshaler {

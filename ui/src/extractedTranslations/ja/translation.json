@@ -301,7 +301,9 @@
   },
   "search_page": {
     "empty_query": "検索クエリを入力してください",
-    "title": "検索結果"
+    "title": "検索結果",
+    "scoped_hint": "このアルバムとサブアルバム内を検索しています",
+    "search_everywhere": "すべてを検索"
   },
   "settings": {
     "account": {

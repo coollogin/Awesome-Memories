@@ -301,7 +301,9 @@
   },
   "search_page": {
     "empty_query": "Voer een zoekopdracht in",
-    "title": "Zoekresultaten"
+    "title": "Zoekresultaten",
+    "scoped_hint": "Zoeken in dit album en de bijbehorende subalbums",
+    "search_everywhere": "Overal zoeken"
   },
   "settings": {
     "account": {

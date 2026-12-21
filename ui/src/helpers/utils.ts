@@ -48,3 +48,12 @@ export function tailwindClassNames(...args: ClassNamesArg[]) {
   return overrideTailwindClasses(classNames(args))
   // return classNames(args)
 }
+
+export function parseSearchAlbumId(
+  value: string | null | undefined
+): number | null {
+  if (!value || !/^[1-9]\d*$/.test(value)) return null
+  const id = Number(value)
+  if (!Number.isSafeInteger(id) || id > 2147483647) return null
+  return id
+}
