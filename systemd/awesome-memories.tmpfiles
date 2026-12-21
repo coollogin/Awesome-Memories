@@ -1,0 +1,2 @@
+e /var/cache/awesome-memories 0750 awesome-memories awesome-memories
+e /var/lib/awesome-memories 0750 awesome-memories awesome-memories

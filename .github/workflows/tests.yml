@@ -1,0 +1,184 @@
+name: Tests
+
+on:
+  push:
+    branches: ["*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-api:
+    name: Test API
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        database: ["sqlite", "mysql", "postgres"]
+
+    services:
+      mariadb:
+        image: mariadb:lts
+        env:
+          MYSQL_DATABASE: awesome_memories_test
+          MYSQL_USER: awesome_memories
+          MYSQL_PASSWORD: photosecret
+          MYSQL_RANDOM_ROOT_PASSWORD: yes
+        # https://github.com/MariaDB/mariadb-docker/issues/497
+        options: >-
+          --health-cmd="mariadb-admin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+        ports:
+          - 3306:3306
+
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: awesome_memories
+          POSTGRES_PASSWORD: photosecret
+          POSTGRES_DB: awesome_memories_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+    steps:
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      - name: Build test image
+        uses: docker/build-push-action@v7
+        with:
+          pull: true
+          push: false
+          load: true
+          target: api
+          tags: awesome-memories/api
+          cache-from: type=gha,scope=api
+
+      - name: Test
+        id: test
+        run: |
+          docker run --name test --network host \
+              -v "${{ github.workspace }}:/app" \
+              -e AWESOME_MEMORIES_DATABASE_DRIVER=${{ matrix.database }} \
+              -e AWESOME_MEMORIES_MYSQL_URL='awesome_memories:photosecret@tcp(localhost:3306)/awesome_memories_test' \
+              -e AWESOME_MEMORIES_POSTGRES_URL='postgres://awesome_memories:photosecret@localhost:5432/awesome_memories_test' \
+              -e AWESOME_MEMORIES_SQLITE_PATH=/tmp/awesome-memories.db \
+            awesome-memories/api \
+            /app/scripts/test_all.sh
+          docker cp test:/app/api/coverage.txt ./api/
+          docker cp test:/app/api/test-api-coverage-report.xml ./api/
+
+      - name: Upload coverage
+        uses: codecov/codecov-action@v7
+        if: ${{ steps.test.conclusion == 'success' }}
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          flags: api-${{ matrix.database }}
+
+      - name: Upload test execution results
+        uses: codecov/codecov-action@v7
+        if: ${{ steps.test.conclusion == 'success' || steps.test.conclusion == 'failure' }}
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          flags: api-${{ matrix.database }}
+          report_type: test_results
+          files: ./api/test-api-coverage-report.xml
+
+  test-ui:
+    name: Test UI
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      - name: Build test image
+        uses: docker/build-push-action@v7
+        with:
+          pull: true
+          push: false
+          load: true
+          target: ui
+          tags: awesome-memories/ui
+          cache-from: |
+            type=gha,scope=ui
+            type=gha,scope=test-ui
+          cache-to: type=gha,mode=max,scope=test-ui
+          build-args: |
+            NODE_ENV=testing
+
+      - name: Test
+        id: test
+        run: |
+          docker run --name test awesome-memories/ui npm run test:ci
+          docker cp test:/app/ui/coverage ./ui/
+          docker cp test:/app/ui/junit-report.xml ./ui/
+
+      - name: Upload coverage
+        uses: codecov/codecov-action@v7
+        if: ${{ steps.test.conclusion == 'success' }}
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          flags: ui
+
+      - name: Upload test execution results
+        uses: codecov/codecov-action@v7
+        if: ${{ steps.test.conclusion == 'success' || steps.test.conclusion == 'failure' }}
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          flags: ui
+          report_type: test_results
+          directory: ./ui
+
+      - name: Run ESLint
+        working-directory: ui
+        run: |
+          docker run --name eslint awesome-memories/ui npm run lint:ci || true
+          docker cp eslint:/app/ui/eslint-report.txt ./
+          echo "--------------------------"
+          echo "ESLint execution results :"
+          echo "--------------------------"
+          cat ./eslint-report.txt || echo "ESLint report file not found."
+
+      - name: ESLint artifact
+        id: eslint-artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ESLint-report
+          path: ./ui/eslint-report.txt
+          if-no-files-found: warn
+          compression-level: 9
+          overwrite: true
+
+      - name: Check extracted translations
+        if: ${{ !cancelled() }}
+        run: |
+          docker run --name i18n awesome-memories/ui npm run extractTranslations -- --fail-on-warnings
+          # The trailing `/.` copies the directory's contents. `docker cp` runs no shell, so `*` would
+          # be taken literally: https://docs.docker.com/reference/cli/docker/container/cp/
+          docker cp i18n:/app/ui/src/extractedTranslations/. ./ui/src/extractedTranslations/
+          if [[ -n "$(git status --porcelain -- ui/src/extractedTranslations)" ]]; then
+            # shellcheck disable=SC2016
+            echo '--- FAIL: The extracted translations are out of sync with the UI code. Please run `npm run extractTranslations` under `./ui` and commit the result to this branch.'
+            echo 'These are the changes:'
+            git status --porcelain -- ui/src/extractedTranslations
+            git diff -- ui/src/extractedTranslations
+            exit 1
+          fi
+          echo '--- PASS: The extracted translations are in sync with the UI code.'
+
+      - name: Check translation completeness
+        if: ${{ !cancelled() }}
+        run: docker run --rm awesome-memories/ui npm run check:translations

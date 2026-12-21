@@ -1,0 +1,680 @@
+{
+  "album_access": {
+    "settings": {
+      "access_root_folder": "根資料夾存取權限",
+      "access_via_group": "透過群組「{{group}}」存取",
+      "admin_notice": "系統管理員可以存取所有相簿。",
+      "albums_total": "{{total}} 個相簿",
+      "collapse_album": "摺疊 {{name}}",
+      "collapse_all": "全部收合",
+      "default_preset": "新核取方塊的預設",
+      "delete_error": "無法刪除存取規則",
+      "description": "選擇使用者或群組，並勾選他們可以存取的相簿。",
+      "expand_album": "展開 {{name}}",
+      "expand_all": "全部展開",
+      "granted_summary": "{{total}} 個相簿中的 {{granted}} 個",
+      "inherited_from": "繼承自「{{name}}」",
+      "inherited_from_group": "透過群組「{{group}}」繼承自「{{album}}」",
+      "inherited_from_root": "繼承自根資料夾「{{name}}」",
+      "load_error": "無法載入相簿存取",
+      "no_albums": "沒有相簿",
+      "preset_for_album": "{{name}} 的預設",
+      "principal_type": "主體類型",
+      "save_error": "無法儲存存取規則",
+      "title": "相簿存取"
+    }
+  },
+  "album_acl": {
+    "actions": "操作",
+    "album_id": "相簿 ID",
+    "allow": "允許",
+    "allowed": "已允許",
+    "applied_here": "套用於此相簿",
+    "back_to_gallery": "返回圖庫",
+    "delete": "刪除",
+    "delete_error": "無法刪除 ACL 規則",
+    "deny": "拒絕",
+    "edit": "編輯",
+    "effective_allowed": "已允許",
+    "effective_denied": "已拒絕",
+    "effective_error": "無法載入有效權限",
+    "effective_submit": "檢視有效權限",
+    "effective_title": "有效權限",
+    "explanation": "說明",
+    "group": "群組",
+    "group_badge": "群組",
+    "group_id": "群組 ID",
+    "group_required": "選擇或輸入群組",
+    "inherited_from": "繼承自相簿",
+    "legacy_owner_badge": "原本擁有者",
+    "no_rules": "沒有直接 ACL 規則",
+    "open": "管理相簿存取",
+    "permission": "權限",
+    "permissions": {
+      "download": "下載",
+      "manage": "管理",
+      "read": "讀取",
+      "share": "分享",
+      "write": "寫入"
+    },
+    "preset": "權限預設",
+    "presets": {
+      "custom": "自訂",
+      "editor": "編輯者",
+      "manager": "管理者",
+      "viewer": "檢視者",
+      "viewer_download": "檢視者 + 下載"
+    },
+    "principal": "主體",
+    "principal_kinds": {
+      "group": "群組",
+      "user": "使用者"
+    },
+    "principal_type": "主體類型",
+    "retention_note": "若根路徑遺失，ACL 規則無法讓相簿保持可用。",
+    "rule_editor_title": "新增或編輯規則",
+    "rules_title": "直接 ACL 規則",
+    "save": "儲存規則",
+    "save_error": "無法儲存 ACL 規則",
+    "select_group": "選擇群組",
+    "select_user": "選擇使用者",
+    "source": "來源",
+    "sources": {
+      "anonymous": "匿名",
+      "default_deny": "預設拒絕",
+      "direct": "直接規則",
+      "group": "群組規則",
+      "legacy_owner": "原本擁有者",
+      "system_admin": "系統管理員"
+    },
+    "title": "相簿存取",
+    "user": "使用者",
+    "user_id": "使用者 ID",
+    "user_required": "選擇或輸入使用者"
+  },
+  "album_face_recognition": {
+    "load_error": "無法載入人臉辨識設定",
+    "mode_label": "人臉辨識",
+    "modes": {
+      "disabled": "已停用",
+      "enabled": "已啟用",
+      "inherit": "繼承自上層相簿"
+    },
+    "status": {
+      "configured_disabled": "已在此相簿停用。",
+      "configured_enabled": "已在此相簿啟用。",
+      "default_enabled": "預設為啟用。",
+      "global_disabled": "此伺服器已停用人臉辨識。",
+      "inherited_disabled": "由「{{album}}」停用。",
+      "inherited_enabled": "由「{{album}}」啟用。"
+    },
+    "title": "人臉辨識"
+  },
+  "album_filter": {
+    "only_favorites": "只顯示喜愛",
+    "order_direction": {
+      "ascending": "升序",
+      "descending": "降序"
+    },
+    "sort": "排序",
+    "sort_by": "排序方式",
+    "sort_direction": "排序方向",
+    "sorting_options": {
+      "date_imported": "加入日期",
+      "date_shot": "拍攝日期",
+      "title": "標題",
+      "type": "種類"
+    }
+  },
+  "database_backup": {
+    "settings": {
+      "cancel": "取消",
+      "choose_file": "選擇備份檔案",
+      "confirm_action": "還原並取代資料庫",
+      "confirm_body": "還原「{{filename}}」將取代所有資料庫資料表。原始媒體檔案不會被變更。",
+      "confirm_checkbox": "我了解目前的資料庫將被取代",
+      "confirm_consequence_data": "使用者、密碼、權杖、存取規則和中繼資料將被備份內容取代。",
+      "confirm_consequence_media": "磁碟上的原始媒體檔案不會被變更。",
+      "confirm_consequence_session": "還原後你可能需要重新登入。",
+      "confirm_title": "要取代目前的資料庫嗎？",
+      "description": "匯出或還原應用程式的資料庫。僅包含資料庫資料表；原始媒體檔案永遠不會被變更。",
+      "error_busy": "另一個資料庫備份或還原作業已在進行中。",
+      "error_export_failed": "無法建立資料庫備份。請再試一次。",
+      "error_failed": "無法還原資料庫。目前的資料庫未被變更。",
+      "error_forbidden": "你沒有執行此操作的權限。",
+      "error_invalid_file": "所選檔案不是適用於此資料庫類型的有效 Awesome Memories 資料庫備份。",
+      "error_network": "無法連線至伺服器。請檢查網路連線後再試。",
+      "error_scanner_active": "媒體庫掃描器正在執行。請等待掃描完成後再試。",
+      "error_too_large": "備份檔案超過允許的大小上限（4 GiB）。",
+      "error_unauthorized": "工作階段已過期。請重新登入後再試。",
+      "error_unavailable": "資料庫還原期間服務暫時無法使用。請稍後再試。",
+      "export_button": "下載資料庫備份",
+      "export_description": "下載包含所有資料庫資料表的可攜式封存檔。",
+      "export_title": "匯出資料庫",
+      "exporting": "正在建立備份…",
+      "file_hint": "僅支援由此應用程式為相同資料庫類型建立的備份。",
+      "file_label": "備份檔案",
+      "no_file_selected": "未選擇檔案",
+      "reload_button": "重新載入頁面 / 重新登入",
+      "restore_button": "還原資料庫",
+      "restore_description": "上傳 .ambackup 封存檔以取代目前的資料庫。還原前會自動建立安全備份。",
+      "restore_success": "資料庫已成功還原。",
+      "restore_title": "還原資料庫",
+      "restoring": "正在還原資料庫…",
+      "summary_rows": "已還原的資料列",
+      "summary_safety_backup": "安全備份檔案",
+      "summary_tables": "已還原的資料表",
+      "title": "資料庫備份",
+      "warning_restore": "還原會取代整個目前的資料庫，且不會變更原始媒體檔案。",
+      "warning_runtime_refresh_failed": "資料庫已還原，但無法重新整理執行階段設定。請重新載入頁面或重新啟動伺服器。",
+      "warning_sensitive": "備份檔案包含敏感資料，包括使用者、密碼雜湊、權杖、存取規則和中繼資料。請妥善保管。"
+    }
+  },
+  "general": {
+    "action": {
+      "add": "加入",
+      "cancel": "取消",
+      "remove": "刪除",
+      "save": "儲存"
+    },
+    "back": "返回",
+    "loading": {
+      "album": "載入相簿中",
+      "default": "載入中...",
+      "page": "載入頁面中",
+      "paginate": {
+        "albums": "正在載入更多相簿",
+        "faces": "載入更多臉孔",
+        "media": "載入更多媒體"
+      },
+      "shares": "載入分享..."
+    }
+  },
+  "header": {
+    "search": {
+      "loading": "載入結果...",
+      "no_results": "找不到結果",
+      "placeholder": "搜尋",
+      "result_type": {
+        "albums": "相簿",
+        "media": "媒體"
+      }
+    }
+  },
+  "login_page": {
+    "field": {
+      "password": "密碼",
+      "submit": "登入",
+      "username": "使用者名稱"
+    },
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "相簿路徑",
+          "placeholder": "/path/to/photos"
+        },
+        "submit": "設定 Awesome Memories"
+      },
+      "title": "初始設定"
+    },
+    "welcome": "歡迎使用 Awesome Memories"
+  },
+  "meta": {
+    "description": "簡單及易用的照片庫給個人伺服器"
+  },
+  "people_page": {
+    "action_label": {
+      "back": "返回",
+      "change_label": "變更標籤",
+      "detach_images": "分離臉孔",
+      "hide": "隱藏",
+      "merge_face": "合併臉孔",
+      "merge_people": "合併臉孔",
+      "move_faces": "移動臉孔",
+      "restore": "還原"
+    },
+    "face_group": {
+      "hidden_notice": "此人已從「人物」及臉部辨識中隱藏。使用「還原」可再次顯示。",
+      "hidden_section": "已隱藏",
+      "hidden_success": "已隱藏此人。可以在「已隱藏」部分還原。",
+      "label_placeholder": "名稱",
+      "unlabeled": "未命名",
+      "unlabeled_person": "未命名人物",
+      "unlabeled_section": "未命名"
+    },
+    "modal": {
+      "action": {
+        "merge": "合併",
+        "next": "下一步"
+      },
+      "detach_image_faces": {
+        "action": {
+          "detach": "分離相片臉孔",
+          "select_images": "選擇分離相片"
+        },
+        "description": "分離已選擇相片中的臉孔群組及移動到新臉孔群組",
+        "title": "分離相片中的臉孔"
+      },
+      "merge_face_groups": {
+        "destination_description": "選擇要將其他群組合併到的人臉群組。",
+        "destination_table": {
+          "title": "選擇目標臉孔群組"
+        },
+        "sources_description": "選擇要合併到目標群組的所有人臉群組。",
+        "sources_table": {
+          "title": "選擇一個或多個人臉來源合併到："
+        },
+        "title": "合併臉孔群組"
+      },
+      "move_image_faces": {
+        "description": "移動已選擇的臉孔群組到另一個面孔群組",
+        "destination_face_group_table": {
+          "move_action": "移動相片的面孔",
+          "title": "選擇目標臉孔群組"
+        },
+        "image_select_table": {
+          "next_action": "下一步",
+          "title": "選擇想移動的相片"
+        },
+        "title": "移動相片臉孔"
+      }
+    },
+    "recognize_unlabeled_faces_button": "已識別的未命名臉孔",
+    "recognize_unlabeled_faces_error": "無法識別未標記的面孔，請重試。",
+    "recognize_unlabeled_faces_recognizing": "正在識別...",
+    "recognize_unlabeled_faces_success": "已識別面孔：{{count}}",
+    "tableselect_face_group": {
+      "search_faces_placeholder": "搜尋臉孔..."
+    },
+    "tableselect_image_faces": {
+      "search_images_placeholder": "搜尋相片..."
+    }
+  },
+  "photos_page": {
+    "title": "相片"
+  },
+  "places_page": {
+    "title": "地點"
+  },
+  "routes": {
+    "page_not_found": "找不到網頁"
+  },
+  "search_page": {
+    "empty_query": "輸入搜尋內容",
+    "title": "搜尋結果"
+  },
+  "settings": {
+    "account": {
+      "description": "您的帳戶與目前工作階段。",
+      "role_admin": "管理員",
+      "role_user": "使用者",
+      "session_note": "目前工作階段"
+    },
+    "appearance": {
+      "autosave": "變更會自動儲存",
+      "description": "您帳戶的主題與介面語言。"
+    },
+    "concurrent_workers": {
+      "decrease": "減少並行工作執行緒",
+      "description": "最多同時進行的掃描工作數目",
+      "increase": "增加並行工作執行緒",
+      "title": "同時掃描工作"
+    },
+    "groups": {
+      "actions": "操作",
+      "add_member": "新增成員",
+      "add_member_error": "無法新增成員",
+      "confirm_delete_description": "這也會移除其成員與相簿規則。",
+      "confirm_delete_title": "刪除群組",
+      "create": "建立群組",
+      "create_error": "無法建立群組",
+      "delete": "刪除",
+      "delete_error": "無法刪除群組",
+      "description": "將使用者整理成群組，並為群組指派相簿存取權。",
+      "description_field": "描述",
+      "edit": "編輯",
+      "load_error": "無法載入群組",
+      "member_select": "選擇使用者",
+      "members": "成員",
+      "members_count_other": "{{count}} 位成員",
+      "name": "名稱",
+      "name_required": "輸入群組名稱",
+      "new_group": "新群組",
+      "no_available_users": "沒有可新增的使用者",
+      "no_groups": "沒有群組",
+      "no_members": "沒有成員",
+      "remove_member": "移除",
+      "remove_member_error": "無法移除成員",
+      "save": "儲存",
+      "select_member": "選擇使用者",
+      "title": "群組",
+      "update_error": "無法更新群組"
+    },
+    "logout": "登出",
+    "page": {
+      "subtitle_admin": "外觀、媒體庫掃描、使用者、群組與相簿存取權。",
+      "subtitle_user": "您帳戶的外觀與偏好設定。"
+    },
+    "periodic_scanner": {
+      "checkbox_label": "啟用週期性掃描",
+      "description": "依排程自動掃描所有使用者的新媒體",
+      "field": {
+        "description": "對全部使用者自動掃描的頻率",
+        "label": "掃描頻率"
+      },
+      "interval_unit": {
+        "days": "日",
+        "hour": "小時",
+        "minutes": "分鐘",
+        "months": "月",
+        "seconds": "秒"
+      },
+      "title": "週期性掃描"
+    },
+    "scanner": {
+      "description": "將掃描所有使用者的新媒體或更新媒體",
+      "scan_all_users": "掃描所有使用者",
+      "status_albums_progress_title": "相簿進度",
+      "status_checking_files_title": "正在檢查檔案",
+      "status_complete_meta": "佇列中的所有相簿均已處理",
+      "status_complete_title": "掃描完成",
+      "status_counting_title": "正在點算媒體檔案數量",
+      "status_file_meta": "相簿 {{album}} / {{albumTotal}} · {{inProgress}} 個執行中 · {{waiting}} 個排隊中",
+      "status_file_progress": "已處理 {{completed}} / {{total}} 個檔案",
+      "status_file_progress_label": "檔案進度",
+      "status_load_error": "無法載入掃描器狀態",
+      "status_meta": "{{inProgress}} 個進行中 · {{waiting}} 個排隊中",
+      "status_processing_files_title": "正在處理檔案",
+      "status_progress": "已處理 {{completed}} / {{total}} 個相簿",
+      "status_progress_label": "掃描進度",
+      "status_scanning_button": "掃描中…",
+      "status_scanning_title": "正在掃描",
+      "title": "掃描",
+      "title_panel": "媒體庫掃描器"
+    },
+    "sections": {
+      "about": "關於",
+      "account": "帳戶",
+      "album_access": "相簿存取權",
+      "appearance": "外觀",
+      "database_backup": "資料庫備份",
+      "group_admin": "管理",
+      "group_personal": "個人",
+      "group_system": "系統",
+      "groups": "群組",
+      "scanner": "媒體庫掃描器",
+      "stats": "媒體庫統計",
+      "title": "設定區段",
+      "users": "使用者"
+    },
+    "stats": {
+      "albums": "相簿",
+      "albums_sub": "包含巢狀相簿",
+      "catalog_estimate": "目錄中媒體檔案的近似數量 - {{files}}",
+      "description": "媒體庫、相簿與使用者帳戶的摘要。",
+      "load_error": "無法載入統計資料",
+      "loading": "載入中",
+      "photos": "照片",
+      "photos_sub": "在媒體庫中",
+      "users": "使用者",
+      "users_sub": "帳戶",
+      "videos": "影片",
+      "videos_sub": "媒體庫中"
+    },
+    "user_preferences": {
+      "change_language": {
+        "description": "Change website language specific for this user",
+        "label": "Website language"
+      },
+      "language_selector": {
+        "placeholder": "Select language"
+      },
+      "theme": {
+        "auto": {
+          "label": "與系統相同"
+        },
+        "dark": {
+          "label": "深色"
+        },
+        "description": "變更網站外觀",
+        "light": {
+          "label": "淺色"
+        },
+        "title": "主題偏好設定"
+      },
+      "title": "使用者選項"
+    },
+    "users": {
+      "add_user": {
+        "submit": "新增使用者"
+      },
+      "confirm_delete_user": {
+        "action": "刪除 {{user}}",
+        "description": "<0>確定刪除 <1></1>?</0><p>此操作無法取消</p>",
+        "title": "刪除使用者"
+      },
+      "description": "使用者帳戶、根目錄與管理員權限。",
+      "load_error": "無法載入使用者",
+      "password_reset": {
+        "description": "更改 <1>{{username}}</1> 的密碼",
+        "form": {
+          "label": "新密碼",
+          "placeholder": "密碼",
+          "submit": "提交"
+        },
+        "title": "更改密碼"
+      },
+      "table": {
+        "column_names": {
+          "action": "動作",
+          "capabilities": "能力",
+          "photo_path": "相簿路徑",
+          "username": "使用者名稱"
+        },
+        "new_user": "新增使用者",
+        "row": {
+          "action": {
+            "change_password": "更改密碼",
+            "delete": "刪除",
+            "edit": "更改",
+            "scan": "掃描"
+          },
+          "no_paths": "沒有照片路徑"
+        }
+      },
+      "title": "使用者"
+    },
+    "version_info": {
+      "build_date_title": "編譯日期",
+      "description": "執行中應用程式的版本、建置日期與 GitHub 儲存庫。",
+      "github_title": "GitHub",
+      "title": "Awesome Memories 版本",
+      "version_title": "釋出版本"
+    }
+  },
+  "share_page": {
+    "media": {
+      "title": "已分享媒體"
+    },
+    "protected_share": {
+      "description": "此分享受密碼保護",
+      "password_required_error": "需要密碼",
+      "title": "已保護的分享"
+    },
+    "share_not_found": "找不到分享",
+    "share_not_found_description": "可能此分享已過期或已刪除",
+    "wrong_password": "密碼錯誤，請重試"
+  },
+  "sidebar": {
+    "album": {
+      "album_cover": "相簿封面",
+      "download": {
+        "high-resolutions": {
+          "description": "RAW 影像的高解析度 JPEG",
+          "title": "高解析度"
+        },
+        "originals": {
+          "description": "原始影像和影片",
+          "title": "原始檔案"
+        },
+        "thumbnails": {
+          "description": "低解析度影像，不含影片",
+          "title": "縮圖"
+        },
+        "web-videos": {
+          "description": "已針對網路最佳化的影片",
+          "title": "已轉換影片"
+        }
+      },
+      "reset_cover": "重設封面照片",
+      "set_cover": "設為相簿封面照片",
+      "title_placeholder": "相簿名稱"
+    },
+    "download": {
+      "filesize": {
+        "byte_other": "{{count}} 位元組",
+        "giga_byte_other": "{{count}} GB",
+        "kilo_byte_other": "{{count}} KB",
+        "mega_byte_other": "{{count}} MB",
+        "tera_byte_other": "{{count}} TB"
+      },
+      "table_columns": {
+        "dimensions": "尺寸",
+        "file_size": "大小",
+        "file_type": "類型",
+        "name": "名稱"
+      },
+      "title": "下載"
+    },
+    "location": {
+      "title": "位置"
+    },
+    "media": {
+      "album_path": "相簿路徑",
+      "details": "詳細資料",
+      "exif": {
+        "description": "描述",
+        "exposure_program": {
+          "action_program": "動態模式",
+          "aperture_priority": "光圈優先",
+          "bulb": "曝光模式",
+          "creative_program": "創意模式",
+          "landscape_mode": "風景模式",
+          "manual": "手動模式",
+          "normal_program": "普通模式",
+          "not_defined": "未定義",
+          "portrait_mode": "肖像模式",
+          "shutter_priority": "快門優先"
+        },
+        "flash": {
+          "auto": "自動",
+          "did_not_fire": "未閃光",
+          "fired": "已閃光",
+          "no_flash": "無閃光",
+          "no_flash_function": "無閃光功能",
+          "off": "關閉",
+          "on": "使用",
+          "red_eye_reduction": "減輕紅眼",
+          "return_detected": "偵測到回傳",
+          "return_not_detected": "未偵測到回傳"
+        },
+        "name": {
+          "aperture": "光圈",
+          "camera": "相機",
+          "coordinates": "座標",
+          "date_shot": "拍攝日期",
+          "exposure": "曝光",
+          "exposure_program": "模式",
+          "flash": "閃光燈",
+          "focal_length": "焦距",
+          "iso": "ISO",
+          "lens": "鏡頭",
+          "maker": "製造商"
+        }
+      }
+    },
+    "metadata": {
+      "add_tag": "新增標籤",
+      "conflicts": "中繼資料衝突",
+      "default": "預設",
+      "delete": "刪除",
+      "delete_description": "刪除描述",
+      "description": "描述",
+      "description_lang": "語言",
+      "description_language": "描述語言",
+      "description_text": "描述文字",
+      "edit": "編輯",
+      "edit_description": "編輯描述",
+      "fallback_used": "已使用備援語言",
+      "loading": "正在載入中繼資料...",
+      "new_tag": "新標籤",
+      "no_tags": "沒有標籤",
+      "preferred_language": "偏好語言",
+      "remove_tag": "移除標籤",
+      "revision_conflict": "中繼資料已在其他地方變更。請重新載入後再試一次。",
+      "save_description": "儲存描述",
+      "selected_language": "已選語言",
+      "set_default": "設為預設",
+      "set_default_description": "設為預設",
+      "tags": "標籤",
+      "title": "中繼資料",
+      "update_description": "更新描述",
+      "write_back": {
+        "blockers": "阻擋項目",
+        "cancel": "取消",
+        "changes": "變更",
+        "completed": "寫回完成",
+        "confirm_external": "覆寫外部變更",
+        "execute": "執行寫回",
+        "manifest": "資訊清單",
+        "status": "狀態",
+        "targets": "目標",
+        "title": "寫回計畫",
+        "warnings": "警告"
+      },
+      "write_to_files": "寫入檔案"
+    },
+    "people": {
+      "action_label": {
+        "detach_image": "分離影像",
+        "merge_face": "合併臉孔",
+        "move_face": "移動臉孔"
+      },
+      "confirm_image_detach": "確定要分離這張影像嗎？",
+      "title": "人物"
+    },
+    "sharing": {
+      "add_share": "新增分享",
+      "copy_link": "複製連結",
+      "delete": "刪除分享",
+      "expiration_date": "到期日",
+      "more": "更多",
+      "no_shares_found": "沒有分享",
+      "public_link": "公開連結",
+      "share_label": "分享標籤",
+      "share_label_placeholder": "家人、客戶、網站...",
+      "share_label_update_error": "無法更新分享標籤",
+      "title": "分享選項"
+    }
+  },
+  "sidemenu": {
+    "albums": "相簿",
+    "people": "人物",
+    "photos": "時間線",
+    "places": "地點",
+    "settings": "設定"
+  },
+  "timeline_filter": {
+    "date": {
+      "dropdown_all": "從今天起",
+      "dropdown_year": "{{year}} 年及更早",
+      "label": "日期"
+    }
+  },
+  "title": {
+    "loading_album": "載入相簿",
+    "login": "登入",
+    "people": "人物",
+    "settings": "設定"
+  }
+}

@@ -1,0 +1,116 @@
+"A canonical tag attached to media metadata"
+type MediaMetadataTag {
+  value: String!
+  origin: String!
+  observedAt: Time!
+}
+
+"A localized description variant attached to media metadata"
+type MediaMetadataDescription {
+  lang: String!
+  text: String!
+  origin: String!
+  isDefault: Boolean!
+  observedAt: Time!
+}
+
+"An unresolved metadata conflict"
+type MediaMetadataConflict {
+  field: String!
+  lang: String!
+  reason: String!
+}
+
+"Description selected for a requested language with fallback information"
+type SelectedMediaDescription {
+  text: String!
+  selectedLang: String!
+  requestedLang: String!
+  fallbackUsed: Boolean!
+}
+
+"One file target of a metadata write-back plan"
+type MediaMetadataWriteBackTarget {
+  kind: String!
+  action: String!
+  reason: String!
+}
+
+"A blocker or warning attached to a metadata write-back plan"
+type MediaMetadataWriteBackIssue {
+  code: String!
+  field: String!
+  lang: String!
+  message: String!
+}
+
+"One proposed metadata change in a write-back plan"
+type MediaMetadataWriteBackDiff {
+  target: String!
+  field: String!
+  lang: String!
+  current: String!
+  proposed: String!
+}
+
+"A preview of a metadata write-back computed from current canonical values and files"
+type MediaMetadataWriteBackPlan {
+  mediaId: ID!
+  revision: Int!
+  fingerprint: String!
+  canExecute: Boolean!
+  requiresExternalOverwrite: Boolean!
+  targets: [MediaMetadataWriteBackTarget!]!
+  blockers: [MediaMetadataWriteBackIssue!]!
+  warnings: [MediaMetadataWriteBackIssue!]!
+  diff: [MediaMetadataWriteBackDiff!]!
+}
+
+"Result of an executed metadata write-back"
+type MediaMetadataWriteBackResult {
+  ledgerId: ID!
+  status: String!
+  manifestPath: String!
+  metadata: MediaMetadata!
+}
+
+"Canonical metadata stored in the database for a media item"
+type MediaMetadata {
+  mediaId: ID!
+  revision: Int!
+  syncStatus: String!
+  tags: [MediaMetadataTag!]!
+  descriptions: [MediaMetadataDescription!]!
+  conflicts: [MediaMetadataConflict!]!
+  description(lang: String): SelectedMediaDescription!
+}
+
+extend type Query {
+  "Get canonical metadata for media the logged in user can read"
+  mediaMetadata(mediaId: ID!): MediaMetadata! @isAuthorized
+
+  "Preview a metadata write-back for media the logged in user can write"
+  mediaMetadataWriteBackPlan(mediaId: ID!, expectedRevision: Int!): MediaMetadataWriteBackPlan! @isAuthorized
+}
+
+extend type Mutation {
+  "Replace the canonical tags of media with an optimistic revision check"
+  setMediaTags(mediaId: ID!, tags: [String!]!, expectedRevision: Int!): MediaMetadata! @isAuthorized
+
+  "Create or update one language variant of a media description"
+  setMediaDescription(mediaId: ID!, lang: String!, text: String!, expectedRevision: Int!): MediaMetadata! @isAuthorized
+
+  "Delete one language variant of a media description"
+  deleteMediaDescription(mediaId: ID!, lang: String!, expectedRevision: Int!): MediaMetadata! @isAuthorized
+
+  "Copy a description variant into x-default while keeping the original variant"
+  setMediaDefaultDescription(mediaId: ID!, lang: String!, expectedRevision: Int!): MediaMetadata! @isAuthorized
+
+  "Execute a metadata write-back using a previously fetched plan fingerprint"
+  executeMediaMetadataWriteBack(
+    mediaId: ID!
+    expectedRevision: Int!
+    fingerprint: String!
+    overwriteExternal: Boolean!
+  ): MediaMetadataWriteBackResult! @isAuthorized
+}

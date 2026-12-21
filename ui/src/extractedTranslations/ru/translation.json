@@ -1,0 +1,698 @@
+{
+  "album_access": {
+    "settings": {
+      "access_root_folder": "Доступ к корневой папке",
+      "access_via_group": "Доступ через группу «{{group}}»",
+      "admin_notice": "Системные администраторы имеют доступ ко всем альбомам.",
+      "albums_total": "{{total}} альбомов",
+      "collapse_album": "Свернуть {{name}}",
+      "collapse_all": "Свернуть все",
+      "default_preset": "Набор прав для новых галочек",
+      "delete_error": "Не удалось удалить правило доступа",
+      "description": "Выберите пользователя или группу и отметьте альбомы, к которым у них будет доступ.",
+      "expand_album": "Развернуть {{name}}",
+      "expand_all": "Развернуть все",
+      "granted_summary": "{{granted}} из {{total}} альбомов",
+      "inherited_from": "Унаследовано от «{{name}}»",
+      "inherited_from_group": "Наследуется от «{{album}}» через группу «{{group}}»",
+      "inherited_from_root": "Наследуется от корневой папки «{{name}}»",
+      "load_error": "Не удалось загрузить доступ к альбому",
+      "no_albums": "Нет альбомов",
+      "preset_for_album": "Набор прав для {{name}}",
+      "principal_type": "Тип субъекта",
+      "save_error": "Не удалось сохранить правило доступа",
+      "title": "Доступ к альбому"
+    }
+  },
+  "album_acl": {
+    "actions": "Действия",
+    "album_id": "ID альбома",
+    "allow": "Разрешить",
+    "allowed": "Разрешено",
+    "applied_here": "Применено к этому альбому",
+    "back_to_gallery": "Назад к галерее",
+    "delete": "Удалить",
+    "delete_error": "Не удалось удалить правило ACL",
+    "deny": "Запретить",
+    "edit": "Изменить",
+    "effective_allowed": "Разрешено",
+    "effective_denied": "Запрещено",
+    "effective_error": "Не удалось загрузить действующие права",
+    "effective_submit": "Показать действующие права",
+    "effective_title": "Действующие права",
+    "explanation": "Объяснение",
+    "group": "Группа",
+    "group_badge": "Группа",
+    "group_id": "ID группы",
+    "group_required": "Выберите или введите группу",
+    "inherited_from": "Унаследовано от альбома",
+    "legacy_owner_badge": "Прежний владелец",
+    "no_rules": "Нет прямых правил ACL",
+    "open": "Управление доступом к альбому",
+    "permission": "Право",
+    "permissions": {
+      "download": "Скачивание",
+      "manage": "Управление",
+      "read": "Чтение",
+      "share": "Общий доступ",
+      "write": "Запись"
+    },
+    "preset": "Набор прав",
+    "presets": {
+      "custom": "Пользовательский",
+      "editor": "Редактор",
+      "manager": "Менеджер",
+      "viewer": "Наблюдатель",
+      "viewer_download": "Наблюдатель + скачивание"
+    },
+    "principal": "Субъект",
+    "principal_kinds": {
+      "group": "Группа",
+      "user": "Пользователь"
+    },
+    "principal_type": "Тип субъекта",
+    "retention_note": "Правила ACL не сохраняют доступ к альбому, если его корневой путь отсутствует.",
+    "rule_editor_title": "Добавить или изменить правило",
+    "rules_title": "Прямые правила ACL",
+    "save": "Сохранить правило",
+    "save_error": "Не удалось сохранить правило ACL",
+    "select_group": "Выберите группу",
+    "select_user": "Выберите пользователя",
+    "source": "Источник",
+    "sources": {
+      "anonymous": "Аноним",
+      "default_deny": "Запрет по умолчанию",
+      "direct": "Прямое правило",
+      "group": "Правило группы",
+      "legacy_owner": "Прежний владелец",
+      "system_admin": "Системный администратор"
+    },
+    "title": "Доступ к альбому",
+    "user": "Пользователь",
+    "user_id": "ID пользователя",
+    "user_required": "Выберите или введите пользователя"
+  },
+  "album_face_recognition": {
+    "load_error": "Не удалось загрузить настройки распознавания лиц",
+    "mode_label": "Распознавание лиц",
+    "modes": {
+      "disabled": "Выключено",
+      "enabled": "Включено",
+      "inherit": "Наследовать от родительского альбома"
+    },
+    "status": {
+      "configured_disabled": "Отключено в этом альбоме.",
+      "configured_enabled": "Включено в этом альбоме.",
+      "default_enabled": "Включено по умолчанию.",
+      "global_disabled": "Распознавание лиц отключено на этом сервере.",
+      "inherited_disabled": "Отключено в альбоме «{{album}}».",
+      "inherited_enabled": "Включено в альбоме «{{album}}»."
+    },
+    "title": "Распознавание лиц"
+  },
+  "album_filter": {
+    "only_favorites": "Показать только избранные",
+    "order_direction": {
+      "ascending": "По возрастанию",
+      "descending": "По убыванию"
+    },
+    "sort": "Сортировка",
+    "sort_by": "Отсортировать по",
+    "sort_direction": "Направление сортировки",
+    "sorting_options": {
+      "date_imported": "Дата импортирования",
+      "date_shot": "Дата снимка",
+      "title": "Заголовок",
+      "type": "Вид"
+    }
+  },
+  "database_backup": {
+    "settings": {
+      "cancel": "Отмена",
+      "choose_file": "Выбрать файл резервной копии",
+      "confirm_action": "Восстановить и заменить БД",
+      "confirm_body": "Восстановление файла «{{filename}}» заменит все таблицы базы данных. Оригинальные медиафайлы не изменятся.",
+      "confirm_checkbox": "Понимаю, что текущие данные БД будут заменены",
+      "confirm_consequence_data": "Пользователи, пароли, токены, правила доступа и метаданные будут заменены содержимым резервной копии.",
+      "confirm_consequence_media": "Оригинальные медиафайлы на диске не изменятся.",
+      "confirm_consequence_session": "После восстановления может потребоваться повторный вход.",
+      "confirm_title": "Заменить текущую базу данных?",
+      "description": "Экспортируйте или восстановите базу данных приложения. В архив входят только таблицы БД; оригинальные медиафайлы никогда не изменяются.",
+      "error_busy": "Другая операция резервного копирования или восстановления БД уже выполняется.",
+      "error_export_failed": "Не удалось создать резервную копию базы данных. Попробуйте снова.",
+      "error_failed": "Не удалось восстановить базу данных. Текущая база данных не изменена.",
+      "error_forbidden": "У вас нет прав на выполнение этой операции.",
+      "error_invalid_file": "Выбранный файл не является корректной резервной копией Awesome Memories для этого типа БД.",
+      "error_network": "Не удалось связаться с сервером. Проверьте подключение и попробуйте снова.",
+      "error_scanner_active": "Сейчас выполняется сканирование библиотеки. Дождитесь его завершения и попробуйте снова.",
+      "error_too_large": "Размер файла резервной копии превышает максимально допустимый (4 ГиБ).",
+      "error_unauthorized": "Сессия истекла. Войдите снова и повторите операцию.",
+      "error_unavailable": "Сервис временно недоступен во время восстановления базы данных. Повторите попытку позже.",
+      "export_button": "Скачать резервную копию БД",
+      "export_description": "Скачайте переносимый архив всех таблиц базы данных.",
+      "export_title": "Экспорт базы данных",
+      "exporting": "Создание резервной копии…",
+      "file_hint": "Поддерживаются только резервные копии, созданные этим приложением для того же типа БД.",
+      "file_label": "Файл резервной копии",
+      "no_file_selected": "Файл не выбран",
+      "reload_button": "Перезагрузить страницу / войти снова",
+      "restore_button": "Восстановить БД",
+      "restore_description": "Загрузите архив .ambackup, чтобы заменить текущую базу данных. Перед восстановлением автоматически создаётся страховочная копия.",
+      "restore_success": "База данных успешно восстановлена.",
+      "restore_title": "Восстановление базы данных",
+      "restoring": "Восстановление базы данных…",
+      "summary_rows": "Восстановлено строк",
+      "summary_safety_backup": "Файл страховочной копии",
+      "summary_tables": "Восстановлено таблиц",
+      "title": "Резервная копия БД",
+      "warning_restore": "Восстановление заменяет текущую базу данных целиком и не затрагивает оригинальные медиафайлы.",
+      "warning_runtime_refresh_failed": "База данных восстановлена, но не удалось обновить настройки времени выполнения. Перезагрузите страницу или перезапустите сервер.",
+      "warning_sensitive": "Файлы резервных копий содержат чувствительные данные: пользователей, хеши паролей, токены, правила доступа и метаданные. Храните их в защищённом месте."
+    }
+  },
+  "general": {
+    "action": {
+      "add": "Добавить",
+      "cancel": "Отменить",
+      "remove": "Убрать",
+      "save": "Сохранить"
+    },
+    "back": "Назад",
+    "loading": {
+      "album": "Загрузка альбома",
+      "default": "Загрузка...",
+      "page": "Загрузка страницы",
+      "paginate": {
+        "albums": "Загрузка следующих альбомов",
+        "faces": "Загрузить еще людей",
+        "media": "Загрузить еще медиа"
+      },
+      "shares": "Загрузка доступа..."
+    }
+  },
+  "header": {
+    "search": {
+      "loading": "Загрузка результатов...",
+      "no_results": "Результатов не найдено",
+      "placeholder": "Поиск",
+      "result_type": {
+        "albums": "Альбомы",
+        "media": "Медиа"
+      }
+    }
+  },
+  "login_page": {
+    "field": {
+      "password": "Пароль",
+      "submit": "Войти",
+      "username": "Имя пользователя"
+    },
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "Путь к фото",
+          "placeholder": "/path/to/photos"
+        },
+        "submit": "Настроить Awesome Memories"
+      },
+      "title": "Первичная настройка"
+    },
+    "welcome": "Добро пожаловать в Awesome Memories"
+  },
+  "meta": {
+    "description": "Простая и Удобная Фото Галерея для Личного Сервера"
+  },
+  "people_page": {
+    "action_label": {
+      "back": "Назад",
+      "change_label": "Изменить метку",
+      "detach_images": "Отделить лицо",
+      "hide": "Скрыть",
+      "merge_face": "Объединить лица",
+      "merge_people": "Объединить лица",
+      "move_faces": "Переместить лица",
+      "restore": "Восстановить"
+    },
+    "face_group": {
+      "hidden_notice": "Этот человек скрыт из раздела «Люди» и из распознавания лиц. Нажмите «Восстановить», чтобы вернуть его.",
+      "hidden_section": "Скрытые",
+      "hidden_success": "Человек скрыт. Восстановить его можно в разделе «Скрытые».",
+      "label_placeholder": "Метка",
+      "unlabeled": "Без метки",
+      "unlabeled_person": "Человек без метки",
+      "unlabeled_section": "Без имени"
+    },
+    "modal": {
+      "action": {
+        "merge": "Объединить",
+        "next": "Далее"
+      },
+      "detach_image_faces": {
+        "action": {
+          "detach": "Отсоединить фото с лицами",
+          "select_images": "Выбрать фото для отсоединения"
+        },
+        "description": "Отсоединить выбранные фотографии с лицами из текущей группы и переместить их в новую группу.",
+        "title": "Отсоединить фото с лицами"
+      },
+      "merge_face_groups": {
+        "destination_description": "Выберите группу лиц, в которую нужно объединить остальные группы.",
+        "destination_table": {
+          "title": "Выберете конечное лицо"
+        },
+        "sources_description": "Выберите все группы лиц, которые нужно объединить с целевой группой.",
+        "sources_table": {
+          "title": "Выберите одно или несколько исходных лиц для объединения с:"
+        },
+        "title": "Обьединить группы лиц"
+      },
+      "move_image_faces": {
+        "description": "Переместить выбранные фото из текущей группы в другую группу с лицами.",
+        "destination_face_group_table": {
+          "move_action": "Переместить фото с лицами",
+          "title": "Выберите конечную группу с лицами"
+        },
+        "image_select_table": {
+          "next_action": "Далее",
+          "title": "Выберите фото для перемещения"
+        },
+        "title": "Переместить фото с лицами"
+      }
+    },
+    "recognize_unlabeled_faces_button": "Распознавать непомеченные лица",
+    "recognize_unlabeled_faces_error": "Не удалось распознать непомеченные лица. Попробуйте ещё раз.",
+    "recognize_unlabeled_faces_recognizing": "Распознавание...",
+    "recognize_unlabeled_faces_success": "Распознано лиц: {{count}}",
+    "tableselect_face_group": {
+      "search_faces_placeholder": "Поиск лиц..."
+    },
+    "tableselect_image_faces": {
+      "search_images_placeholder": "Поиск изображений..."
+    }
+  },
+  "photos_page": {
+    "title": "Фотографии"
+  },
+  "places_page": {
+    "title": "Места"
+  },
+  "routes": {
+    "page_not_found": "Страница не найдена"
+  },
+  "search_page": {
+    "empty_query": "Введите поисковый запрос",
+    "title": "Результаты поиска"
+  },
+  "settings": {
+    "account": {
+      "description": "Ваш аккаунт и текущая сессия.",
+      "role_admin": "Администратор",
+      "role_user": "Пользователь",
+      "session_note": "Текущая сессия"
+    },
+    "appearance": {
+      "autosave": "Изменения сохраняются автоматически",
+      "description": "Тема и язык интерфейса для вашего аккаунта."
+    },
+    "concurrent_workers": {
+      "decrease": "Уменьшить число параллельных обработчиков",
+      "description": "Максимальное количество задач по сканированию разрешённых работать одновременно",
+      "increase": "Увеличить число параллельных обработчиков",
+      "title": "Количество одновременных задач"
+    },
+    "groups": {
+      "actions": "Действия",
+      "add_member": "Добавить участника",
+      "add_member_error": "Не удалось добавить участника",
+      "confirm_delete_description": "При этом также удаляются участники группы и правила альбомов.",
+      "confirm_delete_title": "Удалить группу",
+      "create": "Создать группу",
+      "create_error": "Не удалось создать группу",
+      "delete": "Удалить",
+      "delete_error": "Не удалось удалить группу",
+      "description": "Объединяйте пользователей в группы и назначайте группам доступ к альбомам.",
+      "description_field": "Описание",
+      "edit": "Изменить",
+      "load_error": "Не удалось загрузить группы",
+      "member_select": "Выберите пользователя",
+      "members": "Участники",
+      "members_count_few": "{{count}} участника",
+      "members_count_many": "{{count}} участников",
+      "members_count_one": "{{count}} участник",
+      "members_count_other": "{{count}} участника",
+      "name": "Название",
+      "name_required": "Введите название группы",
+      "new_group": "Новая группа",
+      "no_available_users": "Нет пользователей для добавления",
+      "no_groups": "Нет групп",
+      "no_members": "Нет участников",
+      "remove_member": "Убрать",
+      "remove_member_error": "Не удалось убрать участника",
+      "save": "Сохранить",
+      "select_member": "Выберите пользователя",
+      "title": "Группы",
+      "update_error": "Не удалось обновить группу"
+    },
+    "logout": "Выйти",
+    "page": {
+      "subtitle_admin": "Внешний вид, сканирование библиотеки, пользователи, группы и доступ к альбомам.",
+      "subtitle_user": "Внешний вид и настройки вашего аккаунта."
+    },
+    "periodic_scanner": {
+      "checkbox_label": "Включить переодическое сканирование",
+      "description": "Автоматически сканировать библиотеку по расписанию",
+      "field": {
+        "description": "Как часто должно запускаться автоматическое сканирование",
+        "label": "Интервал переодического сканирования"
+      },
+      "interval_unit": {
+        "days": "День",
+        "hour": "Час",
+        "minutes": "Минута",
+        "months": "Месяц",
+        "seconds": "Секунда"
+      },
+      "title": "Переодическое сканирование"
+    },
+    "scanner": {
+      "description": "Сканирование библиотеки на наличие обновлённых или новых медиа",
+      "scan_all_users": "Сканировать библиотеку",
+      "status_albums_progress_title": "Прогресс по альбомам",
+      "status_checking_files_title": "Проверка файлов",
+      "status_complete_meta": "Все альбомы из очереди обработаны",
+      "status_complete_title": "Сканирование завершено",
+      "status_counting_title": "Подсчет количества медиа файлов",
+      "status_file_meta": "Альбом {{album}} из {{albumTotal}} · {{inProgress}} в работе · {{waiting}} в очереди",
+      "status_file_progress": "{{completed}} из {{total}} файлов",
+      "status_file_progress_label": "Прогресс файлов",
+      "status_load_error": "Не удалось загрузить состояние сканера",
+      "status_meta": "{{inProgress}} в работе · {{waiting}} в очереди",
+      "status_processing_files_title": "Обработка файлов",
+      "status_progress": "{{completed}} из {{total}} альбомов",
+      "status_progress_label": "Прогресс сканирования",
+      "status_scanning_button": "Сканирование…",
+      "status_scanning_title": "Идёт сканирование",
+      "title": "Сканер",
+      "title_panel": "Сканер библиотеки"
+    },
+    "sections": {
+      "about": "О приложении",
+      "account": "Аккаунт",
+      "album_access": "Доступ к альбомам",
+      "appearance": "Внешний вид",
+      "database_backup": "Резервная копия БД",
+      "group_admin": "Администрирование",
+      "group_personal": "Личные",
+      "group_system": "Система",
+      "groups": "Группы",
+      "scanner": "Сканер библиотеки",
+      "stats": "Статистика библиотеки",
+      "title": "Разделы настроек",
+      "users": "Пользователи"
+    },
+    "stats": {
+      "albums": "Альбомы",
+      "albums_sub": "включая вложенные",
+      "catalog_estimate": "Примерное количество медиа файлов в каталоге - {{files}}",
+      "description": "Сводка по медиабиблиотеке, альбомам и учётным записям.",
+      "load_error": "Не удалось загрузить статистику",
+      "loading": "Загрузка",
+      "photos": "Фотографии",
+      "photos_sub": "в библиотеке",
+      "users": "Пользователи",
+      "users_sub": "учётные записи",
+      "videos": "Видео",
+      "videos_sub": "в библиотеке"
+    },
+    "user_preferences": {
+      "change_language": {
+        "description": "Поменять язык сайта только для этого пользователя",
+        "label": "Язык сайта"
+      },
+      "language_selector": {
+        "placeholder": "Выбрать язык"
+      },
+      "theme": {
+        "auto": {
+          "label": "Как в системе"
+        },
+        "dark": {
+          "label": "Тёмная"
+        },
+        "description": "Изменить оформление сайта",
+        "light": {
+          "label": "Светлая"
+        },
+        "title": "Настройки темы"
+      },
+      "title": "Пользовательские настройки"
+    },
+    "users": {
+      "add_user": {
+        "submit": "Добавить пользователя"
+      },
+      "confirm_delete_user": {
+        "action": "Удалить {{user}}",
+        "description": "<0>Вы уверены что хотите удалить <1></1>?</0><p>Это действие необратимо</p>",
+        "title": "Удалить пользователя"
+      },
+      "description": "Учётные записи, корневые папки и права администратора.",
+      "load_error": "Не удалось загрузить пользователей",
+      "password_reset": {
+        "description": "Поменять пароль для <1></1>",
+        "form": {
+          "label": "Новый пароль",
+          "placeholder": "пароль",
+          "submit": "Поменять пароль"
+        },
+        "title": "Поменять пароль"
+      },
+      "table": {
+        "column_names": {
+          "action": "Действие",
+          "capabilities": "Возможности",
+          "photo_path": "Путь к фото",
+          "username": "Имя пользователя"
+        },
+        "new_user": "Новый пользователь",
+        "row": {
+          "action": {
+            "change_password": "Поменять пароль",
+            "delete": "Удалить",
+            "edit": "Редактировать",
+            "scan": "Сканировать"
+          },
+          "no_paths": "Нет путей к фотографиям"
+        }
+      },
+      "title": "Пользователи"
+    },
+    "version_info": {
+      "build_date_title": "Дата сборки",
+      "description": "Версия, дата сборки и GitHub-репозиторий запущенного приложения.",
+      "github_title": "GitHub",
+      "title": "Версия Awesome Memories",
+      "version_title": "Версия релиза"
+    }
+  },
+  "share_page": {
+    "media": {
+      "title": "Общее медиа"
+    },
+    "protected_share": {
+      "description": "Это общее медиа защищено паролем.",
+      "password_required_error": "Требуется пароль",
+      "title": "Защищённое медиа"
+    },
+    "share_not_found": "Общее медиа не найдено",
+    "share_not_found_description": "Возможно это общее медиа было удалено или время доступа истекло.",
+    "wrong_password": "Неправильный пароль, пожалуйста попробуйте снова."
+  },
+  "sidebar": {
+    "album": {
+      "album_cover": "Обложка альбома",
+      "download": {
+        "high-resolutions": {
+          "description": "JPEG высокого разрешения из RAW-изображений",
+          "title": "Высокое разрешение"
+        },
+        "originals": {
+          "description": "Оригинальные изображения и видео",
+          "title": "Оригиналы"
+        },
+        "thumbnails": {
+          "description": "Изображения низкого разрешения, без видео",
+          "title": "Миниатюры"
+        },
+        "web-videos": {
+          "description": "Видео, оптимизированные для веба",
+          "title": "Конвертированные видео"
+        }
+      },
+      "reset_cover": "Сбросить обложку",
+      "set_cover": "Сделать обложкой альбома",
+      "title_placeholder": "Название альбома"
+    },
+    "download": {
+      "filesize": {
+        "byte_few": "{{count}} байта",
+        "byte_many": "{{count}} байт",
+        "byte_one": "{{count}} байт",
+        "byte_other": "{{count}} байта",
+        "giga_byte_few": "{{count}} ГБ",
+        "giga_byte_many": "{{count}} ГБ",
+        "giga_byte_one": "{{count}} ГБ",
+        "giga_byte_other": "{{count}} ГБ",
+        "kilo_byte_few": "{{count}} КБ",
+        "kilo_byte_many": "{{count}} КБ",
+        "kilo_byte_one": "{{count}} КБ",
+        "kilo_byte_other": "{{count}} КБ",
+        "mega_byte_few": "{{count}} МБ",
+        "mega_byte_many": "{{count}} МБ",
+        "mega_byte_one": "{{count}} МБ",
+        "mega_byte_other": "{{count}} МБ",
+        "tera_byte_few": "{{count}} ТБ",
+        "tera_byte_many": "{{count}} ТБ",
+        "tera_byte_one": "{{count}} ТБ",
+        "tera_byte_other": "{{count}} ТБ"
+      },
+      "table_columns": {
+        "dimensions": "Габариты",
+        "file_size": "Размер",
+        "file_type": "Тип",
+        "name": "Имя"
+      },
+      "title": "Скачать"
+    },
+    "location": {
+      "title": "Местоположение"
+    },
+    "media": {
+      "album_path": "Путь к альбому",
+      "details": "Детали",
+      "exif": {
+        "description": "Описание",
+        "exposure_program": {
+          "action_program": "Действие программа",
+          "aperture_priority": "Приоритет диафрагмы",
+          "bulb": "Лампа",
+          "creative_program": "Творческая программа",
+          "landscape_mode": "Ландшафтный режим",
+          "manual": "Ручной",
+          "normal_program": "Нормальная программа",
+          "not_defined": "Не определен",
+          "portrait_mode": "Портретный режим",
+          "shutter_priority": "Приоритет выдержки"
+        },
+        "flash": {
+          "auto": "Авто",
+          "did_not_fire": "Не сработала",
+          "fired": "Сработала",
+          "no_flash": "Без вспышки",
+          "no_flash_function": "Функция без вспышки",
+          "off": "Выкл.",
+          "on": "Вкл.",
+          "red_eye_reduction": "Уменьшение эф. красных глаз",
+          "return_detected": "Обнаружен возврат",
+          "return_not_detected": "Возврат не обнаружен"
+        },
+        "name": {
+          "aperture": "Диафрагма",
+          "camera": "Камера",
+          "coordinates": "Координаты",
+          "date_shot": "Дата снимка",
+          "exposure": "Экспозиция",
+          "exposure_program": "Программа",
+          "flash": "Вспышка",
+          "focal_length": "Фокусное расстояние",
+          "iso": "ISO",
+          "lens": "Линза",
+          "maker": "Производитель"
+        }
+      }
+    },
+    "metadata": {
+      "add_tag": "Добавить тег",
+      "conflicts": "Конфликты метаданных",
+      "default": "По умолчанию",
+      "delete": "Удалить",
+      "delete_description": "Удалить описание",
+      "description": "Описание",
+      "description_lang": "Язык",
+      "description_language": "Язык описания",
+      "description_text": "Текст описания",
+      "edit": "Изменить",
+      "edit_description": "Изменить описание",
+      "fallback_used": "Использован резервный язык",
+      "loading": "Загрузка метаданных...",
+      "new_tag": "Новый тег",
+      "no_tags": "Нет тегов",
+      "preferred_language": "Предпочитаемый язык",
+      "remove_tag": "Удалить тег",
+      "revision_conflict": "Метаданные изменены в другом месте. Перезагрузите и повторите попытку.",
+      "save_description": "Сохранить описание",
+      "selected_language": "Выбранный язык",
+      "set_default": "Сделать по умолчанию",
+      "set_default_description": "Сделать по умолчанию",
+      "tags": "Теги",
+      "title": "Метаданные",
+      "update_description": "Обновить описание",
+      "write_back": {
+        "blockers": "Блокеры",
+        "cancel": "Отмена",
+        "changes": "Изменения",
+        "completed": "Запись выполнена",
+        "confirm_external": "Перезаписать внешние изменения",
+        "execute": "Выполнить запись",
+        "manifest": "Манифест",
+        "status": "Статус",
+        "targets": "Цели",
+        "title": "План записи",
+        "warnings": "Предупреждения"
+      },
+      "write_to_files": "Записать в файлы"
+    },
+    "people": {
+      "action_label": {
+        "detach_image": "Отделить изображение",
+        "merge_face": "Объединить лица",
+        "move_face": "Переместить лицо"
+      },
+      "confirm_image_detach": "Вы уверены, что хотите отделить это изображение?",
+      "title": "Люди"
+    },
+    "sharing": {
+      "add_share": "Поделится",
+      "copy_link": "Скопировать ссылку",
+      "delete": "Удалить",
+      "expiration_date": "Срок действия",
+      "more": "Ещё",
+      "no_shares_found": "Нет доступа",
+      "public_link": "Общедоступная ссылка",
+      "share_label": "Метка ссылки",
+      "share_label_placeholder": "Семья, клиент, веб-сайт...",
+      "share_label_update_error": "Не удалось обновить метку ссылки",
+      "title": "Настройки доступа"
+    }
+  },
+  "sidemenu": {
+    "albums": "Альбомы",
+    "people": "Люди",
+    "photos": "Фото",
+    "places": "Места",
+    "settings": "Настройки"
+  },
+  "timeline_filter": {
+    "date": {
+      "dropdown_all": "С сегодняшнего дня",
+      "dropdown_year": "{{year}} и ранее",
+      "label": "Дата"
+    }
+  },
+  "title": {
+    "loading_album": "Загрузка альбома",
+    "login": "Имя пользователя",
+    "people": "Люди",
+    "settings": "Настройки"
+  }
+}

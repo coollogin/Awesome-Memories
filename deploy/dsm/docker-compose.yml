@@ -1,0 +1,94 @@
+name: awesome-memories
+
+services:
+  awesome-memories:
+    container_name: awesome-memories
+    image: "${AWESOME_MEMORIES_IMAGE:?set AWESOME_MEMORIES_IMAGE}"
+    user: "${PUID:?set PUID}:${PGID:?set PGID}"
+    group_add:
+      - "${AWESOME_MEMORIES_EXTRA_GROUP_GID:-101}"
+    restart: unless-stopped
+    stop_grace_period: 30s
+    ports:
+      - "${AWESOME_MEMORIES_HOST_PORT:?set AWESOME_MEMORIES_HOST_PORT}:5105"
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    environment:
+      AWESOME_MEMORIES_DATABASE_DRIVER: mysql
+      AWESOME_MEMORIES_MYSQL_URL: "${MARIADB_USER:?set MARIADB_USER}:${MARIADB_PASSWORD:?set MARIADB_PASSWORD}@tcp(mariadb:3306)/${MARIADB_DATABASE:?set MARIADB_DATABASE}"
+      AWESOME_MEMORIES_LISTEN_IP: 0.0.0.0
+      AWESOME_MEMORIES_LISTEN_PORT: "5105"
+      AWESOME_MEMORIES_MEDIA_CACHE: /home/awesome-memories/media-cache
+      AWESOME_MEMORIES_DATABASE_BACKUP_PATH: /backups/database
+      AWESOME_MEMORIES_METADATA_BACKUP_PATH: /backups/metadata
+      AWESOME_MEMORIES_MEDIA_PROBE_TIMEOUT: "${AWESOME_MEMORIES_MEDIA_PROBE_TIMEOUT:-5}"
+      MAPBOX_TOKEN: "${MAPBOX_TOKEN:-}"
+    volumes:
+      - "${HOST_AWESOME_MEMORIES_LOCATION:?set HOST_AWESOME_MEMORIES_LOCATION}/media-cache:/home/awesome-memories/media-cache"
+      - "${HOST_AWESOME_MEMORIES_MEDIA_ROOT:?set HOST_AWESOME_MEMORIES_MEDIA_ROOT}:/photos:${AWESOME_MEMORIES_MEDIA_ACCESS:-ro}"
+      - "${HOST_AWESOME_MEMORIES_BACKUP:?set HOST_AWESOME_MEMORIES_BACKUP}:/backups"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          curl --fail "http://localhost:$${AWESOME_MEMORIES_LISTEN_PORT}/api/graphql" -X POST
+          -H 'Content-Type: application/json'
+          --data-raw '{"operationName":"CheckInitialSetup","variables":{},"query":"query CheckInitialSetup { siteInfo { initialSetup }}"}'
+          || exit 1
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    security_opt:
+      - "no-new-privileges:true"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - app
+      - db
+
+  mariadb:
+    container_name: awesome-memories-mariadb
+    image: "${MARIADB_IMAGE:?set MARIADB_IMAGE}"
+    restart: unless-stopped
+    stop_grace_period: 30s
+    command:
+      - "--character-set-server=utf8mb4"
+      - "--collation-server=utf8mb4_unicode_ci"
+      - "--transaction-isolation=READ-COMMITTED"
+    environment:
+      MARIADB_DATABASE: "${MARIADB_DATABASE:?set MARIADB_DATABASE}"
+      MARIADB_USER: "${MARIADB_USER:?set MARIADB_USER}"
+      MARIADB_PASSWORD: "${MARIADB_PASSWORD:?set MARIADB_PASSWORD}"
+      MARIADB_ROOT_PASSWORD: "${MARIADB_ROOT_PASSWORD:?set MARIADB_ROOT_PASSWORD}"
+      MARIADB_AUTO_UPGRADE: "1"
+    volumes:
+      - "${HOST_AWESOME_MEMORIES_LOCATION:?set HOST_AWESOME_MEMORIES_LOCATION}/database:/var/lib/mysql"
+    healthcheck:
+      test:
+        - CMD
+        - healthcheck.sh
+        - "--connect"
+        - "--innodb_initialized"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    security_opt:
+      - "no-new-privileges:true"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - db
+
+networks:
+  app:
+  db:
+    internal: true

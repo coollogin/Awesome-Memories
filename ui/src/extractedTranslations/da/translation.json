@@ -1,0 +1,686 @@
+{
+  "album_access": {
+    "settings": {
+      "access_root_folder": "Adgang til rodmappe",
+      "access_via_group": "Adgang via gruppe \"{{group}}\"",
+      "admin_notice": "Systemadministratorer har adgang til alle albummer.",
+      "albums_total": "{{total}} albums",
+      "collapse_album": "Skjul {{name}}",
+      "collapse_all": "Skjul alle",
+      "default_preset": "Forudindstilling til nye afkrydsningsfelter",
+      "delete_error": "Kunne ikke slette adgangsregel",
+      "description": "Vælg en bruger eller gruppe, og marker de albummer, de kan få adgang til.",
+      "expand_album": "Udvid {{name}}",
+      "expand_all": "Udvid alle",
+      "granted_summary": "{{granted}} af {{total}} albums",
+      "inherited_from": "Arvet fra \"{{name}}\"",
+      "inherited_from_group": "Nedarvet fra \"{{album}}\" via gruppe \"{{group}}\"",
+      "inherited_from_root": "Nedarvet fra rodmappen \"{{name}}\"",
+      "load_error": "Kunne ikke indlæse albumadgang",
+      "no_albums": "Ingen albummer",
+      "preset_for_album": "Forudindstilling for {{name}}",
+      "principal_type": "Aktørtype",
+      "save_error": "Kunne ikke gemme adgangsregel",
+      "title": "Albumadgang"
+    }
+  },
+  "album_acl": {
+    "actions": "Handlinger",
+    "album_id": "Album-ID",
+    "allow": "Tillad",
+    "allowed": "Tilladt",
+    "applied_here": "Anvendt på dette album",
+    "back_to_gallery": "Tilbage til galleriet",
+    "delete": "Slet",
+    "delete_error": "Kunne ikke slette ACL-regel",
+    "deny": "Afvis",
+    "edit": "Rediger",
+    "effective_allowed": "Tilladt",
+    "effective_denied": "Afvist",
+    "effective_error": "Kunne ikke indlæse gældende tilladelser",
+    "effective_submit": "Vis gældende tilladelser",
+    "effective_title": "Gældende tilladelser",
+    "explanation": "Forklaring",
+    "group": "Gruppe",
+    "group_badge": "Gruppe",
+    "group_id": "Gruppe-ID",
+    "group_required": "Vælg eller indtast en gruppe",
+    "inherited_from": "Arvet fra album",
+    "legacy_owner_badge": "Tidligere ejer",
+    "no_rules": "Ingen direkte ACL-regler",
+    "open": "Administrer albumadgang",
+    "permission": "Tilladelse",
+    "permissions": {
+      "download": "Download",
+      "manage": "Administrer",
+      "read": "Læs",
+      "share": "Del",
+      "write": "Skriv"
+    },
+    "preset": "Tilladelsesforudindstilling",
+    "presets": {
+      "custom": "Tilpasset",
+      "editor": "Redaktør",
+      "manager": "Leder",
+      "viewer": "Seer",
+      "viewer_download": "Seer + download"
+    },
+    "principal": "Aktør",
+    "principal_kinds": {
+      "group": "Gruppe",
+      "user": "Bruger"
+    },
+    "principal_type": "Aktørtype",
+    "retention_note": "ACL-regler gør ikke et album tilgængeligt, hvis dets rodsti mangler.",
+    "rule_editor_title": "Tilføj eller rediger regel",
+    "rules_title": "Direkte ACL-regler",
+    "save": "Gem regel",
+    "save_error": "Kunne ikke gemme ACL-regel",
+    "select_group": "Vælg gruppe",
+    "select_user": "Vælg bruger",
+    "source": "Kilde",
+    "sources": {
+      "anonymous": "Anonym",
+      "default_deny": "Afvis som standard",
+      "direct": "Direkte regel",
+      "group": "Grupperegel",
+      "legacy_owner": "Tidligere ejer",
+      "system_admin": "Systemadministrator"
+    },
+    "title": "Albumadgang",
+    "user": "Bruger",
+    "user_id": "Bruger-ID",
+    "user_required": "Vælg eller indtast en bruger"
+  },
+  "album_face_recognition": {
+    "load_error": "Kunne ikke indlæse indstillinger for ansigtsgenkendelse",
+    "mode_label": "Ansigtsgenkendelse",
+    "modes": {
+      "disabled": "Deaktiveret",
+      "enabled": "Aktiveret",
+      "inherit": "Arv fra overordnet album"
+    },
+    "status": {
+      "configured_disabled": "Deaktiveret på dette album.",
+      "configured_enabled": "Aktiveret på dette album.",
+      "default_enabled": "Aktiveret som standard.",
+      "global_disabled": "Ansigtsgenkendelse er deaktiveret på denne server.",
+      "inherited_disabled": "Deaktiveret af \"{{album}}\".",
+      "inherited_enabled": "Aktiveret af \"{{album}}\"."
+    },
+    "title": "Ansigtsgenkendelse"
+  },
+  "album_filter": {
+    "only_favorites": "Vis kun favoritter",
+    "order_direction": {
+      "ascending": "Stigende",
+      "descending": "Faldende"
+    },
+    "sort": "Sorter",
+    "sort_by": "Sorter efter",
+    "sort_direction": "Sorteringsretning",
+    "sorting_options": {
+      "date_imported": "Dato for importering",
+      "date_shot": "Dato",
+      "title": "Titel",
+      "type": "Type"
+    }
+  },
+  "database_backup": {
+    "settings": {
+      "cancel": "Annuller",
+      "choose_file": "Vælg sikkerhedskopifil",
+      "confirm_action": "Gendan og erstat database",
+      "confirm_body": "Gendannelse af “{{filename}}” erstatter alle databasetabeller. Originale mediefiler ændres ikke.",
+      "confirm_checkbox": "Jeg forstår, at den aktuelle database vil blive erstattet",
+      "confirm_consequence_data": "Brugere, adgangskoder, tokens, adgangsregler og metadata erstattes med sikkerhedskopiens indhold.",
+      "confirm_consequence_media": "Originale mediefiler på disken ændres ikke.",
+      "confirm_consequence_session": "Du skal muligvis logge ind igen efter gendannelsen.",
+      "confirm_title": "Erstat den aktuelle database?",
+      "description": "Eksportér eller gendan applikationens database. Kun databasetabeller medtages; de originale mediefiler ændres aldrig.",
+      "error_busy": "En anden databasebackup eller -gendannelse er allerede i gang.",
+      "error_export_failed": "Sikkerhedskopien af databasen kunne ikke oprettes. Prøv igen.",
+      "error_failed": "Databasen kunne ikke gendannes. Den aktuelle database blev ikke ændret.",
+      "error_forbidden": "Du har ikke tilladelse til at udføre denne handling.",
+      "error_invalid_file": "Den valgte fil er ikke en gyldig Awesome Memories-databasesikkerhedskopi til denne databasetype.",
+      "error_network": "Serveren kunne ikke nås. Kontrollér din forbindelse, og prøv igen.",
+      "error_scanner_active": "Biblioteksscanneren kører lige nu. Vent på, at scanningen er færdig, og prøv igen.",
+      "error_too_large": "Sikkerhedskopifilen overskrider den maksimalt tilladte størrelse (4 GiB).",
+      "error_unauthorized": "Din session er udløbet. Log ind igen, og prøv igen.",
+      "error_unavailable": "Tjenesten er midlertidigt utilgængelig under gendannelse af databasen. Prøv igen om lidt.",
+      "export_button": "Download sikkerhedskopi af database",
+      "export_description": "Download et bærbart arkiv med alle databasetabeller.",
+      "export_title": "Eksportér database",
+      "exporting": "Opretter sikkerhedskopi…",
+      "file_hint": "Kun sikkerhedskopier oprettet af dette program til samme databasetype understøttes.",
+      "file_label": "Sikkerhedskopifil",
+      "no_file_selected": "Ingen fil valgt",
+      "reload_button": "Genindlæs side / log ind igen",
+      "restore_button": "Gendan database",
+      "restore_description": "Upload et .ambackup-arkiv for at erstatte den aktuelle database. Der oprettes automatisk en sikkerhedskopi før gendannelsen.",
+      "restore_success": "Databasen blev gendannet.",
+      "restore_title": "Gendan database",
+      "restoring": "Gendanner database…",
+      "summary_rows": "Gendannede rækker",
+      "summary_safety_backup": "Sikkerhedskopifil",
+      "summary_tables": "Gendannede tabeller",
+      "title": "Sikkerhedskopi af database",
+      "warning_restore": "Gendannelse erstatter hele den aktuelle database og rører ikke de originale mediefiler.",
+      "warning_runtime_refresh_failed": "Databasen blev gendannet, men kørselsindstillingerne kunne ikke opdateres. Genindlæs siden, eller genstart serveren.",
+      "warning_sensitive": "Sikkerhedskopier indeholder følsomme data, herunder brugere, adgangskodehashes, tokens, adgangsregler og metadata. Opbevar dem sikkert."
+    }
+  },
+  "general": {
+    "action": {
+      "add": "Tilføj",
+      "cancel": "Annuller",
+      "remove": "Fjern",
+      "save": "Gem"
+    },
+    "back": "Tilbage",
+    "loading": {
+      "album": "Loader album",
+      "default": "Loader...",
+      "page": "Loader side",
+      "paginate": {
+        "albums": "Indlæser flere albummer",
+        "faces": "Loader flere personer",
+        "media": "Loader flere medier"
+      },
+      "shares": "Loader delinger..."
+    }
+  },
+  "header": {
+    "search": {
+      "loading": "Loader resultater...",
+      "no_results": "Fandt ingen resultater",
+      "placeholder": "Søg",
+      "result_type": {
+        "albums": "Albums",
+        "media": "Medie"
+      }
+    }
+  },
+  "login_page": {
+    "field": {
+      "password": "Adgangskode",
+      "submit": "Log ind",
+      "username": "Brugernavn"
+    },
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "Billedesti",
+          "placeholder": "/sti/til/billeder"
+        },
+        "submit": "Opsæt Awesome Memories"
+      },
+      "title": "Førstegangsopsætning"
+    },
+    "welcome": "Velkommen til Awesome Memories"
+  },
+  "meta": {
+    "description": "Simpelt og Brugervenligt Photo-galleri for Personlige Servere"
+  },
+  "people_page": {
+    "action_label": {
+      "back": "Tilbage",
+      "change_label": "Ændre navn",
+      "detach_images": "Løsriv billeder",
+      "hide": "Skjul",
+      "merge_face": "Flet ansigt",
+      "merge_people": "Sammenflet personer",
+      "move_faces": "Flyt ansigter",
+      "restore": "Gendan"
+    },
+    "face_group": {
+      "hidden_notice": "Denne person er skjult fra Personer og ansigtsgenkendelse. Brug Gendan for at vise personen igen.",
+      "hidden_section": "Skjulte",
+      "hidden_success": "Personen er skjult. Du kan gendanne personen i afsnittet Skjulte.",
+      "label_placeholder": "Navn",
+      "unlabeled": "Ikke navngivet",
+      "unlabeled_person": "Ikke navngivet person",
+      "unlabeled_section": "Unavngivne"
+    },
+    "modal": {
+      "action": {
+        "merge": "Sammenflet",
+        "next": "Næste"
+      },
+      "detach_image_faces": {
+        "action": {
+          "detach": "Løsriv billeder",
+          "select_images": "Vælg billeder som skal løsrives"
+        },
+        "description": "Løsriv valgte billeder fra denne gruppe og flyt dem til sin egen gruppe",
+        "title": "Løsriv Billeder"
+      },
+      "merge_face_groups": {
+        "destination_description": "Vælg den ansigtsgruppe, som de andre grupper skal flettes ind i.",
+        "destination_table": {
+          "title": "Vælg destinationsgruppe"
+        },
+        "sources_description": "Vælg alle ansigtsgrupper, der skal flettes ind i destinationsgruppen.",
+        "sources_table": {
+          "title": "Vælg et eller flere kildeansigter, der skal flettes ind i:"
+        },
+        "title": "Vælg gruppe at flette med"
+      },
+      "move_image_faces": {
+        "description": "Flyt valgte billeder fra denne gruppe til en anden gruppe",
+        "destination_face_group_table": {
+          "move_action": "Flyt ansigter",
+          "title": "Vælg destinationsgruppe"
+        },
+        "image_select_table": {
+          "next_action": "Næste",
+          "title": "Vælg billeder som skal flyttes"
+        },
+        "title": "Flyt Ansigter"
+      }
+    },
+    "recognize_unlabeled_faces_button": "Genkend ikke navngivede ansigter",
+    "recognize_unlabeled_faces_error": "Kunne ikke genkende umærkede ansigter. Prøv igen.",
+    "recognize_unlabeled_faces_recognizing": "Genkender...",
+    "recognize_unlabeled_faces_success": "Genkendte ansigter: {{count}}",
+    "tableselect_face_group": {
+      "search_faces_placeholder": "Søg ansigter..."
+    },
+    "tableselect_image_faces": {
+      "search_images_placeholder": "Søg billeder..."
+    }
+  },
+  "photos_page": {
+    "title": "Tidslinje"
+  },
+  "places_page": {
+    "title": "Kort"
+  },
+  "routes": {
+    "page_not_found": "Side ikke fundet"
+  },
+  "search_page": {
+    "empty_query": "Indtast en søgeforespørgsel",
+    "title": "Søgeresultater"
+  },
+  "settings": {
+    "account": {
+      "description": "Din konto og aktuelle session.",
+      "role_admin": "Administrator",
+      "role_user": "Bruger",
+      "session_note": "Aktuel session"
+    },
+    "appearance": {
+      "autosave": "Ændringer gemmes automatisk",
+      "description": "Tema og sprog i brugerfladen for din konto."
+    },
+    "concurrent_workers": {
+      "decrease": "Reducer antallet af parallelle arbejdere",
+      "description": "Det maksimale antal medier som må skannes samtidig",
+      "increase": "Øg antallet af parallelle arbejdere",
+      "title": "Samtidige scanner-arbejdere"
+    },
+    "groups": {
+      "actions": "Handlinger",
+      "add_member": "Tilføj medlem",
+      "add_member_error": "Kunne ikke tilføje medlem",
+      "confirm_delete_description": "Dette fjerner også dets medlemmer og albumregler.",
+      "confirm_delete_title": "Slet gruppe",
+      "create": "Opret gruppe",
+      "create_error": "Kunne ikke oprette gruppe",
+      "delete": "Slet",
+      "delete_error": "Kunne ikke slette gruppe",
+      "description": "Organiser brugere i grupper, og tildel albumadgang til grupper.",
+      "description_field": "Beskrivelse",
+      "edit": "Rediger",
+      "load_error": "Kunne ikke indlæse grupper",
+      "member_select": "Vælg bruger",
+      "members": "Medlemmer",
+      "members_count_one": "{{count}} medlem",
+      "members_count_other": "{{count}} medlemmer",
+      "name": "Navn",
+      "name_required": "Indtast et gruppenavn",
+      "new_group": "Ny gruppe",
+      "no_available_users": "Ingen brugere at tilføje",
+      "no_groups": "Ingen grupper",
+      "no_members": "Ingen medlemmer",
+      "remove_member": "Fjern",
+      "remove_member_error": "Kunne ikke fjerne medlem",
+      "save": "Gem",
+      "select_member": "Vælg bruger",
+      "title": "Grupper",
+      "update_error": "Kunne ikke opdatere gruppe"
+    },
+    "logout": "Log ud",
+    "page": {
+      "subtitle_admin": "Udseende, biblioteksscanning, brugere, grupper og albumadgang.",
+      "subtitle_user": "Udseende og indstillinger for din konto."
+    },
+    "periodic_scanner": {
+      "checkbox_label": "Aktiver periodiske scanner",
+      "description": "Scan automatisk alle brugere for nye medier efter en tidsplan",
+      "field": {
+        "description": "Hvor ofte scanneren bør udføre automatiske scanninger af alle brugere",
+        "label": "Periodiske scanningsintervaller"
+      },
+      "interval_unit": {
+        "days": "Dage",
+        "hour": "Timer",
+        "minutes": "Minutter",
+        "months": "Måneder",
+        "seconds": "Sekunder"
+      },
+      "title": "Periodisk scanner"
+    },
+    "scanner": {
+      "description": "Vil scanne alle brugere for nye eller opdaterede medier",
+      "scan_all_users": "Scan alle brugere",
+      "status_albums_progress_title": "Albumfremdrift",
+      "status_checking_files_title": "Kontrollerer filer",
+      "status_complete_meta": "Alle albummer i køen er behandlet",
+      "status_complete_title": "Scanning fuldført",
+      "status_counting_title": "Optælling af mediefiler",
+      "status_file_meta": "Album {{album}} af {{albumTotal}} · {{inProgress}} i gang · {{waiting}} i kø",
+      "status_file_progress": "{{completed}} af {{total}} filer",
+      "status_file_progress_label": "Filfremdrift",
+      "status_load_error": "Kunne ikke indlæse scannerstatus",
+      "status_meta": "{{inProgress}} i gang · {{waiting}} i kø",
+      "status_processing_files_title": "Behandler filer",
+      "status_progress": "{{completed}} af {{total}} albummer",
+      "status_progress_label": "Scannefremdrift",
+      "status_scanning_button": "Scanner…",
+      "status_scanning_title": "Scanner i gang",
+      "title": "Scanner",
+      "title_panel": "Biblioteksscanner"
+    },
+    "sections": {
+      "about": "Om",
+      "account": "Konto",
+      "album_access": "Albumadgang",
+      "appearance": "Udseende",
+      "database_backup": "Sikkerhedskopi af database",
+      "group_admin": "Administration",
+      "group_personal": "Personligt",
+      "group_system": "System",
+      "groups": "Grupper",
+      "scanner": "Biblioteksscanner",
+      "stats": "Biblioteksstatistik",
+      "title": "Indstillingssektioner",
+      "users": "Brugere"
+    },
+    "stats": {
+      "albums": "Albums",
+      "albums_sub": "inklusive indlejrede",
+      "catalog_estimate": "Omtrentligt antal mediefiler i kataloget - {{files}}",
+      "description": "Resumé af mediebiblioteket, albums og brugerkonti.",
+      "load_error": "Kunne ikke indlæse statistik",
+      "loading": "Indlæser",
+      "photos": "Fotos",
+      "photos_sub": "i biblioteket",
+      "users": "Brugere",
+      "users_sub": "konti",
+      "videos": "Videoer",
+      "videos_sub": "i biblioteket"
+    },
+    "user_preferences": {
+      "change_language": {
+        "description": "Set sidens sprog specifikt for denne bruger",
+        "label": "Sprog"
+      },
+      "language_selector": {
+        "placeholder": "Vælg sprog"
+      },
+      "theme": {
+        "auto": {
+          "label": "Samme som system"
+        },
+        "dark": {
+          "label": "Mørk"
+        },
+        "description": "Ændre hjemmesidens udseende",
+        "light": {
+          "label": "Lys"
+        },
+        "title": "Temaindstillinger"
+      },
+      "title": "Brugerindstillinger"
+    },
+    "users": {
+      "add_user": {
+        "submit": "Tilføj bruger"
+      },
+      "confirm_delete_user": {
+        "action": "Slet {user}",
+        "description": "<0>Er du sikker på at du vil slette <1></1>?</0><p>Denne handling kan ikke fortrydes</p>",
+        "title": "Slet bruger"
+      },
+      "description": "Brugerkonti, rodmapper og administratorrettigheder.",
+      "load_error": "Kunne ikke indlæse brugere",
+      "password_reset": {
+        "description": "Ændre adgangskode for <1>{{username}}</1>",
+        "form": {
+          "label": "Ny adgangskode",
+          "placeholder": "adgangskode",
+          "submit": "Ændre adgangskode"
+        },
+        "title": "Ændre adgangskode"
+      },
+      "table": {
+        "column_names": {
+          "action": "Handling",
+          "capabilities": "Rettigheder",
+          "photo_path": "Billedesti",
+          "username": "Brugernavn"
+        },
+        "new_user": "Ny bruger",
+        "row": {
+          "action": {
+            "change_password": "Ændre adgangskode",
+            "delete": "Slet",
+            "edit": "Rediger",
+            "scan": "Scan"
+          },
+          "no_paths": "Ingen fotostier"
+        }
+      },
+      "title": "Brugere"
+    },
+    "version_info": {
+      "build_date_title": "Dato for udgivelse",
+      "description": "Version, builddato og GitHub-repositorium for den kørende applikation.",
+      "github_title": "GitHub",
+      "title": "Awesome Memories Version",
+      "version_title": "Udgivelsesversion"
+    }
+  },
+  "share_page": {
+    "media": {
+      "title": "Delt medie"
+    },
+    "protected_share": {
+      "description": "Denne deling er låst med en adgangskode.",
+      "password_required_error": "Adgangskode er påkrævet",
+      "title": "Beskyttet deling"
+    },
+    "share_not_found": "Deling blev ikke fundet",
+    "share_not_found_description": "Måske er delingen udløbet eller blevet slettet.",
+    "wrong_password": "Forkert adgangskode, prøv venligst igen."
+  },
+  "sidebar": {
+    "album": {
+      "album_cover": "Album coverbillede",
+      "download": {
+        "high-resolutions": {
+          "description": "Høj opløsning JPEGs af RAW-billeder",
+          "title": "Høj opløsning"
+        },
+        "originals": {
+          "description": "De originale billeder og video",
+          "title": "Originaler"
+        },
+        "thumbnails": {
+          "description": "Billeder i lav opløsning, ingen videoer",
+          "title": "Thumbnails"
+        },
+        "web-videos": {
+          "description": "Videoer som er blevet optimeret til web",
+          "title": "Konverterede videoer"
+        }
+      },
+      "reset_cover": "Nulstil coverbillede",
+      "set_cover": "Set som album coverbillede",
+      "title_placeholder": "Albumtitel"
+    },
+    "download": {
+      "filesize": {
+        "byte_one": "{{count}} byte",
+        "byte_other": "{{count}} byte",
+        "giga_byte_one": "{{count}} GB",
+        "giga_byte_other": "{{count}} GB",
+        "kilo_byte_one": "{{count}} KB",
+        "kilo_byte_other": "{{count}} KB",
+        "mega_byte_one": "{{count}} MB",
+        "mega_byte_other": "{{count}} MB",
+        "tera_byte_one": "{{count}} TB",
+        "tera_byte_other": "{{count}} TB"
+      },
+      "table_columns": {
+        "dimensions": "Dimension",
+        "file_size": "Størrelse",
+        "file_type": "Type",
+        "name": "Navn"
+      },
+      "title": "Download"
+    },
+    "location": {
+      "title": "Lokation"
+    },
+    "media": {
+      "album_path": "Album sti",
+      "details": "Detaljer",
+      "exif": {
+        "description": "Beskrivelse",
+        "exposure_program": {
+          "action_program": "Actionprogram",
+          "aperture_priority": "Blændeprioritet",
+          "bulb": "Bulb",
+          "creative_program": "Kreativ program",
+          "landscape_mode": "Landskabsmode",
+          "manual": "Manuel",
+          "normal_program": "Normal program",
+          "not_defined": "Ikke defineret",
+          "portrait_mode": "Portræt mode",
+          "shutter_priority": "Lukkerprioritet"
+        },
+        "flash": {
+          "auto": "Auto",
+          "did_not_fire": "Blitz affyrede ikke",
+          "fired": "Affyrede",
+          "no_flash": "Ingen blitz",
+          "no_flash_function": "Ingen blitz-funktion",
+          "off": "Slukket",
+          "on": "Tændt",
+          "red_eye_reduction": "Røde øjne reduktion",
+          "return_detected": "Retur registreret",
+          "return_not_detected": "Retur ikke registreret"
+        },
+        "name": {
+          "aperture": "Blænde",
+          "camera": "Kamera",
+          "coordinates": "Koordinater",
+          "date_shot": "Dato",
+          "exposure": "Lukketid",
+          "exposure_program": "Lukketid program",
+          "flash": "Blitz",
+          "focal_length": "Brændvidde",
+          "iso": "ISO",
+          "lens": "Objektiv",
+          "maker": "Mærke"
+        }
+      }
+    },
+    "metadata": {
+      "add_tag": "Tilføj tag",
+      "conflicts": "Metadatakonflikter",
+      "default": "Standard",
+      "delete": "Slet",
+      "delete_description": "Slet beskrivelse",
+      "description": "Beskrivelse",
+      "description_lang": "Sprog",
+      "description_language": "Beskrivelsessprog",
+      "description_text": "Beskrivelsestekst",
+      "edit": "Rediger",
+      "edit_description": "Rediger beskrivelse",
+      "fallback_used": "Reservesprog anvendt",
+      "loading": "Indlæser metadata...",
+      "new_tag": "Ny tag",
+      "no_tags": "Ingen tags",
+      "preferred_language": "Foretrukket sprog",
+      "remove_tag": "Fjern tag",
+      "revision_conflict": "Metadata blev ændret et andet sted. Genindlæs, og prøv igen.",
+      "save_description": "Gem beskrivelse",
+      "selected_language": "Valgt sprog",
+      "set_default": "Angiv som standard",
+      "set_default_description": "Angiv som standard",
+      "tags": "Tags",
+      "title": "Metadata",
+      "update_description": "Opdater beskrivelse",
+      "write_back": {
+        "blockers": "Blokeringer",
+        "cancel": "Annuller",
+        "changes": "Ændringer",
+        "completed": "Tilbageskrivning fuldført",
+        "confirm_external": "Overskriv eksterne ændringer",
+        "execute": "Udfør tilbageskrivning",
+        "manifest": "Manifest",
+        "status": "Status",
+        "targets": "Mål",
+        "title": "Plan for tilbageskrivning",
+        "warnings": "Advarsler"
+      },
+      "write_to_files": "Skriv til filer"
+    },
+    "people": {
+      "action_label": {
+        "detach_image": "Løsriv billede",
+        "merge_face": "Sammenflet person",
+        "move_face": "Flyt person"
+      },
+      "confirm_image_detach": "Er du sikker på at du vil løsrive dette billede?",
+      "title": "Personer"
+    },
+    "sharing": {
+      "add_share": "Tilføj deling",
+      "copy_link": "Kopier link",
+      "delete": "Slet",
+      "expiration_date": "Udløbsdato",
+      "more": "Mere",
+      "no_shares_found": "Ingen delinger fundet",
+      "public_link": "Offentligt link",
+      "share_label": "Delingsetikette",
+      "share_label_placeholder": "Familie, kunde, websted...",
+      "share_label_update_error": "Kunne ikke opdatere delingsetiketten",
+      "title": "Indstillinger for deling"
+    }
+  },
+  "sidemenu": {
+    "albums": "Albums",
+    "people": "Personer",
+    "photos": "Tidslinje",
+    "places": "Kort",
+    "settings": "Indstillinger"
+  },
+  "timeline_filter": {
+    "date": {
+      "dropdown_all": "Fra i dag",
+      "dropdown_year": "{{year}} og tidligere",
+      "label": "Dato"
+    }
+  },
+  "title": {
+    "loading_album": "Loader album",
+    "login": "Log ind",
+    "people": "Personer",
+    "settings": "Indstillinger"
+  }
+}

@@ -1,0 +1,682 @@
+{
+  "album_access": {
+    "settings": {
+      "access_root_folder": "根文件夹访问权限",
+      "access_via_group": "通过群组“{{group}}”访问",
+      "admin_notice": "系统管理员可以访问所有相册。",
+      "albums_total": "{{total}} 个相册",
+      "collapse_album": "折叠 {{name}}",
+      "collapse_all": "全部折叠",
+      "default_preset": "新复选框的预设",
+      "delete_error": "无法删除访问规则",
+      "description": "选择用户或群组，并勾选他们可以访问的相册。",
+      "expand_album": "展开 {{name}}",
+      "expand_all": "全部展开",
+      "granted_summary": "{{total}} 个相册中的 {{granted}} 个",
+      "inherited_from": "继承自“{{name}}”",
+      "inherited_from_group": "通过群组“{{group}}”继承自“{{album}}”",
+      "inherited_from_root": "继承自根文件夹“{{name}}”",
+      "load_error": "无法加载相册访问",
+      "no_albums": "没有相册",
+      "preset_for_album": "{{name}} 的预设",
+      "principal_type": "主体类型",
+      "save_error": "无法保存访问规则",
+      "title": "相册访问"
+    }
+  },
+  "album_acl": {
+    "actions": "操作",
+    "album_id": "相册 ID",
+    "allow": "允许",
+    "allowed": "已允许",
+    "applied_here": "应用于此相册",
+    "back_to_gallery": "返回图库",
+    "delete": "删除",
+    "delete_error": "无法删除 ACL 规则",
+    "deny": "拒绝",
+    "edit": "编辑",
+    "effective_allowed": "已允许",
+    "effective_denied": "已拒绝",
+    "effective_error": "无法加载有效权限",
+    "effective_submit": "查看有效权限",
+    "effective_title": "有效权限",
+    "explanation": "说明",
+    "group": "群组",
+    "group_badge": "群组",
+    "group_id": "群组 ID",
+    "group_required": "选择或输入群组",
+    "inherited_from": "继承自相册",
+    "legacy_owner_badge": "原所有者",
+    "no_rules": "没有直接 ACL 规则",
+    "open": "管理相册访问",
+    "permission": "权限",
+    "permissions": {
+      "download": "下载",
+      "manage": "管理",
+      "read": "读取",
+      "share": "分享",
+      "write": "写入"
+    },
+    "preset": "权限预设",
+    "presets": {
+      "custom": "自定义",
+      "editor": "编辑者",
+      "manager": "管理者",
+      "viewer": "查看者",
+      "viewer_download": "查看者 + 下载"
+    },
+    "principal": "主体",
+    "principal_kinds": {
+      "group": "群组",
+      "user": "用户"
+    },
+    "principal_type": "主体类型",
+    "retention_note": "如果根路径缺失，ACL 规则无法使相册保持可用。",
+    "rule_editor_title": "添加或编辑规则",
+    "rules_title": "直接 ACL 规则",
+    "save": "保存规则",
+    "save_error": "无法保存 ACL 规则",
+    "select_group": "选择群组",
+    "select_user": "选择用户",
+    "source": "来源",
+    "sources": {
+      "anonymous": "匿名",
+      "default_deny": "默认拒绝",
+      "direct": "直接规则",
+      "group": "群组规则",
+      "legacy_owner": "原所有者",
+      "system_admin": "系统管理员"
+    },
+    "title": "相册访问",
+    "user": "用户",
+    "user_id": "用户 ID",
+    "user_required": "选择或输入用户"
+  },
+  "album_face_recognition": {
+    "load_error": "无法加载人脸识别设置",
+    "mode_label": "人脸识别",
+    "modes": {
+      "disabled": "已禁用",
+      "enabled": "已启用",
+      "inherit": "继承自上级相册"
+    },
+    "status": {
+      "configured_disabled": "在此相册中禁用。",
+      "configured_enabled": "在此相册中启用。",
+      "default_enabled": "默认启用。",
+      "global_disabled": "此服务器已禁用人脸识别。",
+      "inherited_disabled": "由“{{album}}”禁用。",
+      "inherited_enabled": "由“{{album}}”启用。"
+    },
+    "title": "人脸识别"
+  },
+  "album_filter": {
+    "only_favorites": "只显示喜爱",
+    "order_direction": {
+      "ascending": "升序",
+      "descending": "降序"
+    },
+    "sort": "排序",
+    "sort_by": "排序方式",
+    "sort_direction": "排序方向",
+    "sorting_options": {
+      "date_imported": "加入日期",
+      "date_shot": "拍摄日期",
+      "title": "标题",
+      "type": "文件类型"
+    }
+  },
+  "database_backup": {
+    "settings": {
+      "cancel": "取消",
+      "choose_file": "选择备份文件",
+      "confirm_action": "恢复并替换数据库",
+      "confirm_body": "恢复“{{filename}}”将替换所有数据库表。原始媒体文件不会被更改。",
+      "confirm_checkbox": "我了解当前数据库将被替换",
+      "confirm_consequence_data": "用户、密码、令牌、访问规则和元数据将被备份内容替换。",
+      "confirm_consequence_media": "磁盘上的原始媒体文件不会被更改。",
+      "confirm_consequence_session": "恢复后您可能需要重新登录。",
+      "confirm_title": "替换当前数据库？",
+      "description": "导出或恢复应用程序数据库。仅包含数据库表；原始媒体文件永远不会被更改。",
+      "error_busy": "另一个数据库备份或恢复操作已在进行中。",
+      "error_export_failed": "无法创建数据库备份。请重试。",
+      "error_failed": "无法恢复数据库。当前数据库未被更改。",
+      "error_forbidden": "您没有执行此操作的权限。",
+      "error_invalid_file": "所选文件不是适用于此数据库类型的有效 Awesome Memories 数据库备份。",
+      "error_network": "无法连接到服务器。请检查网络连接后重试。",
+      "error_scanner_active": "媒体库扫描器正在运行。请等待扫描完成后再试。",
+      "error_too_large": "备份文件超过允许的最大大小（4 GiB）。",
+      "error_unauthorized": "会话已过期。请重新登录后再试。",
+      "error_unavailable": "数据库恢复期间服务暂时不可用。请稍后再试。",
+      "export_button": "下载数据库备份",
+      "export_description": "下载包含所有数据库表的便携式归档文件。",
+      "export_title": "导出数据库",
+      "exporting": "正在创建备份…",
+      "file_hint": "仅支持由此应用程序为相同数据库类型创建的备份。",
+      "file_label": "备份文件",
+      "no_file_selected": "未选择文件",
+      "reload_button": "重新加载页面 / 重新登录",
+      "restore_button": "恢复数据库",
+      "restore_description": "上传 .ambackup 归档文件以替换当前数据库。恢复前会自动创建安全备份。",
+      "restore_success": "数据库恢复成功。",
+      "restore_title": "恢复数据库",
+      "restoring": "正在恢复数据库…",
+      "summary_rows": "已恢复的行",
+      "summary_safety_backup": "安全备份文件",
+      "summary_tables": "已恢复的表",
+      "title": "数据库备份",
+      "warning_restore": "恢复操作将替换整个当前数据库，不会改动原始媒体文件。",
+      "warning_runtime_refresh_failed": "数据库已恢复，但无法刷新运行时设置。请重新加载页面或重启服务器。",
+      "warning_sensitive": "备份文件包含敏感数据，包括用户、密码哈希、令牌、访问规则和元数据。请妥善保管。"
+    }
+  },
+  "general": {
+    "action": {
+      "add": "加入",
+      "cancel": "取消",
+      "remove": "删除",
+      "save": "储存"
+    },
+    "back": "返回",
+    "loading": {
+      "album": "载入相册中",
+      "default": "载入中...",
+      "page": "载入页面中",
+      "paginate": {
+        "albums": "正在加载更多相册",
+        "faces": "载入更多面孔",
+        "media": "载入更多媒体"
+      },
+      "shares": "载入分享..."
+    }
+  },
+  "header": {
+    "search": {
+      "loading": "载入结果...",
+      "no_results": "找不到结果",
+      "placeholder": "查找",
+      "result_type": {
+        "albums": "相册",
+        "media": "媒体"
+      }
+    }
+  },
+  "login_page": {
+    "field": {
+      "password": "密码",
+      "submit": "登入",
+      "username": "用户名"
+    },
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "相册路径",
+          "placeholder": "/path/to/photos"
+        },
+        "submit": "设置 Awesome Memories"
+      },
+      "title": "初始设置"
+    },
+    "welcome": "欢迎使用 Awesome Memories"
+  },
+  "meta": {
+    "description": "为个人服务器打造的简单及易用的照片库"
+  },
+  "people_page": {
+    "action_label": {
+      "back": "返回",
+      "change_label": "修改面孔命名",
+      "detach_images": "解除面孔标记",
+      "hide": "隐藏",
+      "merge_face": "合并人脸",
+      "merge_people": "合并面孔至",
+      "move_faces": "移动面孔至",
+      "restore": "恢复"
+    },
+    "face_group": {
+      "hidden_notice": "此人已从“人物”和面部识别中隐藏。使用“恢复”可再次显示。",
+      "hidden_section": "已隐藏",
+      "hidden_success": "已隐藏此人。可以在“已隐藏”部分恢复。",
+      "label_placeholder": "名称",
+      "unlabeled": "未命名",
+      "unlabeled_person": "未命名人物",
+      "unlabeled_section": "未命名"
+    },
+    "modal": {
+      "action": {
+        "merge": "合并",
+        "next": "下一步"
+      },
+      "detach_image_faces": {
+        "action": {
+          "detach": "解除标记",
+          "select_images": "选择要解除标记的照片"
+        },
+        "description": "将该组面孔选中的照片取消标记，并移动至新的面孔",
+        "title": "解除面孔标记"
+      },
+      "merge_face_groups": {
+        "destination_description": "选择要将其他分组合并到的人脸分组。",
+        "destination_table": {
+          "title": "选择目标面孔"
+        },
+        "sources_description": "选择要合并到目标分组的所有人脸分组。",
+        "sources_table": {
+          "title": "选择一个或多个人脸来源合并到："
+        },
+        "title": "合并面孔组"
+      },
+      "move_image_faces": {
+        "description": "将该组面孔中选择的照片移动到另一组面孔",
+        "destination_face_group_table": {
+          "move_action": "移动照片",
+          "title": "选择目标面孔"
+        },
+        "image_select_table": {
+          "next_action": "下一步",
+          "title": "选择想移动的照片"
+        },
+        "title": "移动照片面孔"
+      }
+    },
+    "recognize_unlabeled_faces_button": "已识别的未命名面孔",
+    "recognize_unlabeled_faces_error": "无法识别未标记的面孔，请重试。",
+    "recognize_unlabeled_faces_recognizing": "正在识别...",
+    "recognize_unlabeled_faces_success": "已识别面孔：{{count}}",
+    "tableselect_face_group": {
+      "search_faces_placeholder": "搜寻面孔..."
+    },
+    "tableselect_image_faces": {
+      "search_images_placeholder": "搜寻照片..."
+    }
+  },
+  "photos_page": {
+    "title": "时间线"
+  },
+  "places_page": {
+    "title": "地点"
+  },
+  "routes": {
+    "page_not_found": "找不到网页"
+  },
+  "search_page": {
+    "empty_query": "输入搜索内容",
+    "title": "搜索结果"
+  },
+  "settings": {
+    "account": {
+      "description": "您的账户和当前会话。",
+      "role_admin": "管理员",
+      "role_user": "用户",
+      "session_note": "当前会话"
+    },
+    "appearance": {
+      "autosave": "更改会自动保存",
+      "description": "您账户的主题和界面语言。"
+    },
+    "concurrent_workers": {
+      "decrease": "减少并发工作线程",
+      "description": "最多允许同时进行的扫描任务数目",
+      "increase": "增加并发工作线程",
+      "title": "同时扫描任务"
+    },
+    "groups": {
+      "actions": "操作",
+      "add_member": "添加成员",
+      "add_member_error": "无法添加成员",
+      "confirm_delete_description": "这也会移除其成员和相册规则。",
+      "confirm_delete_title": "删除群组",
+      "create": "创建群组",
+      "create_error": "无法创建群组",
+      "delete": "删除",
+      "delete_error": "无法删除群组",
+      "description": "将用户组织成群组，并为群组分配相册访问权限。",
+      "description_field": "描述",
+      "edit": "编辑",
+      "load_error": "无法加载群组",
+      "member_select": "选择用户",
+      "members": "成员",
+      "members_count_one": "{{count}} 名成员",
+      "members_count_other": "{{count}} 名成员",
+      "name": "名称",
+      "name_required": "输入群组名称",
+      "new_group": "新群组",
+      "no_available_users": "没有可添加的用户",
+      "no_groups": "没有群组",
+      "no_members": "没有成员",
+      "remove_member": "移除",
+      "remove_member_error": "无法移除成员",
+      "save": "保存",
+      "select_member": "选择用户",
+      "title": "群组",
+      "update_error": "无法更新群组"
+    },
+    "logout": "登出",
+    "page": {
+      "subtitle_admin": "外观、媒体库扫描、用户、群组和相册访问权限。",
+      "subtitle_user": "您账户的外观和偏好设置。"
+    },
+    "periodic_scanner": {
+      "checkbox_label": "启用周期性扫描",
+      "description": "按计划自动扫描所有用户的新媒体",
+      "field": {
+        "description": "对全部用户自动扫描的频率",
+        "label": "扫描频率"
+      },
+      "interval_unit": {
+        "days": "天",
+        "hour": "小时",
+        "minutes": "分钟",
+        "months": "月",
+        "seconds": "秒"
+      },
+      "title": "周期性扫描"
+    },
+    "scanner": {
+      "description": "将扫描所有用户新添加及更新的媒体文件",
+      "scan_all_users": "扫描所有用户",
+      "status_albums_progress_title": "相册进度",
+      "status_checking_files_title": "正在检查文件",
+      "status_complete_meta": "队列中的所有相册均已处理",
+      "status_complete_title": "扫描完成",
+      "status_counting_title": "正在统计媒体文件数量",
+      "status_file_meta": "相册 {{album}} / {{albumTotal}} · {{inProgress}} 个运行中 · {{waiting}} 个排队中",
+      "status_file_progress": "已处理 {{completed}} / {{total}} 个文件",
+      "status_file_progress_label": "文件进度",
+      "status_load_error": "无法加载扫描器状态",
+      "status_meta": "{{inProgress}} 个进行中 · {{waiting}} 个排队中",
+      "status_processing_files_title": "正在处理文件",
+      "status_progress": "已处理 {{completed}} / {{total}} 个相册",
+      "status_progress_label": "扫描进度",
+      "status_scanning_button": "扫描中…",
+      "status_scanning_title": "正在扫描",
+      "title": "扫描",
+      "title_panel": "媒体库扫描器"
+    },
+    "sections": {
+      "about": "关于",
+      "account": "账户",
+      "album_access": "相册访问权限",
+      "appearance": "外观",
+      "database_backup": "数据库备份",
+      "group_admin": "管理",
+      "group_personal": "个人",
+      "group_system": "系统",
+      "groups": "群组",
+      "scanner": "媒体库扫描器",
+      "stats": "媒体库统计",
+      "title": "设置分区",
+      "users": "用户"
+    },
+    "stats": {
+      "albums": "相册",
+      "albums_sub": "包括嵌套相册",
+      "catalog_estimate": "目录中媒体文件的近似数量 - {{files}}",
+      "description": "媒体库、相册和用户账户的概览。",
+      "load_error": "无法加载统计数据",
+      "loading": "加载中",
+      "photos": "照片",
+      "photos_sub": "在媒体库中",
+      "users": "用户",
+      "users_sub": "账户",
+      "videos": "视频",
+      "videos_sub": "媒体库中"
+    },
+    "user_preferences": {
+      "change_language": {
+        "description": "修改网站语言，仅对本用户生效",
+        "label": "网站语言"
+      },
+      "language_selector": {
+        "placeholder": "选择语言"
+      },
+      "theme": {
+        "auto": {
+          "label": "跟随系统"
+        },
+        "dark": {
+          "label": "暗黑"
+        },
+        "description": "修改网站外观",
+        "light": {
+          "label": "明亮"
+        },
+        "title": "主题设置"
+      },
+      "title": "用户选项"
+    },
+    "users": {
+      "add_user": {
+        "submit": "新增用户"
+      },
+      "confirm_delete_user": {
+        "action": "删除 {{user}}",
+        "description": "<0>确定删除 <1></1>?</0><p>此操作无法取消</p>",
+        "title": "删除用户"
+      },
+      "description": "用户账户、根目录和管理员权限。",
+      "load_error": "无法加载用户",
+      "password_reset": {
+        "description": "更改 <1>{{username}}</1> 的密码",
+        "form": {
+          "label": "新密码",
+          "placeholder": "密码",
+          "submit": "提交"
+        },
+        "title": "更改密码"
+      },
+      "table": {
+        "column_names": {
+          "action": "操作",
+          "capabilities": "权限",
+          "photo_path": "相册路径",
+          "username": "用户名"
+        },
+        "new_user": "新增用户",
+        "row": {
+          "action": {
+            "change_password": "更改密码",
+            "delete": "删除",
+            "edit": "更改",
+            "scan": "扫描"
+          },
+          "no_paths": "没有照片路径"
+        }
+      },
+      "title": "用户"
+    },
+    "version_info": {
+      "build_date_title": "编译日期",
+      "description": "正在运行的应用版本、构建日期和 GitHub 仓库。",
+      "github_title": "GitHub",
+      "title": "Awesome Memories 版本",
+      "version_title": "发行版"
+    }
+  },
+  "share_page": {
+    "media": {
+      "title": "已分享媒体"
+    },
+    "protected_share": {
+      "description": "此分享受密码保护",
+      "password_required_error": "需要密码",
+      "title": "已保护的分享"
+    },
+    "share_not_found": "找不到分享",
+    "share_not_found_description": "可能此分享已过期或已删除",
+    "wrong_password": "密码错误，请重试"
+  },
+  "sidebar": {
+    "album": {
+      "album_cover": "相册封面",
+      "download": {
+        "high-resolutions": {
+          "description": "原始图片的高清jpeg版本",
+          "title": "高清"
+        },
+        "originals": {
+          "description": "原始的图片和视频",
+          "title": "原文件"
+        },
+        "thumbnails": {
+          "description": "低清晰度的图片，不包含视频",
+          "title": "低清"
+        },
+        "web-videos": {
+          "description": "为了网页展示而优化过的视频",
+          "title": "已转换视频"
+        }
+      },
+      "reset_cover": "重设封面照片",
+      "set_cover": "设置为封面图片",
+      "title_placeholder": "相册名称"
+    },
+    "download": {
+      "filesize": {
+        "byte_one": "{{count}} 字节",
+        "byte_other": "{{count}} 字节",
+        "giga_byte_other": "{{count}} GB",
+        "kilo_byte_other": "{{count}} KB",
+        "mega_byte_other": "{{count}} MB",
+        "tera_byte_other": "{{count}} TB"
+      },
+      "table_columns": {
+        "dimensions": "尺寸",
+        "file_size": "大小",
+        "file_type": "格式",
+        "name": "名称"
+      },
+      "title": "下载"
+    },
+    "location": {
+      "title": "位置"
+    },
+    "media": {
+      "album_path": "相册路径",
+      "details": "详细信息",
+      "exif": {
+        "description": "描述",
+        "exposure_program": {
+          "action_program": "动态模式",
+          "aperture_priority": "光圈优先",
+          "bulb": "曝光模式",
+          "creative_program": "创意模式",
+          "landscape_mode": "风景模式",
+          "manual": "手动模式",
+          "normal_program": "普通模式",
+          "not_defined": "未定义",
+          "portrait_mode": "肖像模式",
+          "shutter_priority": "快门优先"
+        },
+        "flash": {
+          "auto": "自动",
+          "did_not_fire": "未使用闪光灯",
+          "fired": "使用闪光灯",
+          "no_flash": "无闪光灯",
+          "no_flash_function": "无闪光灯功能",
+          "off": "关闭",
+          "on": "使用",
+          "red_eye_reduction": "减轻红眼",
+          "return_detected": "检测到回光",
+          "return_not_detected": "未检测到回光"
+        },
+        "name": {
+          "aperture": "光圈",
+          "camera": "相机",
+          "coordinates": "坐标",
+          "date_shot": "拍摄日期",
+          "exposure": "曝光",
+          "exposure_program": "模式",
+          "flash": "闪光灯",
+          "focal_length": "焦距",
+          "iso": "ISO",
+          "lens": "镜头",
+          "maker": "制造商"
+        }
+      }
+    },
+    "metadata": {
+      "add_tag": "添加标签",
+      "conflicts": "元数据冲突",
+      "default": "默认",
+      "delete": "删除",
+      "delete_description": "删除描述",
+      "description": "描述",
+      "description_lang": "语言",
+      "description_language": "描述语言",
+      "description_text": "描述文本",
+      "edit": "编辑",
+      "edit_description": "编辑描述",
+      "fallback_used": "已使用回退语言",
+      "loading": "正在加载元数据...",
+      "new_tag": "新标签",
+      "no_tags": "没有标签",
+      "preferred_language": "首选语言",
+      "remove_tag": "移除标签",
+      "revision_conflict": "元数据已在其他地方更改。请重新加载并重试。",
+      "save_description": "保存描述",
+      "selected_language": "所选语言",
+      "set_default": "设为默认",
+      "set_default_description": "设为默认",
+      "tags": "标签",
+      "title": "元数据",
+      "update_description": "更新描述",
+      "write_back": {
+        "blockers": "阻止项",
+        "cancel": "取消",
+        "changes": "更改",
+        "completed": "写回已完成",
+        "confirm_external": "覆盖外部更改",
+        "execute": "执行写回",
+        "manifest": "清单",
+        "status": "状态",
+        "targets": "目标",
+        "title": "写回计划",
+        "warnings": "警告"
+      },
+      "write_to_files": "写入文件"
+    },
+    "people": {
+      "action_label": {
+        "detach_image": "解除面孔标记",
+        "merge_face": "合并面孔",
+        "move_face": "移动面孔"
+      },
+      "confirm_image_detach": "您确认要取消该图片的面孔标记吗？",
+      "title": "人物"
+    },
+    "sharing": {
+      "add_share": "新增分享",
+      "copy_link": "复制链接",
+      "delete": "删除分享",
+      "expiration_date": "过期日期",
+      "more": "更多",
+      "no_shares_found": "没有分享",
+      "public_link": "公开链接",
+      "share_label": "共享标签",
+      "share_label_placeholder": "家人、客户、网站...",
+      "share_label_update_error": "无法更新共享标签",
+      "title": "分享选项"
+    }
+  },
+  "sidemenu": {
+    "albums": "相册",
+    "people": "人物",
+    "photos": "时间线",
+    "places": "地点",
+    "settings": "设置"
+  },
+  "timeline_filter": {
+    "date": {
+      "dropdown_all": "最新",
+      "dropdown_year": "{{year}}及更早",
+      "label": "日期"
+    }
+  },
+  "title": {
+    "loading_album": "载入相册",
+    "login": "登入",
+    "people": "人物",
+    "settings": "设置"
+  }
+}

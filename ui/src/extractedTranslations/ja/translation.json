@@ -1,0 +1,686 @@
+{
+  "album_access": {
+    "settings": {
+      "access_root_folder": "ルートフォルダーへのアクセス",
+      "access_via_group": "グループ「{{group}}」経由でアクセス",
+      "admin_notice": "システム管理者はすべてのアルバムにアクセスできます。",
+      "albums_total": "{{total}} 個のアルバム",
+      "collapse_album": "{{name}}を折りたたむ",
+      "collapse_all": "すべて折りたたむ",
+      "default_preset": "新しいチェックボックスのプリセット",
+      "delete_error": "アクセス ルールを削除できませんでした",
+      "description": "ユーザーまたはグループを選択し、アクセスできるアルバムにチェックを入れてください。",
+      "expand_album": "{{name}}を展開",
+      "expand_all": "すべて展開",
+      "granted_summary": "{{total}} 個中 {{granted}} 個のアルバム",
+      "inherited_from": "「{{name}}」から継承",
+      "inherited_from_group": "グループ「{{group}}」経由で「{{album}}」から継承",
+      "inherited_from_root": "ルートフォルダー「{{name}}」から継承",
+      "load_error": "アルバムへのアクセスを読み込めませんでした",
+      "no_albums": "アルバムがありません",
+      "preset_for_album": "{{name}} のプリセット",
+      "principal_type": "対象の種類",
+      "save_error": "アクセス ルールを保存できませんでした",
+      "title": "アルバムへのアクセス"
+    }
+  },
+  "album_acl": {
+    "actions": "操作",
+    "album_id": "アルバム ID",
+    "allow": "許可",
+    "allowed": "許可済み",
+    "applied_here": "このアルバムに適用",
+    "back_to_gallery": "ギャラリーに戻る",
+    "delete": "削除",
+    "delete_error": "ACL ルールを削除できませんでした",
+    "deny": "拒否",
+    "edit": "編集",
+    "effective_allowed": "許可済み",
+    "effective_denied": "拒否済み",
+    "effective_error": "有効な権限を読み込めませんでした",
+    "effective_submit": "有効な権限を表示",
+    "effective_title": "有効な権限",
+    "explanation": "説明",
+    "group": "グループ",
+    "group_badge": "グループ",
+    "group_id": "グループ ID",
+    "group_required": "グループを選択または入力",
+    "inherited_from": "アルバムから継承",
+    "legacy_owner_badge": "旧所有者",
+    "no_rules": "直接 ACL ルールはありません",
+    "open": "アルバムのアクセスを管理",
+    "permission": "権限",
+    "permissions": {
+      "download": "ダウンロード",
+      "manage": "管理",
+      "read": "読み取り",
+      "share": "共有",
+      "write": "書き込み"
+    },
+    "preset": "権限プリセット",
+    "presets": {
+      "custom": "カスタム",
+      "editor": "編集者",
+      "manager": "管理者",
+      "viewer": "閲覧者",
+      "viewer_download": "閲覧者 + ダウンロード"
+    },
+    "principal": "対象",
+    "principal_kinds": {
+      "group": "グループ",
+      "user": "ユーザー"
+    },
+    "principal_type": "対象の種類",
+    "retention_note": "ルートパスが存在しない場合、ACL ルールがあってもアルバムは利用できません。",
+    "rule_editor_title": "ルールを追加または編集",
+    "rules_title": "直接 ACL ルール",
+    "save": "ルールを保存",
+    "save_error": "ACL ルールを保存できませんでした",
+    "select_group": "グループを選択",
+    "select_user": "ユーザーを選択",
+    "source": "ソース",
+    "sources": {
+      "anonymous": "匿名",
+      "default_deny": "デフォルトで拒否",
+      "direct": "直接ルール",
+      "group": "グループルール",
+      "legacy_owner": "旧所有者",
+      "system_admin": "システム管理者"
+    },
+    "title": "アルバムへのアクセス",
+    "user": "ユーザー",
+    "user_id": "ユーザー ID",
+    "user_required": "ユーザーを選択または入力"
+  },
+  "album_face_recognition": {
+    "load_error": "顔認識の設定を読み込めませんでした",
+    "mode_label": "顔認識",
+    "modes": {
+      "disabled": "無効",
+      "enabled": "有効",
+      "inherit": "親アルバムから継承"
+    },
+    "status": {
+      "configured_disabled": "このアルバムで無効です。",
+      "configured_enabled": "このアルバムで有効です。",
+      "default_enabled": "既定で有効です。",
+      "global_disabled": "このサーバーでは顔認識が無効になっています。",
+      "inherited_disabled": "「{{album}}」で無効になっています。",
+      "inherited_enabled": "「{{album}}」で有効になっています。"
+    },
+    "title": "顔認識"
+  },
+  "album_filter": {
+    "only_favorites": "お気に入りのみ表示",
+    "order_direction": {
+      "ascending": "昇順",
+      "descending": "降順"
+    },
+    "sort": "並び替え",
+    "sort_by": "並び替え順",
+    "sort_direction": "並び替え方向",
+    "sorting_options": {
+      "date_imported": "インポート日",
+      "date_shot": "撮影日",
+      "title": "タイトル",
+      "type": "種類"
+    }
+  },
+  "database_backup": {
+    "settings": {
+      "cancel": "キャンセル",
+      "choose_file": "バックアップファイルを選択",
+      "confirm_action": "復元してデータベースを置き換える",
+      "confirm_body": "「{{filename}}」を復元すると、すべてのデータベーステーブルが置き換えられます。元のメディアファイルは変更されません。",
+      "confirm_checkbox": "現在のデータベースが置き換えられることを理解しました",
+      "confirm_consequence_data": "ユーザー、パスワード、トークン、アクセスルール、メタデータはバックアップの内容に置き換えられます。",
+      "confirm_consequence_media": "ディスク上の元のメディアファイルは変更されません。",
+      "confirm_consequence_session": "復元後に再度サインインが必要になる場合があります。",
+      "confirm_title": "現在のデータベースを置き換えますか？",
+      "description": "アプリケーションのデータベースをエクスポートまたは復元します。含まれるのはデータベースのテーブルのみで、元のメディアファイルは変更されません。",
+      "error_busy": "別のデータベースのバックアップまたは復元がすでに進行中です。",
+      "error_export_failed": "データベースのバックアップを作成できませんでした。もう一度お試しください。",
+      "error_failed": "データベースを復元できませんでした。現在のデータベースは変更されていません。",
+      "error_forbidden": "この操作を実行する権限がありません。",
+      "error_invalid_file": "選択したファイルは、このデータベースの種類に対応した有効な Awesome Memories のバックアップではありません。",
+      "error_network": "サーバーに接続できませんでした。接続を確認して、もう一度お試しください。",
+      "error_scanner_active": "ライブラリスキャンが実行中です。スキャンの完了を待ってから、もう一度お試しください。",
+      "error_too_large": "バックアップファイルが最大許容サイズ（4 GiB）を超えています。",
+      "error_unauthorized": "セッションの有効期限が切れました。再度サインインしてからやり直してください。",
+      "error_unavailable": "データベースの復元中はサービスを一時的に利用できません。しばらくしてからもう一度お試しください。",
+      "export_button": "データベースのバックアップをダウンロード",
+      "export_description": "すべてのデータベーステーブルを含むポータブルアーカイブをダウンロードします。",
+      "export_title": "データベースをエクスポート",
+      "exporting": "バックアップを作成中…",
+      "file_hint": "このアプリケーションで同じデータベースの種類向けに作成されたバックアップのみサポートされています。",
+      "file_label": "バックアップファイル",
+      "no_file_selected": "ファイルが選択されていません",
+      "reload_button": "ページを再読み込み / 再度サインイン",
+      "restore_button": "データベースを復元",
+      "restore_description": ".ambackup アーカイブをアップロードして現在のデータベースを置き換えます。復元前に安全バックアップが自動的に作成されます。",
+      "restore_success": "データベースが正常に復元されました。",
+      "restore_title": "データベースを復元",
+      "restoring": "データベースを復元中…",
+      "summary_rows": "復元された行",
+      "summary_safety_backup": "安全バックアップファイル",
+      "summary_tables": "復元されたテーブル",
+      "title": "データベースのバックアップ",
+      "warning_restore": "復元すると現在のデータベース全体が置き換えられますが、元のメディアファイルには影響しません。",
+      "warning_runtime_refresh_failed": "データベースは復元されましたが、実行時設定を更新できませんでした。ページを再読み込みするか、サーバーを再起動してください。",
+      "warning_sensitive": "バックアップファイルには、ユーザー、パスワードハッシュ、トークン、アクセスルール、メタデータなどの機密情報が含まれます。安全に保管してください。"
+    }
+  },
+  "general": {
+    "action": {
+      "add": "追加",
+      "cancel": "キャンセル",
+      "remove": "削除",
+      "save": "保存"
+    },
+    "back": "戻る",
+    "loading": {
+      "album": "アルバムを読み込み中",
+      "default": "読み込み中…",
+      "page": "ページを読み込み中",
+      "paginate": {
+        "albums": "さらにアルバムを読み込み中",
+        "faces": "人物を読み込み中",
+        "media": "メディアを読み込み中"
+      },
+      "shares": "共有を読み込み中…"
+    }
+  },
+  "header": {
+    "search": {
+      "loading": "検索結果を読み込み中…",
+      "no_results": "該当する結果がありません",
+      "placeholder": "検索",
+      "result_type": {
+        "albums": "アルバム",
+        "media": "メディア"
+      }
+    }
+  },
+  "login_page": {
+    "field": {
+      "password": "パスワード",
+      "submit": "ログイン",
+      "username": "ユーザー名"
+    },
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "写真の場所",
+          "placeholder": "/path/to/photos"
+        },
+        "submit": "Awesome Memories を初期設定"
+      },
+      "title": "初期設定"
+    },
+    "welcome": "Awesome Memories へようこそ"
+  },
+  "meta": {
+    "description": "個人サーバー向けのシンプルで使いやすい写真ギャラリー"
+  },
+  "people_page": {
+    "action_label": {
+      "back": "戻る",
+      "change_label": "ラベルを変更",
+      "detach_images": "顔グループを分割",
+      "hide": "非表示にする",
+      "merge_face": "顔グループを統合",
+      "merge_people": "顔グループを統合",
+      "move_faces": "顔グループを移動",
+      "restore": "復元"
+    },
+    "face_group": {
+      "hidden_notice": "この人物は「人物」と顔認識から非表示になっています。再表示するには「復元」を使用してください。",
+      "hidden_section": "非表示",
+      "hidden_success": "人物を非表示にしました。「非表示」セクションで復元できます。",
+      "label_placeholder": "ラベル",
+      "unlabeled": "ラベルなし",
+      "unlabeled_person": "ラベルなしの人物",
+      "unlabeled_section": "名前なし"
+    },
+    "modal": {
+      "action": {
+        "merge": "統合",
+        "next": "次へ"
+      },
+      "detach_image_faces": {
+        "action": {
+          "detach": "顔グループを分割",
+          "select_images": "写真を選択"
+        },
+        "description": "選択した写真をこの顔グループから削除し、新しい顔グループに移動します",
+        "title": "写真の顔グループを分割"
+      },
+      "merge_face_groups": {
+        "destination_description": "統合先の顔グループを選択してください。",
+        "destination_table": {
+          "title": "統合先の顔グループを選択"
+        },
+        "sources_description": "統合する対象の顔グループをすべて選択してください。",
+        "sources_table": {
+          "title": "統合する対象の顔グループを1つ以上選択:"
+        },
+        "title": "顔グループを統合"
+      },
+      "move_image_faces": {
+        "description": "この顔グループの選択した写真を別の顔グループに移動します",
+        "destination_face_group_table": {
+          "move_action": "写真の顔グループを移動",
+          "title": "対象の顔グループを選択"
+        },
+        "image_select_table": {
+          "next_action": "次へ",
+          "title": "移動する写真を選択"
+        },
+        "title": "写真の顔グループを移動"
+      }
+    },
+    "recognize_unlabeled_faces_button": "未ラベルの顔を認識",
+    "recognize_unlabeled_faces_error": "ラベル付けされていない顔を認識できませんでした。もう一度お試しください。",
+    "recognize_unlabeled_faces_recognizing": "認識中...",
+    "recognize_unlabeled_faces_success": "認識された顔: {{count}}",
+    "tableselect_face_group": {
+      "search_faces_placeholder": "顔グループを検索…"
+    },
+    "tableselect_image_faces": {
+      "search_images_placeholder": "写真を検索…"
+    }
+  },
+  "photos_page": {
+    "title": "タイムライン"
+  },
+  "places_page": {
+    "title": "場所"
+  },
+  "routes": {
+    "page_not_found": "ページが見つかりません"
+  },
+  "search_page": {
+    "empty_query": "検索クエリを入力してください",
+    "title": "検索結果"
+  },
+  "settings": {
+    "account": {
+      "description": "アカウントと現在のセッション。",
+      "role_admin": "管理者",
+      "role_user": "ユーザー",
+      "session_note": "現在のセッション"
+    },
+    "appearance": {
+      "autosave": "変更は自動的に保存されます",
+      "description": "アカウントのテーマと表示言語。"
+    },
+    "concurrent_workers": {
+      "decrease": "並列ワーカー数を減らす",
+      "description": "同時に実行できる自動スキャンの最大数",
+      "increase": "並列ワーカー数を増やす",
+      "title": "スキャン同時実行数"
+    },
+    "groups": {
+      "actions": "操作",
+      "add_member": "メンバーを追加",
+      "add_member_error": "メンバーを追加できませんでした",
+      "confirm_delete_description": "これによりメンバーとアルバムルールも削除されます。",
+      "confirm_delete_title": "グループを削除",
+      "create": "グループを作成",
+      "create_error": "グループを作成できませんでした",
+      "delete": "削除",
+      "delete_error": "グループを削除できませんでした",
+      "description": "ユーザーをグループに整理し、グループにアルバムへのアクセスを割り当てます。",
+      "description_field": "説明",
+      "edit": "編集",
+      "load_error": "グループを読み込めませんでした",
+      "member_select": "ユーザーを選択",
+      "members": "メンバー",
+      "members_count_one": "{{count}} 人のメンバー",
+      "members_count_other": "{{count}} 人のメンバー",
+      "name": "名前",
+      "name_required": "グループ名を入力",
+      "new_group": "新しいグループ",
+      "no_available_users": "追加できるユーザーがいません",
+      "no_groups": "グループがありません",
+      "no_members": "メンバーがいません",
+      "remove_member": "削除",
+      "remove_member_error": "メンバーを削除できませんでした",
+      "save": "保存",
+      "select_member": "ユーザーを選択",
+      "title": "グループ",
+      "update_error": "グループを更新できませんでした"
+    },
+    "logout": "ログアウト",
+    "page": {
+      "subtitle_admin": "外観、ライブラリのスキャン、ユーザー、グループ、アルバムアクセス。",
+      "subtitle_user": "アカウントの外観と設定。"
+    },
+    "periodic_scanner": {
+      "checkbox_label": "定期スキャンを有効にする",
+      "description": "スケジュールに従って全ユーザーの新しいメディアを自動スキャンします",
+      "field": {
+        "description": "すべてのユーザーに対して自動スキャンを実行する頻度",
+        "label": "定期スキャン間隔"
+      },
+      "interval_unit": {
+        "days": "日",
+        "hour": "時間",
+        "minutes": "分",
+        "months": "か月",
+        "seconds": "秒"
+      },
+      "title": "定期スキャン"
+    },
+    "scanner": {
+      "description": "すべてのユーザーに対して新しく追加または更新されたメディアをスキャンします",
+      "scan_all_users": "すべてのユーザーをスキャン",
+      "status_albums_progress_title": "アルバムの進捗",
+      "status_checking_files_title": "ファイルを確認中",
+      "status_complete_meta": "待機中のアルバムはすべて処理されました",
+      "status_complete_title": "スキャン完了",
+      "status_counting_title": "メディアファイルを集計中",
+      "status_file_meta": "アルバム {{album}} / {{albumTotal}} · 実行中 {{inProgress}} · 待機中 {{waiting}}",
+      "status_file_progress": "{{total}} 件中 {{completed}} 件のファイル",
+      "status_file_progress_label": "ファイルの進捗",
+      "status_load_error": "スキャナーの状態を読み込めませんでした",
+      "status_meta": "実行中 {{inProgress}} · 待機中 {{waiting}}",
+      "status_processing_files_title": "ファイルを処理中",
+      "status_progress": "{{total}} 件中 {{completed}} 件のアルバム",
+      "status_progress_label": "スキャンの進捗",
+      "status_scanning_button": "スキャン中…",
+      "status_scanning_title": "スキャン中",
+      "title": "スキャン",
+      "title_panel": "ライブラリ スキャナー"
+    },
+    "sections": {
+      "about": "アプリについて",
+      "account": "アカウント",
+      "album_access": "アルバムアクセス",
+      "appearance": "外観",
+      "database_backup": "データベースのバックアップ",
+      "group_admin": "管理",
+      "group_personal": "個人",
+      "group_system": "システム",
+      "groups": "グループ",
+      "scanner": "ライブラリ スキャナー",
+      "stats": "ライブラリ統計",
+      "title": "設定セクション",
+      "users": "ユーザー"
+    },
+    "stats": {
+      "albums": "アルバム",
+      "albums_sub": "ネストされたものを含む",
+      "catalog_estimate": "カタログ内のメディアファイル数の目安 - {{files}}",
+      "description": "メディアライブラリ、アルバム、ユーザーアカウントの概要。",
+      "load_error": "統計を読み込めませんでした",
+      "loading": "読み込み中",
+      "photos": "写真",
+      "photos_sub": "ライブラリ内",
+      "users": "ユーザー",
+      "users_sub": "アカウント",
+      "videos": "動画",
+      "videos_sub": "ライブラリ内"
+    },
+    "user_preferences": {
+      "change_language": {
+        "description": "このユーザーの言語を変更",
+        "label": "言語"
+      },
+      "language_selector": {
+        "placeholder": "言語を選択"
+      },
+      "theme": {
+        "auto": {
+          "label": "システム設定に従う"
+        },
+        "dark": {
+          "label": "ダーク"
+        },
+        "description": "サイトの外観を変更",
+        "light": {
+          "label": "ライト"
+        },
+        "title": "テーマの設定"
+      },
+      "title": "ユーザー設定"
+    },
+    "users": {
+      "add_user": {
+        "submit": "ユーザーを追加"
+      },
+      "confirm_delete_user": {
+        "action": "{{user}} を削除",
+        "description": "<0><1></1> を削除してもよろしいですか？</0><p>この操作は元に戻せません</p>",
+        "title": "ユーザーを削除"
+      },
+      "description": "ユーザーアカウント、ルートフォルダー、管理者権限。",
+      "load_error": "ユーザーを読み込めませんでした",
+      "password_reset": {
+        "description": "<1>{{username}}</1> のパスワードを変更",
+        "form": {
+          "label": "新しいパスワード",
+          "placeholder": "パスワード",
+          "submit": "パスワードを変更"
+        },
+        "title": "パスワードを変更"
+      },
+      "table": {
+        "column_names": {
+          "action": "操作",
+          "capabilities": "権限",
+          "photo_path": "写真の場所",
+          "username": "ユーザー名"
+        },
+        "new_user": "新しいユーザー",
+        "row": {
+          "action": {
+            "change_password": "パスワードを変更",
+            "delete": "削除",
+            "edit": "編集",
+            "scan": "スキャン"
+          },
+          "no_paths": "写真パスなし"
+        }
+      },
+      "title": "ユーザー"
+    },
+    "version_info": {
+      "build_date_title": "ビルド日",
+      "description": "実行中のアプリケーションのバージョン、ビルド日、GitHub リポジトリ。",
+      "github_title": "GitHub",
+      "title": "Awesome Memories バージョン",
+      "version_title": "リリースバージョン"
+    }
+  },
+  "share_page": {
+    "media": {
+      "title": "共有メディア"
+    },
+    "protected_share": {
+      "description": "この共有はパスワードで保護されています。",
+      "password_required_error": "パスワードを入力してください",
+      "title": "保護された共有"
+    },
+    "share_not_found": "この共有が見つかりません",
+    "share_not_found_description": "この共有は期限切れまたは削除された可能性があります。",
+    "wrong_password": "パスワードが正しくありません。パスワードを確認して再試行してください。"
+  },
+  "sidebar": {
+    "album": {
+      "album_cover": "カバー",
+      "download": {
+        "high-resolutions": {
+          "description": "RAW ファイルから生成した高解像度 JPEG 画像",
+          "title": "高解像度"
+        },
+        "originals": {
+          "description": "元の写真と動画",
+          "title": "オリジナルファイル"
+        },
+        "thumbnails": {
+          "description": "低解像度写真 (動画は含まれません)",
+          "title": "サムネイル"
+        },
+        "web-videos": {
+          "description": "Web表示用に最適化された動画",
+          "title": "変換済み動画"
+        }
+      },
+      "reset_cover": "カバー画像をリセット",
+      "set_cover": "カバー画像として設定",
+      "title_placeholder": "アルバムタイトル"
+    },
+    "download": {
+      "filesize": {
+        "byte_one": "{{count}} バイト",
+        "byte_other": "{{count}} バイト",
+        "giga_byte_one": "{{count}} GB",
+        "giga_byte_other": "{{count}} GB",
+        "kilo_byte_one": "{{count}} KB",
+        "kilo_byte_other": "{{count}} KB",
+        "mega_byte_one": "{{count}} MB",
+        "mega_byte_other": "{{count}} MB",
+        "tera_byte_one": "{{count}} TB",
+        "tera_byte_other": "{{count}} TB"
+      },
+      "table_columns": {
+        "dimensions": "解像度",
+        "file_size": "サイズ",
+        "file_type": "種類",
+        "name": "名前"
+      },
+      "title": "ダウンロード"
+    },
+    "location": {
+      "title": "位置情報"
+    },
+    "media": {
+      "album_path": "アルバムの場所",
+      "details": "詳細",
+      "exif": {
+        "description": "EXIF 情報",
+        "exposure_program": {
+          "action_program": "アクション",
+          "aperture_priority": "絞り優先",
+          "bulb": "バルブ",
+          "creative_program": "クリエイティブ",
+          "landscape_mode": "風景",
+          "manual": "マニュアル",
+          "normal_program": "ノーマル",
+          "not_defined": "未定義",
+          "portrait_mode": "ポートレート",
+          "shutter_priority": "シャッター優先"
+        },
+        "flash": {
+          "auto": "自動",
+          "did_not_fire": "発光なし",
+          "fired": "発光",
+          "no_flash": "発光禁止",
+          "no_flash_function": "フラッシュ非対応",
+          "off": "オフ",
+          "on": "オン",
+          "red_eye_reduction": "赤目軽減",
+          "return_detected": "反射光あり",
+          "return_not_detected": "反射光なし"
+        },
+        "name": {
+          "aperture": "絞り値",
+          "camera": "カメラ名",
+          "coordinates": "位置情報",
+          "date_shot": "撮影日",
+          "exposure": "露出時間",
+          "exposure_program": "露出モード",
+          "flash": "フラッシュ",
+          "focal_length": "焦点距離",
+          "iso": "ISO感度",
+          "lens": "レンズ名",
+          "maker": "メーカー名"
+        }
+      }
+    },
+    "metadata": {
+      "add_tag": "タグを追加",
+      "conflicts": "メタデータの競合",
+      "default": "デフォルト",
+      "delete": "削除",
+      "delete_description": "説明を削除",
+      "description": "説明",
+      "description_lang": "言語",
+      "description_language": "説明の言語",
+      "description_text": "説明テキスト",
+      "edit": "編集",
+      "edit_description": "説明を編集",
+      "fallback_used": "フォールバック言語が使用されました",
+      "loading": "メタデータを読み込み中...",
+      "new_tag": "新しいタグ",
+      "no_tags": "タグがありません",
+      "preferred_language": "優先言語",
+      "remove_tag": "タグを削除",
+      "revision_conflict": "メタデータが別の場所で変更されました。再読み込みして再試行してください。",
+      "save_description": "説明を保存",
+      "selected_language": "選択された言語",
+      "set_default": "デフォルトに設定",
+      "set_default_description": "デフォルトに設定",
+      "tags": "タグ",
+      "title": "メタデータ",
+      "update_description": "説明を更新",
+      "write_back": {
+        "blockers": "ブロッカー",
+        "cancel": "キャンセル",
+        "changes": "変更",
+        "completed": "書き戻し完了",
+        "confirm_external": "外部の変更を上書き",
+        "execute": "書き戻しを実行",
+        "manifest": "マニフェスト",
+        "status": "状態",
+        "targets": "対象",
+        "title": "書き戻しプラン",
+        "warnings": "警告"
+      },
+      "write_to_files": "ファイルに書き込む"
+    },
+    "people": {
+      "action_label": {
+        "detach_image": "顔グループの分割",
+        "merge_face": "顔グループの統合",
+        "move_face": "顔グループの移動"
+      },
+      "confirm_image_detach": "この写真をこの顔グループから外しますか？",
+      "title": "人物"
+    },
+    "sharing": {
+      "add_share": "共有を追加",
+      "copy_link": "リンクをコピー",
+      "delete": "削除",
+      "expiration_date": "有効期限",
+      "more": "その他",
+      "no_shares_found": "共有が見つかりません",
+      "public_link": "公開リンク",
+      "share_label": "共有ラベル",
+      "share_label_placeholder": "家族、クライアント、ウェブサイト...",
+      "share_label_update_error": "共有ラベルを更新できませんでした",
+      "title": "共有オプション"
+    }
+  },
+  "sidemenu": {
+    "albums": "アルバム",
+    "people": "人物",
+    "photos": "タイムライン",
+    "places": "場所",
+    "settings": "設定"
+  },
+  "timeline_filter": {
+    "date": {
+      "dropdown_all": "すべて",
+      "dropdown_year": "{{year}}年以前",
+      "label": "日付"
+    }
+  },
+  "title": {
+    "loading_album": "アルバムを読み込み中",
+    "login": "ログイン",
+    "people": "人物",
+    "settings": "設定"
+  }
+}

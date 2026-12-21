@@ -1,0 +1,24 @@
+<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Synthetic Fixture">
+  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+    <rdf:Description rdf:about=""
+      xmlns:dc="http://purl.org/dc/elements/1.1/"
+      xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+      xmp:MetadataDate="2026-12-16T09:00:00Z">
+      <dc:subject>
+        <rdf:Bag>
+          <rdf:li>alpha</rdf:li>
+          <rdf:li>beta</rdf:li>
+        </rdf:Bag>
+      </dc:subject>
+      <dc:description>
+        <rdf:Alt>
+          <rdf:li xml:lang="x-default">Default text</rdf:li>
+          <rdf:li xml:lang="ru">Русский текст</rdf:li>
+          <rdf:li xml:lang="en">English text</rdf:li>
+        </rdf:Alt>
+      </dc:description>
+    </rdf:Description>
+  </rdf:RDF>
+</x:xmpmeta>
+<?xpacket end="w"?>

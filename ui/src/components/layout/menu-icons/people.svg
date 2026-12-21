@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <defs>
+    <linearGradient id="am-menu-people-grad" x1="2" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="50%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+  </defs>
+  <circle cx="9.2" cy="8.2" r="3.2" stroke="url(#am-menu-people-grad)" stroke-width="1.85" />
+  <path d="M3.2 19.5C3.5 16.2 6 14.2 9.2 14.2C12.4 14.2 14.9 16.2 15.2 19.5" stroke="url(#am-menu-people-grad)" stroke-width="1.85" stroke-linecap="round" />
+  <path d="M15.8 5.4C17.45 5.8 18.65 7.25 18.65 9C18.65 10.75 17.45 12.2 15.8 12.6" stroke="url(#am-menu-people-grad)" stroke-width="1.85" stroke-linecap="round" />
+  <path d="M17.2 14.6C19.2 15.2 20.6 16.95 20.8 19.5" stroke="url(#am-menu-people-grad)" stroke-width="1.85" stroke-linecap="round" />
+</svg>

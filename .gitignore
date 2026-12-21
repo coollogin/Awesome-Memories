@@ -1,0 +1,91 @@
+# See https://help.github.com/ignore-files/ for more about ignoring files.
+
+cache/
+/media_cache/
+/api/media_cache/
+/photos_path
+photoview.db*
+
+.env
+testing.env
+
+# docker
+/docker-compose.yml
+/Makefile
+/storage
+/database
+/tmp
+
+# dependencies
+node_modules/
+
+# testing
+/ui/coverage
+/api/coverage*
+/api/test-*-report.xml
+*.cov
+
+# building
+.cache/
+dist/
+build/
+*.tsbuildinfo
+
+# misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+yarn.lock
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+
+# IDEs
+.vscode
+__debug_bin
+.idea
+.nvmrc
+
+# Awesome Memories: secrets and local environment
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Awesome Memories: local test data and persistent runtime state
+.local-data/
+data/
+backups/
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+
+# Awesome Memories: Docker/build outputs
+**/.docker-cache/
+**/vendor/
+
+# Awesome Memories: logs and temporary files
+*.log
+logs/
+temp/
+
+# Awesome Memories: IDE / OS
+Thumbs.db
+Desktop.ini
+
+# Awesome Memories: owner source graphics (not committed; copied/derived assets live in ui/)
+Logo and icons/
+
+# Local agent instructions, private docs and tooling state
+AI instructions/
+.superpowers/
+docs_private/
+/AGENTS.md
+/Agent.md
+/agent.md

@@ -1,0 +1,686 @@
+{
+  "album_access": {
+    "settings": {
+      "access_root_folder": "Erro-karpetarako sarbidea",
+      "access_via_group": "Sarbidea \"{{group}}\" taldearen bidez",
+      "admin_notice": "Sistemako administratzaileek album guztietara sarbidea dute.",
+      "albums_total": "{{total}} album",
+      "collapse_album": "Tolestu {{name}}",
+      "collapse_all": "Tolestu guztiak",
+      "default_preset": "Kontrol-lauki berrietarako aurrezarpena",
+      "delete_error": "Ezin izan da sarbide-araua ezabatu",
+      "description": "Aukeratu erabiltzaile edo talde bat, eta markatu haiek atzi ditzaketen albumak.",
+      "expand_album": "Zabaldu {{name}}",
+      "expand_all": "Zabaldu guztiak",
+      "granted_summary": "{{total}} albumetatik {{granted}}",
+      "inherited_from": "Oinordetzan jasota: \"{{name}}\"",
+      "inherited_from_group": "\"{{group}}\" taldearen bidez \"{{album}}\"-(e)tik oinordetzan jasota",
+      "inherited_from_root": "Erro-karpetatik oinordetzan jasota \"{{name}}\"",
+      "load_error": "Ezin izan da albumaren sarbidea kargatu",
+      "no_albums": "Ez dago albumik",
+      "preset_for_album": "{{name}} aurrezarpena",
+      "principal_type": "Subjektu mota",
+      "save_error": "Ezin izan da sarbide-araua gorde",
+      "title": "Albumaren sarbidea"
+    }
+  },
+  "album_acl": {
+    "actions": "Ekintzak",
+    "album_id": "Albumaren IDa",
+    "allow": "Baimendu",
+    "allowed": "Baimenduta",
+    "applied_here": "Album honetan aplikatuta",
+    "back_to_gallery": "Itzuli galeriara",
+    "delete": "Ezabatu",
+    "delete_error": "Ezin izan da ACL araua ezabatu",
+    "deny": "Ukatu",
+    "edit": "Editatu",
+    "effective_allowed": "Baimenduta",
+    "effective_denied": "Ukatuta",
+    "effective_error": "Ezin izan dira baimen eraginkorrak kargatu",
+    "effective_submit": "Ikusi baimen eraginkorrak",
+    "effective_title": "Baimen eraginkorrak",
+    "explanation": "Azalpena",
+    "group": "Taldea",
+    "group_badge": "Taldea",
+    "group_id": "Taldearen IDa",
+    "group_required": "Aukeratu edo idatzi talde bat",
+    "inherited_from": "Albumetik oinordetzan jasota",
+    "legacy_owner_badge": "Lehengo jabea",
+    "no_rules": "Ez dago ACL arau zuzenik",
+    "open": "Kudeatu albumaren sarbidea",
+    "permission": "Baimena",
+    "permissions": {
+      "download": "Deskargatzea",
+      "manage": "Kudeatzea",
+      "read": "Irakurtzea",
+      "share": "Partekatzea",
+      "write": "Idaztea"
+    },
+    "preset": "Baimen-aurrezarpena",
+    "presets": {
+      "custom": "Pertsonalizatua",
+      "editor": "Editorea",
+      "manager": "Kudeatzailea",
+      "viewer": "Ikuslea",
+      "viewer_download": "Ikuslea + deskargatzea"
+    },
+    "principal": "Subjektua",
+    "principal_kinds": {
+      "group": "Taldea",
+      "user": "Erabiltzailea"
+    },
+    "principal_type": "Subjektu mota",
+    "retention_note": "ACL arauek ez dute albuma eskuragarri mantentzen bere erro-bidea falta bada.",
+    "rule_editor_title": "Gehitu edo editatu araua",
+    "rules_title": "ACL arau zuzenak",
+    "save": "Gorde araua",
+    "save_error": "Ezin izan da ACL araua gorde",
+    "select_group": "Aukeratu taldea",
+    "select_user": "Aukeratu erabiltzailea",
+    "source": "Iturria",
+    "sources": {
+      "anonymous": "Anonimoa",
+      "default_deny": "Lehenetsitako ukapena",
+      "direct": "Arau zuzena",
+      "group": "Talde araua",
+      "legacy_owner": "Lehengo jabea",
+      "system_admin": "Sistema-administratzailea"
+    },
+    "title": "Albumaren sarbidea",
+    "user": "Erabiltzailea",
+    "user_id": "Erabiltzailearen IDa",
+    "user_required": "Aukeratu edo idatzi erabiltzaile bat"
+  },
+  "album_face_recognition": {
+    "load_error": "Ezin izan dira aurpegi-ezagutzaren ezarpenak kargatu",
+    "mode_label": "Aurpegi-ezagutza",
+    "modes": {
+      "disabled": "Desgaituta",
+      "enabled": "Gaituta",
+      "inherit": "Oinordetzan hartu goiko albumetik"
+    },
+    "status": {
+      "configured_disabled": "Album honetan desgaituta.",
+      "configured_enabled": "Album honetan gaituta.",
+      "default_enabled": "Gaituta lehenespenez.",
+      "global_disabled": "Aurpegi-ezagutza desgaituta dago zerbitzari honetan.",
+      "inherited_disabled": "\"{{album}}\" albumak desgaituta.",
+      "inherited_enabled": "\"{{album}}\" albumak gaituta."
+    },
+    "title": "Aurpegi-ezagutza"
+  },
+  "album_filter": {
+    "only_favorites": "Erakutsi gogokoak bakarrik",
+    "order_direction": {
+      "ascending": "Goranzkoa",
+      "descending": "Beheranzkoa"
+    },
+    "sort": "Sailkatu",
+    "sort_by": "Sailkatu honen arabera",
+    "sort_direction": "Sailkatze norabidea",
+    "sorting_options": {
+      "date_imported": "Gehitutako data",
+      "date_shot": "Egindako data",
+      "title": "Izena",
+      "type": "Mota"
+    }
+  },
+  "database_backup": {
+    "settings": {
+      "cancel": "Utzi",
+      "choose_file": "Aukeratu segurtasun-kopia fitxategia",
+      "confirm_action": "Leheneratu eta datu-basea ordezkatu",
+      "confirm_body": "“{{filename}}” leheneratzeak datu-basearen taula guztiak ordezkatuko ditu. Jatorrizko multimedia fitxategiak ez dira aldatzen.",
+      "confirm_checkbox": "Ulertzen dut uneko datu-basea ordezkatuko dela",
+      "confirm_consequence_data": "Erabiltzaileak, pasahitzak, tokenak, sarbide-arauak eta metadatuak segurtasun-kopiaren edukiarekin ordezkatuko dira.",
+      "confirm_consequence_media": "Diskoan dauden jatorrizko multimedia fitxategiak ez dira aldatzen.",
+      "confirm_consequence_session": "Baliteke saioa berriro hasi behar izatea leheneratzearen ondoren.",
+      "confirm_title": "Uneko datu-basea ordezkatu?",
+      "description": "Aplikazioaren datu-basea esportatu edo leheneratu. Datu-basearen taulek soilik sartzen dira; jatorrizko multimedia fitxategiak ez dira inoiz aldatzen.",
+      "error_busy": "Beste datu-basearen segurtasun-kopia edo leheneratze bat martxan dago jada.",
+      "error_export_failed": "Ezin izan da datu-basearen segurtasun-kopia sortu. Saiatu berriro.",
+      "error_failed": "Ezin izan da datu-basea leheneratu. Uneko datu-basea ez da aldatu.",
+      "error_forbidden": "Ez duzu eragiketa hau egiteko baimenik.",
+      "error_invalid_file": "Aukeratutako fitxategia ez da Awesome Memories datu-basearen segurtasun-kopia baliozko bat datu-base mota honetarako.",
+      "error_network": "Ezin izan da zerbitzariarekin konektatu. Egiaztatu konexioa eta saiatu berriro.",
+      "error_scanner_active": "Liburutegi-eskanerra martxan dago. Itxaron eskanerra amaitu arte eta saiatu berriro.",
+      "error_too_large": "Segurtasun-kopia fitxategiak baimendutako gehieneko tamaina gainditzen du (4 GiB).",
+      "error_unauthorized": "Zure saioa iraungi da. Hasi saioa berriro eta saiatu berriro.",
+      "error_unavailable": "Zerbitzua aldi baterako ez dago erabilgarri datu-basea leheneratzen den bitartean. Saiatu berriro laster.",
+      "export_button": "Deskargatu datu-basearen segurtasun-kopia",
+      "export_description": "Deskargatu datu-basearen taula guztiak dituen fitxategi eramangarri bat.",
+      "export_title": "Esportatu datu-basea",
+      "exporting": "Segurtasun-kopia sortzen…",
+      "file_hint": "Aplikazio honek datu-base mota bererako sortutako segurtasun-kopiak baino ez dira onartzen.",
+      "file_label": "Segurtasun-kopia fitxategia",
+      "no_file_selected": "Fitxategirik ez aukeratuta",
+      "reload_button": "Birkargatu orria / hasi saioa berriro",
+      "restore_button": "Leheneratu datu-basea",
+      "restore_description": "Igo .ambackup fitxategi bat uneko datu-basea ordezkatzeko. Leheneratu aurretik segurtasun-kopia bat sortzen da automatikoki.",
+      "restore_success": "Datu-basea ondo leheneratu da.",
+      "restore_title": "Leheneratu datu-basea",
+      "restoring": "Datu-basea leheneratzen…",
+      "summary_rows": "Leheneratutako errenkadak",
+      "summary_safety_backup": "Segurtasun-kopia fitxategia",
+      "summary_tables": "Leheneratutako taulak",
+      "title": "Datu-basearen segurtasun-kopia",
+      "warning_restore": "Leheneratzeak uneko datu-base osoa ordezkatzen du eta ez du jatorrizko multimedia fitxategietan eragiten.",
+      "warning_runtime_refresh_failed": "Datu-basea leheneratu da, baina ezin izan da exekuzio-konfigurazioa freskatu. Birkargatu orria edo berrabiarazi zerbitzaria.",
+      "warning_sensitive": "Segurtasun-kopiek datu sentikorrak dituzte, besteak beste erabiltzaileak, pasahitzen hashak, tokenak, sarbide-arauak eta metadatuak. Gorde modu seguruan."
+    }
+  },
+  "general": {
+    "action": {
+      "add": "Gehitu",
+      "cancel": "Utzi",
+      "remove": "Kendu",
+      "save": "Gorde"
+    },
+    "back": "Atzera",
+    "loading": {
+      "album": "Albuma kargatzen",
+      "default": "Kargatzen…",
+      "page": "Orrialdea kargatzen",
+      "paginate": {
+        "albums": "Album gehiago kargatzen",
+        "faces": "Jende gehiago kargatzen",
+        "media": "Eduki gehiago kargatzen"
+      },
+      "shares": "Partekatutakoak kargatzen…"
+    }
+  },
+  "header": {
+    "search": {
+      "loading": "Emaitzak kargatzen…",
+      "no_results": "Ez da emaitzarik aurkitu",
+      "placeholder": "Bilatu",
+      "result_type": {
+        "albums": "Albumak",
+        "media": "Edukia"
+      }
+    }
+  },
+  "login_page": {
+    "field": {
+      "password": "Pasahitza",
+      "submit": "Hasi saioa",
+      "username": "Erabiltzailea"
+    },
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "Argazkien bidea",
+          "placeholder": "/argazkiak/dauden/direktorioa"
+        },
+        "submit": "Konfiguratu Awesome Memories"
+      },
+      "title": "Aurreneko konfigurazioa"
+    },
+    "welcome": "Ongi etorri Awesome Memories-ra"
+  },
+  "meta": {
+    "description": "Zerbitzari pertsonaletarako argazki-galeria samur eta erabilterreza"
+  },
+  "people_page": {
+    "action_label": {
+      "back": "Atzera",
+      "change_label": "Aldatu etiketa",
+      "detach_images": "Kendu aurpegia",
+      "hide": "Ezkutatu",
+      "merge_face": "Bateratu aurpegia",
+      "merge_people": "Bateratu aurpegiak",
+      "move_faces": "Mugitu aurpegiak",
+      "restore": "Berreskuratu"
+    },
+    "face_group": {
+      "hidden_notice": "Pertsona hau Ezkutatuta dago Jendea atalean eta aurpegi-ezagutzan. Erabili Berreskuratu berriro erakusteko.",
+      "hidden_section": "Ezkutuak",
+      "hidden_success": "Pertsona ezkutatu da. Ezkutuak atalean berreskuratu dezakezu.",
+      "label_placeholder": "Etiketa",
+      "unlabeled": "Etiketarik gabea",
+      "unlabeled_person": "Etiketarik gabeko pertsona",
+      "unlabeled_section": "Izenik gabe"
+    },
+    "modal": {
+      "action": {
+        "merge": "Bateratu",
+        "next": "Hurrengoa"
+      },
+      "detach_image_faces": {
+        "action": {
+          "detach": "Kendu irudiko aurpegiak",
+          "select_images": "Aukeratu aurpegiak kentzeko irudiak"
+        },
+        "description": "Kendu aukeratutako irudiak aurpegi-multzo honetatik eta mugitu beste aurpegi-multzo batera",
+        "title": "Kendu irudiko aurpegiak"
+      },
+      "merge_face_groups": {
+        "destination_description": "Aukeratu beste taldeak bateratuko diren aurpegi-taldea.",
+        "destination_table": {
+          "title": "Aukeratu zein aurpegira mugituko d(ir)en"
+        },
+        "sources_description": "Aukeratu talde helburuan bateratuko diren aurpegi-talde guztiak.",
+        "sources_table": {
+          "title": "Aukeratu bateratzeko jatorrizko aurpegi bat edo gehiago:"
+        },
+        "title": "Bateratu aurpegi-multzoak"
+      },
+      "move_image_faces": {
+        "description": "Mugitu aurpegi-multzo honetan aukeratutako irudiak beste aurpegi-multzo batera",
+        "destination_face_group_table": {
+          "move_action": "Mugitu irudiko aurpegiak",
+          "title": "Aukeratu zein aurpegi-multzora mugituko d(ir)en"
+        },
+        "image_select_table": {
+          "next_action": "Hurrengoa",
+          "title": "Aukeratu mugitzeko irudiak"
+        },
+        "title": "Mugitu irudiko aurpegiak"
+      }
+    },
+    "recognize_unlabeled_faces_button": "Antzeman etiketarik gabeko aurpegiak",
+    "recognize_unlabeled_faces_error": "Ezin izan dira etiketatu gabeko aurpegiak ezagutu. Saiatu berriro.",
+    "recognize_unlabeled_faces_recognizing": "Ezagutzen...",
+    "recognize_unlabeled_faces_success": "Ezagututako aurpegiak: {{count}}",
+    "tableselect_face_group": {
+      "search_faces_placeholder": "Bilatu aurpegiak…"
+    },
+    "tableselect_image_faces": {
+      "search_images_placeholder": "Bilatu irudiak…"
+    }
+  },
+  "photos_page": {
+    "title": "Denbora-lerroa"
+  },
+  "places_page": {
+    "title": "Tokiak"
+  },
+  "routes": {
+    "page_not_found": "Ez da orrialdea aurkitu"
+  },
+  "search_page": {
+    "empty_query": "Idatzi bilaketa-kontsulta bat",
+    "title": "Bilaketa-emaitzak"
+  },
+  "settings": {
+    "account": {
+      "description": "Zure kontua eta une honetako saioa.",
+      "role_admin": "Administratzailea",
+      "role_user": "Erabiltzailea",
+      "session_note": "Une honetako saioa"
+    },
+    "appearance": {
+      "autosave": "Aldaketak automatikoki gordetzen dira",
+      "description": "Zure konturako gaia eta interfazearen hizkuntza."
+    },
+    "concurrent_workers": {
+      "decrease": "Murriztu lan-adorio paraleloen kopurua",
+      "description": "Aldi berean jardun dezaketen baimendutako azterketa-lan kopuru maximoa",
+      "increase": "Handitu lan-adorio paraleloen kopurua",
+      "title": "Aldibereko azterketa-lanak"
+    },
+    "groups": {
+      "actions": "Ekintzak",
+      "add_member": "Gehitu kidea",
+      "add_member_error": "Ezin izan da kidea gehitu",
+      "confirm_delete_description": "Honek bere kideak eta album arauak ere ezabatzen ditu.",
+      "confirm_delete_title": "Ezabatu taldea",
+      "create": "Sortu taldea",
+      "create_error": "Ezin izan da taldea sortu",
+      "delete": "Ezabatu",
+      "delete_error": "Ezin izan da taldea ezabatu",
+      "description": "Antolatu erabiltzaileak taldetan eta esleitu albumetarako sarbidea taldeei.",
+      "description_field": "Deskribapena",
+      "edit": "Editatu",
+      "load_error": "Ezin izan dira taldeak kargatu",
+      "member_select": "Aukeratu erabiltzailea",
+      "members": "Kideak",
+      "members_count_one": "{{count}} kide",
+      "members_count_other": "{{count}} kide",
+      "name": "Izena",
+      "name_required": "Idatzi talde-izen bat",
+      "new_group": "Talde berria",
+      "no_available_users": "Ez dago erabiltzailerik gehitzeko",
+      "no_groups": "Ez dago talderik",
+      "no_members": "Ez dago kiderik",
+      "remove_member": "Kendu",
+      "remove_member_error": "Ezin izan da kidea kendu",
+      "save": "Gorde",
+      "select_member": "Aukeratu erabiltzailea",
+      "title": "Taldeak",
+      "update_error": "Ezin izan da taldea eguneratu"
+    },
+    "logout": "Amaitu saioa",
+    "page": {
+      "subtitle_admin": "Itxura, liburutegiaren eskaneatzea, erabiltzaileak, taldeak eta albumen sarbidea.",
+      "subtitle_user": "Zure kontuaren itxura eta hobespenak."
+    },
+    "periodic_scanner": {
+      "checkbox_label": "Aktibatu aldizkako azterketa",
+      "description": "Eskaneatu automatikoki erabiltzaile guztiak multimedia berrien bila ordutegi baten arabera",
+      "field": {
+        "description": "Zenbatero aztertu beharko lirateken automatikoki erabiltzaile guztiak",
+        "label": "Aldizkako azterketaren maiztasuna"
+      },
+      "interval_unit": {
+        "days": "Egun",
+        "hour": "Ordu",
+        "minutes": "Minutu",
+        "months": "Hilabete",
+        "seconds": "Segundu"
+      },
+      "title": "Aldizkako azterketa"
+    },
+    "scanner": {
+      "description": "Erabiltzaile guztiak aztertuko ditugu eduki berri edo eguneratuen bila",
+      "scan_all_users": "Aztertu erabiltzaile guztiak",
+      "status_albums_progress_title": "Albumaren aurrerapena",
+      "status_checking_files_title": "Fitxategiak egiaztatzen",
+      "status_complete_meta": "Ilarako album guztiak prozesatu dira",
+      "status_complete_title": "Eskaneatzea osatu da",
+      "status_counting_title": "Multimedia fitxategiak zenbatzen",
+      "status_file_meta": "{{albumTotal}} albumetik {{album}}. · {{inProgress}} martxan · {{waiting}} ilaran",
+      "status_file_progress": "{{completed}} / {{total}} fitxategi",
+      "status_file_progress_label": "Fitxategien aurrerapena",
+      "status_load_error": "Ezin izan da eskaneraren egoera kargatu",
+      "status_meta": "{{inProgress}} lanean · {{waiting}} ilaran",
+      "status_processing_files_title": "Fitxategiak prozesatzen",
+      "status_progress": "{{completed}} / {{total}} album",
+      "status_progress_label": "Eskaneatzearen aurrerapena",
+      "status_scanning_button": "Eskaneatzen…",
+      "status_scanning_title": "Eskaneatzea abian da",
+      "title": "Azterketa",
+      "title_panel": "Liburutegi eskanerra"
+    },
+    "sections": {
+      "about": "Honi buruz",
+      "account": "Kontua",
+      "album_access": "Albumen sarbidea",
+      "appearance": "Itxura",
+      "database_backup": "Datu-basearen segurtasun-kopia",
+      "group_admin": "Administrazioa",
+      "group_personal": "Pertsonala",
+      "group_system": "Sistema",
+      "groups": "Taldeak",
+      "scanner": "Liburutegi eskanerra",
+      "stats": "Liburutegi estatistikak",
+      "title": "Ezarpen atalak",
+      "users": "Erabiltzaileak"
+    },
+    "stats": {
+      "albums": "Albumak",
+      "albums_sub": "habiaratuak barne",
+      "catalog_estimate": "Katalogoko multimedia fitxategien gutxi gorabeherako kopurua - {{files}}",
+      "description": "Multimedia liburutegiaren, albumen eta erabiltzaile kontuen laburpena.",
+      "load_error": "Ezin izan dira estatistikak kargatu",
+      "loading": "Kargatzen",
+      "photos": "Argazkiak",
+      "photos_sub": "liburutegian",
+      "users": "Erabiltzaileak",
+      "users_sub": "kontuak",
+      "videos": "Bideoak",
+      "videos_sub": "liburutegian"
+    },
+    "user_preferences": {
+      "change_language": {
+        "description": "Aldatu webgunearen hizkuntza erabiltzaile honentzat",
+        "label": "Webgunearen hizkuntza"
+      },
+      "language_selector": {
+        "placeholder": "Aukeratu hizkuntza"
+      },
+      "theme": {
+        "auto": {
+          "label": "Sistemak darabilena"
+        },
+        "dark": {
+          "label": "Iluna"
+        },
+        "description": "Aldatu webgunearen itxura",
+        "light": {
+          "label": "Argia"
+        },
+        "title": "Itxura-aukerak"
+      },
+      "title": "Erabiltzaile-ezarpenak"
+    },
+    "users": {
+      "add_user": {
+        "submit": "Gehitu erabiltzailea"
+      },
+      "confirm_delete_user": {
+        "action": "Ezabatu {{user}}",
+        "description": "<0>Ziur al zaude <1></1> ezabatu nahi duzula?</0><p>Eragiketa hau ezin da desegin</p>",
+        "title": "Ezabatu erabiltzailea"
+      },
+      "description": "Erabiltzaile kontuak, erro-karpetak eta administratzaile baimenak.",
+      "load_error": "Ezin izan dira erabiltzaileak kargatu",
+      "password_reset": {
+        "description": "Aldatu <1>{{username}}</1>(r)en pasahitza",
+        "form": {
+          "label": "Pasahitz berria",
+          "placeholder": "pasahitza",
+          "submit": "Aldatu pasahitza"
+        },
+        "title": "Aldatu pasahitza"
+      },
+      "table": {
+        "column_names": {
+          "action": "Eragiketa",
+          "capabilities": "Ahalmenak",
+          "photo_path": "Argazkien bidea",
+          "username": "Erabiltzailea"
+        },
+        "new_user": "Erabiltzaile berria",
+        "row": {
+          "action": {
+            "change_password": "Aldatu pasahitza",
+            "delete": "Ezabatu",
+            "edit": "Editatu",
+            "scan": "Aztertu"
+          },
+          "no_paths": "Ez dago argazki-biderik"
+        }
+      },
+      "title": "Erabiltzaileak"
+    },
+    "version_info": {
+      "build_date_title": "Build-aren data",
+      "description": "Exekutatzen ari den aplikazioaren bertsioa, konpilazio-data eta GitHub biltegia.",
+      "github_title": "GitHub",
+      "title": "Awesome Memories-ren bertsioa",
+      "version_title": "Argitaratze-bertsioa"
+    }
+  },
+  "share_page": {
+    "media": {
+      "title": "Partekatutako edukia"
+    },
+    "protected_share": {
+      "description": "Partekatutakoa pasahitz bidez dago babestuta.",
+      "password_required_error": "Pasahitza beharrezkoa da",
+      "title": "Babestu partekatutakoa"
+    },
+    "share_not_found": "Ez da partekatutakoa aurkitu",
+    "share_not_found_description": "Agian partekatutakoa iraungi da edo ezabatua izan da.",
+    "wrong_password": "Pasahitz okerra. Mesedez, saia zaitez berriro."
+  },
+  "sidebar": {
+    "album": {
+      "album_cover": "Albumaren azala",
+      "download": {
+        "high-resolutions": {
+          "description": "RAW irudien bereizmen handiko jpeg-ak",
+          "title": "Bereizmen handikoak"
+        },
+        "originals": {
+          "description": "Jatorrizko irudi eta bideoak",
+          "title": "Jatorrizkoak"
+        },
+        "thumbnails": {
+          "description": "Bereizmen txikiko irudiak, ez bideoak",
+          "title": "Irudi txikiak"
+        },
+        "web-videos": {
+          "description": "Sarerako optimizatu diren bideoak",
+          "title": "Bihurtutako bideoak"
+        }
+      },
+      "reset_cover": "Berrezarri azalaren argazkia",
+      "set_cover": "Ezarri albumaren azal bezala",
+      "title_placeholder": "Albumaren titulua"
+    },
+    "download": {
+      "filesize": {
+        "byte_one": "Byte {{count}}",
+        "byte_other": "{{count}} Byte",
+        "giga_byte_one": "GB {{count}}",
+        "giga_byte_other": "{{count}} GB",
+        "kilo_byte_one": "KB {{count}}",
+        "kilo_byte_other": "{{count}} KB",
+        "mega_byte_one": "MB {{count}}",
+        "mega_byte_other": "{{count}} MB",
+        "tera_byte_one": "TB {{count}}",
+        "tera_byte_other": "{{count}} TB"
+      },
+      "table_columns": {
+        "dimensions": "Neurriak",
+        "file_size": "Tamaina",
+        "file_type": "Mota",
+        "name": "Izena"
+      },
+      "title": "Deskargatu"
+    },
+    "location": {
+      "title": "Kokapena"
+    },
+    "media": {
+      "album_path": "Albumaren bidea",
+      "details": "Xehetasunak",
+      "exif": {
+        "description": "Deskribapena",
+        "exposure_program": {
+          "action_program": "Kirola",
+          "aperture_priority": "Irekidurari lehentasuna",
+          "bulb": "Bulb",
+          "creative_program": "Sormenezkoa",
+          "landscape_mode": "Paisaia",
+          "manual": "Eskuzkoa",
+          "normal_program": "Arrunta",
+          "not_defined": "Ezarri gabe",
+          "portrait_mode": "Erretratua",
+          "shutter_priority": "Abiaduari lehentasuna"
+        },
+        "flash": {
+          "auto": "Automatikoa",
+          "did_not_fire": "Ez da atera",
+          "fired": "Atera da",
+          "no_flash": "Flashik ez",
+          "no_flash_function": "Flash aukerarik ez",
+          "off": "Itzalita",
+          "on": "Piztuta",
+          "red_eye_reduction": "Begi gorrien gutxitzea",
+          "return_detected": "Kamerak antzeman du",
+          "return_not_detected": "Kamerak ez du antzeman"
+        },
+        "name": {
+          "aperture": "Irekidura",
+          "camera": "Kamera",
+          "coordinates": "Koordenatuak",
+          "date_shot": "Egindako data",
+          "exposure": "Esposizioa",
+          "exposure_program": "Programa",
+          "flash": "Flasha",
+          "focal_length": "Foku-distantzia",
+          "iso": "Sentikortasuna",
+          "lens": "Objektiboa",
+          "maker": "Fabrikatzailea"
+        }
+      }
+    },
+    "metadata": {
+      "add_tag": "Gehitu etiketa",
+      "conflicts": "Metadatuen gatazkak",
+      "default": "Lehenetsia",
+      "delete": "Ezabatu",
+      "delete_description": "Ezabatu deskribapena",
+      "description": "Deskribapena",
+      "description_lang": "Hizkuntza",
+      "description_language": "Deskribapenaren hizkuntza",
+      "description_text": "Deskribapen-testua",
+      "edit": "Editatu",
+      "edit_description": "Editatu deskribapena",
+      "fallback_used": "Hizkuntza alternatiboa erabili da",
+      "loading": "Metadatuak kargatzen...",
+      "new_tag": "Etiketa berria",
+      "no_tags": "Ez dago etiketarik",
+      "preferred_language": "Hizkuntza hobetsia",
+      "remove_tag": "Kendu etiketa",
+      "revision_conflict": "Datuak beste nonbait aldatu dira. Birkargatu eta saiatu berriro.",
+      "save_description": "Gorde deskribapena",
+      "selected_language": "Aukeratutako hizkuntza",
+      "set_default": "Ezarri lehenetsi gisa",
+      "set_default_description": "Ezarri lehenetsi gisa",
+      "tags": "Etiketak",
+      "title": "Metadatuak",
+      "update_description": "Eguneratu deskribapena",
+      "write_back": {
+        "blockers": "Oztopoak",
+        "cancel": "Utzi",
+        "changes": "Aldaketak",
+        "completed": "Idazketa osatu da",
+        "confirm_external": "Gainidatzi kanpoko aldaketak",
+        "execute": "Exekutatu idazketa",
+        "manifest": "Manifestua",
+        "status": "Egoera",
+        "targets": "Helburuak",
+        "title": "Idazketa-plana",
+        "warnings": "Abisuak"
+      },
+      "write_to_files": "Idatzi fitxategietan"
+    },
+    "people": {
+      "action_label": {
+        "detach_image": "Kendu irudia",
+        "merge_face": "Bateratu aurpegia",
+        "move_face": "Mugitu aurpegia"
+      },
+      "confirm_image_detach": "Ziur al zaude irudi hau kendu nahi duzula?",
+      "title": "Jendea"
+    },
+    "sharing": {
+      "add_share": "Gehitu partekatzeak",
+      "copy_link": "Kopiatu esteka",
+      "delete": "Ezabatu",
+      "expiration_date": "Iraungitze-data",
+      "more": "Gehiago",
+      "no_shares_found": "Ez da partekatutakorik aurkitu",
+      "public_link": "Esteka publikoa",
+      "share_label": "Partekatze-etiketa",
+      "share_label_placeholder": "Familia, bezeroa, webgunea...",
+      "share_label_update_error": "Ezin izan da partekatze-etiketa eguneratu",
+      "title": "Partekatze-aukerak"
+    }
+  },
+  "sidemenu": {
+    "albums": "Albumak",
+    "people": "Jendea",
+    "photos": "Denbora-lerroa",
+    "places": "Tokiak",
+    "settings": "Ezarpenak"
+  },
+  "timeline_filter": {
+    "date": {
+      "dropdown_all": "Une honetatik aurrera",
+      "dropdown_year": "{{year}} eta zaharragoak",
+      "label": "Data"
+    }
+  },
+  "title": {
+    "loading_album": "Albuma kargatzen",
+    "login": "Saioa",
+    "people": "Jendea",
+    "settings": "Ezarpenak"
+  }
+}

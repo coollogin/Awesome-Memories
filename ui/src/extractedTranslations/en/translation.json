@@ -1,0 +1,686 @@
+{
+  "album_access": {
+    "settings": {
+      "access_root_folder": "Root folder access",
+      "access_via_group": "Access via group \"{{group}}\"",
+      "admin_notice": "System administrators have access to all albums.",
+      "albums_total": "{{total}} albums",
+      "collapse_album": "Collapse {{name}}",
+      "collapse_all": "Collapse all",
+      "default_preset": "Preset for new checkboxes",
+      "delete_error": "Could not delete access rule",
+      "description": "Choose a user or group and tick the albums they can access.",
+      "expand_album": "Expand {{name}}",
+      "expand_all": "Expand all",
+      "granted_summary": "{{granted}} of {{total}} albums",
+      "inherited_from": "Inherited from \"{{name}}\"",
+      "inherited_from_group": "Inherited from \"{{album}}\" via group \"{{group}}\"",
+      "inherited_from_root": "Inherited from root folder \"{{name}}\"",
+      "load_error": "Could not load album access",
+      "no_albums": "No albums",
+      "preset_for_album": "Preset for {{name}}",
+      "principal_type": "Principal type",
+      "save_error": "Could not save access rule",
+      "title": "Album access"
+    }
+  },
+  "album_acl": {
+    "actions": "Actions",
+    "album_id": "Album ID",
+    "allow": "Allow",
+    "allowed": "Allowed",
+    "applied_here": "Applied on this album",
+    "back_to_gallery": "Back to gallery",
+    "delete": "Delete",
+    "delete_error": "Could not delete ACL rule",
+    "deny": "Deny",
+    "edit": "Edit",
+    "effective_allowed": "Allowed",
+    "effective_denied": "Denied",
+    "effective_error": "Could not load effective permissions",
+    "effective_submit": "View effective permissions",
+    "effective_title": "Effective permissions",
+    "explanation": "Explanation",
+    "group": "Group",
+    "group_badge": "Group",
+    "group_id": "Group ID",
+    "group_required": "Select or enter a group",
+    "inherited_from": "Inherited from album",
+    "legacy_owner_badge": "Legacy owner",
+    "no_rules": "No direct ACL rules",
+    "open": "Manage album access",
+    "permission": "Permission",
+    "permissions": {
+      "download": "Download",
+      "manage": "Manage",
+      "read": "Read",
+      "share": "Share",
+      "write": "Write"
+    },
+    "preset": "Permission preset",
+    "presets": {
+      "custom": "Custom",
+      "editor": "Editor",
+      "manager": "Manager",
+      "viewer": "Viewer",
+      "viewer_download": "Viewer + Download"
+    },
+    "principal": "Principal",
+    "principal_kinds": {
+      "group": "Group",
+      "user": "User"
+    },
+    "principal_type": "Principal type",
+    "retention_note": "ACL rules do not keep an album available if its root path is missing.",
+    "rule_editor_title": "Add or edit rule",
+    "rules_title": "Direct ACL rules",
+    "save": "Save rule",
+    "save_error": "Could not save ACL rule",
+    "select_group": "Select group",
+    "select_user": "Select user",
+    "source": "Source",
+    "sources": {
+      "anonymous": "Anonymous",
+      "default_deny": "Default deny",
+      "direct": "Direct rule",
+      "group": "Group rule",
+      "legacy_owner": "Legacy owner",
+      "system_admin": "System administrator"
+    },
+    "title": "Album access",
+    "user": "User",
+    "user_id": "User ID",
+    "user_required": "Select or enter a user"
+  },
+  "album_face_recognition": {
+    "load_error": "Could not load face recognition settings",
+    "mode_label": "Face recognition",
+    "modes": {
+      "disabled": "Disabled",
+      "enabled": "Enabled",
+      "inherit": "Inherit from parent"
+    },
+    "status": {
+      "configured_disabled": "Disabled on this album.",
+      "configured_enabled": "Enabled on this album.",
+      "default_enabled": "Enabled by default.",
+      "global_disabled": "Face recognition is disabled on this server.",
+      "inherited_disabled": "Disabled by \"{{album}}\".",
+      "inherited_enabled": "Enabled by \"{{album}}\"."
+    },
+    "title": "Face recognition"
+  },
+  "album_filter": {
+    "only_favorites": "Show only favorites",
+    "order_direction": {
+      "ascending": "Ascending",
+      "descending": "Descending"
+    },
+    "sort": "Sort",
+    "sort_by": "Sort by",
+    "sort_direction": "Sorting direction",
+    "sorting_options": {
+      "date_imported": "Date imported",
+      "date_shot": "Date shot",
+      "title": "Title",
+      "type": "Kind"
+    }
+  },
+  "database_backup": {
+    "settings": {
+      "cancel": "Cancel",
+      "choose_file": "Choose backup file",
+      "confirm_action": "Restore and replace database",
+      "confirm_body": "Restoring “{{filename}}” will replace all database tables. Original media files are not changed.",
+      "confirm_checkbox": "I understand that the current database will be replaced",
+      "confirm_consequence_data": "Users, passwords, tokens, access rules, and metadata will be replaced with the backup contents.",
+      "confirm_consequence_media": "Original media files on disk are not changed.",
+      "confirm_consequence_session": "You may need to sign in again after restoring.",
+      "confirm_title": "Replace the current database?",
+      "description": "Export or restore the application database. Only database tables are included; original media files are never changed.",
+      "error_busy": "Another database backup or restore operation is already in progress.",
+      "error_export_failed": "Could not create the database backup. Try again.",
+      "error_failed": "Could not restore the database. The current database was not changed.",
+      "error_forbidden": "You do not have permission to perform this operation.",
+      "error_invalid_file": "The selected file is not a valid Awesome Memories database backup for this database type.",
+      "error_network": "Could not reach the server. Check your connection and try again.",
+      "error_scanner_active": "The library scanner is currently running. Wait for scanning to finish and try again.",
+      "error_too_large": "The backup file exceeds the maximum allowed size (4 GiB).",
+      "error_unauthorized": "Your session has expired. Sign in again and retry.",
+      "error_unavailable": "The service is temporarily unavailable during database restore. Try again shortly.",
+      "export_button": "Download database backup",
+      "export_description": "Download a portable archive of all database tables.",
+      "export_title": "Export database",
+      "exporting": "Creating backup…",
+      "file_hint": "Only backups created by this application for the same database type are supported.",
+      "file_label": "Backup file",
+      "no_file_selected": "No file selected",
+      "reload_button": "Reload page / sign in again",
+      "restore_button": "Restore database",
+      "restore_description": "Upload an .ambackup archive to replace the current database. A safety backup is created automatically before restoring.",
+      "restore_success": "Database restored successfully.",
+      "restore_title": "Restore database",
+      "restoring": "Restoring database…",
+      "summary_rows": "Rows restored",
+      "summary_safety_backup": "Safety backup file",
+      "summary_tables": "Tables restored",
+      "title": "Database backup",
+      "warning_restore": "Restoring replaces the entire current database and does not touch original media files.",
+      "warning_runtime_refresh_failed": "The database was restored, but runtime settings could not be refreshed. Reload the page or restart the server.",
+      "warning_sensitive": "Backup files contain sensitive data, including users, password hashes, tokens, access rules, and metadata. Store them securely."
+    }
+  },
+  "general": {
+    "action": {
+      "add": "Add",
+      "cancel": "Cancel",
+      "remove": "Remove",
+      "save": "Save"
+    },
+    "back": "Back",
+    "loading": {
+      "album": "Loading album",
+      "default": "Loading...",
+      "page": "Loading page",
+      "paginate": {
+        "albums": "Loading more albums",
+        "faces": "Loading more people",
+        "media": "Loading more media"
+      },
+      "shares": "Loading shares..."
+    }
+  },
+  "header": {
+    "search": {
+      "loading": "Loading results...",
+      "no_results": "No results found",
+      "placeholder": "Search",
+      "result_type": {
+        "albums": "Albums",
+        "media": "Media"
+      }
+    }
+  },
+  "login_page": {
+    "field": {
+      "password": "Password",
+      "submit": "Sign in",
+      "username": "Username"
+    },
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "Photo path",
+          "placeholder": "/path/to/photos"
+        },
+        "submit": "Setup Awesome Memories"
+      },
+      "title": "Initial Setup"
+    },
+    "welcome": "Welcome to Awesome Memories"
+  },
+  "meta": {
+    "description": "Simple and User-friendly Photo Gallery for Personal Servers"
+  },
+  "people_page": {
+    "action_label": {
+      "back": "Back",
+      "change_label": "Change label",
+      "detach_images": "Detach face",
+      "hide": "Hide",
+      "merge_face": "Merge face",
+      "merge_people": "Merge face",
+      "move_faces": "Move faces",
+      "restore": "Restore"
+    },
+    "face_group": {
+      "hidden_notice": "This person is hidden from People and face recognition. Use Restore to show them again.",
+      "hidden_section": "Hidden",
+      "hidden_success": "Person hidden. You can restore them in the Hidden section.",
+      "label_placeholder": "Label",
+      "unlabeled": "Unlabeled",
+      "unlabeled_person": "Unlabeled person",
+      "unlabeled_section": "Unlabeled"
+    },
+    "modal": {
+      "action": {
+        "merge": "Merge",
+        "next": "Next"
+      },
+      "detach_image_faces": {
+        "action": {
+          "detach": "Detach image faces",
+          "select_images": "Select images to detach"
+        },
+        "description": "Detach selected images of this face group and move them to a new face groups",
+        "title": "Detach Image Faces"
+      },
+      "merge_face_groups": {
+        "destination_description": "Select the face group that other groups should be merged into.",
+        "destination_table": {
+          "title": "Select the destination face"
+        },
+        "sources_description": "Select all face groups that will be merged into the destination group.",
+        "sources_table": {
+          "title": "Select one or more source faces to merge into:"
+        },
+        "title": "Merge Face Groups"
+      },
+      "move_image_faces": {
+        "description": "Move selected images of this face group to another face group",
+        "destination_face_group_table": {
+          "move_action": "Move image faces",
+          "title": "Select destination face group"
+        },
+        "image_select_table": {
+          "next_action": "Next",
+          "title": "Select images to move"
+        },
+        "title": "Move Image Faces"
+      }
+    },
+    "recognize_unlabeled_faces_button": "Recognize unlabeled faces",
+    "recognize_unlabeled_faces_error": "Could not recognize unlabeled faces. Please try again.",
+    "recognize_unlabeled_faces_recognizing": "Recognizing...",
+    "recognize_unlabeled_faces_success": "Recognized faces: {{count}}",
+    "tableselect_face_group": {
+      "search_faces_placeholder": "Search faces..."
+    },
+    "tableselect_image_faces": {
+      "search_images_placeholder": "Search images..."
+    }
+  },
+  "photos_page": {
+    "title": "Timeline"
+  },
+  "places_page": {
+    "title": "Places"
+  },
+  "routes": {
+    "page_not_found": "Page not found"
+  },
+  "search_page": {
+    "empty_query": "Enter a search query",
+    "title": "Search results"
+  },
+  "settings": {
+    "account": {
+      "description": "Your account and current session.",
+      "role_admin": "Administrator",
+      "role_user": "User",
+      "session_note": "Current session"
+    },
+    "appearance": {
+      "autosave": "Changes are saved automatically",
+      "description": "Theme and interface language for your account."
+    },
+    "concurrent_workers": {
+      "decrease": "Decrease concurrent workers",
+      "description": "The maximum amount of scanner jobs that is allowed to run at once",
+      "increase": "Increase concurrent workers",
+      "title": "Scanner concurrent workers"
+    },
+    "groups": {
+      "actions": "Actions",
+      "add_member": "Add member",
+      "add_member_error": "Could not add member",
+      "confirm_delete_description": "This also removes its members and album rules.",
+      "confirm_delete_title": "Delete group",
+      "create": "Create group",
+      "create_error": "Could not create group",
+      "delete": "Delete",
+      "delete_error": "Could not delete group",
+      "description": "Organize users into groups and assign album access to groups.",
+      "description_field": "Description",
+      "edit": "Edit",
+      "load_error": "Could not load groups",
+      "member_select": "Select user",
+      "members": "Members",
+      "members_count_one": "{{count}} member",
+      "members_count_other": "{{count}} members",
+      "name": "Name",
+      "name_required": "Enter a group name",
+      "new_group": "New group",
+      "no_available_users": "No users to add",
+      "no_groups": "No groups",
+      "no_members": "No members",
+      "remove_member": "Remove",
+      "remove_member_error": "Could not remove member",
+      "save": "Save",
+      "select_member": "Select user",
+      "title": "Groups",
+      "update_error": "Could not update group"
+    },
+    "logout": "Log out",
+    "page": {
+      "subtitle_admin": "Appearance, library scanning, users, groups and album access.",
+      "subtitle_user": "Appearance and preferences of your account."
+    },
+    "periodic_scanner": {
+      "checkbox_label": "Enable periodic scanner",
+      "description": "Automatically scan all users for new media on a schedule",
+      "field": {
+        "description": "How often the scanner should perform automatic scans of all users",
+        "label": "Periodic scan interval"
+      },
+      "interval_unit": {
+        "days": "Days",
+        "hour": "Hour",
+        "minutes": "Minutes",
+        "months": "Months",
+        "seconds": "Seconds"
+      },
+      "title": "Periodic scanner"
+    },
+    "scanner": {
+      "description": "Will scan all users for new or updated media",
+      "scan_all_users": "Scan all users",
+      "status_albums_progress_title": "Album progress",
+      "status_checking_files_title": "Checking files",
+      "status_complete_meta": "All queued albums have been processed",
+      "status_complete_title": "Scanning complete",
+      "status_counting_title": "Counting media files",
+      "status_file_meta": "Album {{album}} of {{albumTotal}} · {{inProgress}} running · {{waiting}} queued",
+      "status_file_progress": "{{completed}} of {{total}} files",
+      "status_file_progress_label": "File progress",
+      "status_load_error": "Could not load scanner status",
+      "status_meta": "{{inProgress}} running · {{waiting}} queued",
+      "status_processing_files_title": "Processing files",
+      "status_progress": "{{completed}} of {{total}} albums",
+      "status_progress_label": "Scanning progress",
+      "status_scanning_button": "Scanning…",
+      "status_scanning_title": "Scanning in progress",
+      "title": "Scanner",
+      "title_panel": "Library scanner"
+    },
+    "sections": {
+      "about": "About",
+      "account": "Account",
+      "album_access": "Album access",
+      "appearance": "Appearance",
+      "database_backup": "Database backup",
+      "group_admin": "Administration",
+      "group_personal": "Personal",
+      "group_system": "System",
+      "groups": "Groups",
+      "scanner": "Library scanner",
+      "stats": "Library statistics",
+      "title": "Settings sections",
+      "users": "Users"
+    },
+    "stats": {
+      "albums": "Albums",
+      "albums_sub": "including nested",
+      "catalog_estimate": "Approximate number of media files in the catalog - {{files}}",
+      "description": "Summary of the media library, albums and user accounts.",
+      "load_error": "Could not load statistics",
+      "loading": "Loading",
+      "photos": "Photos",
+      "photos_sub": "in the library",
+      "users": "Users",
+      "users_sub": "accounts",
+      "videos": "Videos",
+      "videos_sub": "in the library"
+    },
+    "user_preferences": {
+      "change_language": {
+        "description": "Change website language specific for this user",
+        "label": "Website language"
+      },
+      "language_selector": {
+        "placeholder": "Select language"
+      },
+      "theme": {
+        "auto": {
+          "label": "Same as system"
+        },
+        "dark": {
+          "label": "Dark"
+        },
+        "description": "Change the appearance of the website",
+        "light": {
+          "label": "Light"
+        },
+        "title": "Theme preferences"
+      },
+      "title": "User preferences"
+    },
+    "users": {
+      "add_user": {
+        "submit": "Add user"
+      },
+      "confirm_delete_user": {
+        "action": "Delete {{user}}",
+        "description": "<0>Are you sure, you want to delete <1></1>?</0><p>This action cannot be undone</p>",
+        "title": "Delete user"
+      },
+      "description": "User accounts, root folders and administrator permissions.",
+      "load_error": "Could not load users",
+      "password_reset": {
+        "description": "Change password for <1>{{username}}</1>",
+        "form": {
+          "label": "New password",
+          "placeholder": "password",
+          "submit": "Change password"
+        },
+        "title": "Change password"
+      },
+      "table": {
+        "column_names": {
+          "action": "Action",
+          "capabilities": "Capabilities",
+          "photo_path": "Photo path",
+          "username": "Username"
+        },
+        "new_user": "New user",
+        "row": {
+          "action": {
+            "change_password": "Change password",
+            "delete": "Delete",
+            "edit": "Edit",
+            "scan": "Scan"
+          },
+          "no_paths": "No photo paths"
+        }
+      },
+      "title": "Users"
+    },
+    "version_info": {
+      "build_date_title": "Build date",
+      "description": "Version, build date and GitHub repository of the running application.",
+      "github_title": "GitHub",
+      "title": "Awesome Memories Version",
+      "version_title": "Release Version"
+    }
+  },
+  "share_page": {
+    "media": {
+      "title": "Shared media"
+    },
+    "protected_share": {
+      "description": "This share is protected with a password.",
+      "password_required_error": "Password is required",
+      "title": "Protected share"
+    },
+    "share_not_found": "Share not found",
+    "share_not_found_description": "Maybe the share has expired or has been deleted.",
+    "wrong_password": "Wrong password, please try again."
+  },
+  "sidebar": {
+    "album": {
+      "album_cover": "Album cover",
+      "download": {
+        "high-resolutions": {
+          "description": "High resolution jpegs of RAW images",
+          "title": "High resolutions"
+        },
+        "originals": {
+          "description": "The original images and videos",
+          "title": "Originals"
+        },
+        "thumbnails": {
+          "description": "Low resolution images, no videos",
+          "title": "Thumbnails"
+        },
+        "web-videos": {
+          "description": "Videos that have been optimized for web",
+          "title": "Converted videos"
+        }
+      },
+      "reset_cover": "Reset cover photo",
+      "set_cover": "Set as album cover photo",
+      "title_placeholder": "Album title"
+    },
+    "download": {
+      "filesize": {
+        "byte_one": "{{count}} Byte",
+        "byte_other": "{{count}} Bytes",
+        "giga_byte_one": "{{count}} GB",
+        "giga_byte_other": "{{count}} GB",
+        "kilo_byte_one": "{{count}} KB",
+        "kilo_byte_other": "{{count}} KB",
+        "mega_byte_one": "{{count}} MB",
+        "mega_byte_other": "{{count}} MB",
+        "tera_byte_one": "{{count}} TB",
+        "tera_byte_other": "{{count}} TB"
+      },
+      "table_columns": {
+        "dimensions": "Dimensions",
+        "file_size": "Size",
+        "file_type": "Type",
+        "name": "Name"
+      },
+      "title": "Download"
+    },
+    "location": {
+      "title": "Location"
+    },
+    "media": {
+      "album_path": "Album path",
+      "details": "Details",
+      "exif": {
+        "description": "Description",
+        "exposure_program": {
+          "action_program": "Action program",
+          "aperture_priority": "Aperture priority",
+          "bulb": "Bulb",
+          "creative_program": "Creative program",
+          "landscape_mode": "Landscape mode",
+          "manual": "Manual",
+          "normal_program": "Normal program",
+          "not_defined": "Not defined",
+          "portrait_mode": "Portrait mode",
+          "shutter_priority": "Shutter priority"
+        },
+        "flash": {
+          "auto": "Auto",
+          "did_not_fire": "Did not fire",
+          "fired": "Fired",
+          "no_flash": "No Flash",
+          "no_flash_function": "No flash function",
+          "off": "Off",
+          "on": "On",
+          "red_eye_reduction": "Red-eye reduction",
+          "return_detected": "Return detected",
+          "return_not_detected": "Return not detected"
+        },
+        "name": {
+          "aperture": "Aperture",
+          "camera": "Camera",
+          "coordinates": "Coordinates",
+          "date_shot": "Date shot",
+          "exposure": "Exposure",
+          "exposure_program": "Program",
+          "flash": "Flash",
+          "focal_length": "Focal length",
+          "iso": "ISO",
+          "lens": "Lens",
+          "maker": "Maker"
+        }
+      }
+    },
+    "metadata": {
+      "add_tag": "Add tag",
+      "conflicts": "Metadata conflicts",
+      "default": "Default",
+      "delete": "Delete",
+      "delete_description": "Delete description",
+      "description": "Description",
+      "description_lang": "Language",
+      "description_language": "Description language",
+      "description_text": "Description text",
+      "edit": "Edit",
+      "edit_description": "Edit description",
+      "fallback_used": "Fallback language used",
+      "loading": "Loading metadata...",
+      "new_tag": "New tag",
+      "no_tags": "No tags",
+      "preferred_language": "Preferred language",
+      "remove_tag": "Remove tag",
+      "revision_conflict": "Metadata changed elsewhere. Reload and try again.",
+      "save_description": "Save description",
+      "selected_language": "Selected language",
+      "set_default": "Set as default",
+      "set_default_description": "Set as default",
+      "tags": "Tags",
+      "title": "Metadata",
+      "update_description": "Update description",
+      "write_back": {
+        "blockers": "Blockers",
+        "cancel": "Cancel",
+        "changes": "Changes",
+        "completed": "Write-back completed",
+        "confirm_external": "Overwrite external changes",
+        "execute": "Execute write-back",
+        "manifest": "Manifest",
+        "status": "Status",
+        "targets": "Targets",
+        "title": "Write-back plan",
+        "warnings": "Warnings"
+      },
+      "write_to_files": "Write to files"
+    },
+    "people": {
+      "action_label": {
+        "detach_image": "Detach image",
+        "merge_face": "Merge face",
+        "move_face": "Move face"
+      },
+      "confirm_image_detach": "Are you sure you want to detach this image?",
+      "title": "People"
+    },
+    "sharing": {
+      "add_share": "Add shares",
+      "copy_link": "Copy Link",
+      "delete": "Delete",
+      "expiration_date": "Expiration date",
+      "more": "More",
+      "no_shares_found": "No shares found",
+      "public_link": "Public Link",
+      "share_label": "Share label",
+      "share_label_placeholder": "Family, client, website...",
+      "share_label_update_error": "Could not update share label",
+      "title": "Sharing options"
+    }
+  },
+  "sidemenu": {
+    "albums": "Albums",
+    "people": "People",
+    "photos": "Timeline",
+    "places": "Places",
+    "settings": "Settings"
+  },
+  "timeline_filter": {
+    "date": {
+      "dropdown_all": "From today",
+      "dropdown_year": "{{year}} and earlier",
+      "label": "Date"
+    }
+  },
+  "title": {
+    "loading_album": "Loading album",
+    "login": "Login",
+    "people": "People",
+    "settings": "Settings"
+  }
+}

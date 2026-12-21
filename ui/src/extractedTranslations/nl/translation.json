@@ -1,0 +1,686 @@
+{
+  "album_access": {
+    "settings": {
+      "access_root_folder": "Toegang tot hoofdmap",
+      "access_via_group": "Toegang via groep \"{{group}}\"",
+      "admin_notice": "Systeembeheerders hebben toegang tot alle albums.",
+      "albums_total": "{{total}} albums",
+      "collapse_album": "{{name}} samenvouwen",
+      "collapse_all": "Alles samenvouwen",
+      "default_preset": "Voorinstelling voor nieuwe selectievakjes",
+      "delete_error": "Kan toegangsregel niet verwijderen",
+      "description": "Kies een gebruiker of groep en vink de albums aan waartoe ze toegang hebben.",
+      "expand_album": "{{name}} uitvouwen",
+      "expand_all": "Alles uitvouwen",
+      "granted_summary": "{{granted}} van {{total}} albums",
+      "inherited_from": "Geërfd van \"{{name}}\"",
+      "inherited_from_group": "Geërfd van \"{{album}}\" via groep \"{{group}}\"",
+      "inherited_from_root": "Geërfd van hoofdmap \"{{name}}\"",
+      "load_error": "Kan albumtoegang niet laden",
+      "no_albums": "Geen albums",
+      "preset_for_album": "Voorinstelling voor {{name}}",
+      "principal_type": "Type onderwerp",
+      "save_error": "Kan toegangsregel niet opslaan",
+      "title": "Albumtoegang"
+    }
+  },
+  "album_acl": {
+    "actions": "Acties",
+    "album_id": "Album-ID",
+    "allow": "Toestaan",
+    "allowed": "Toegestaan",
+    "applied_here": "Toegepast op dit album",
+    "back_to_gallery": "Terug naar galerij",
+    "delete": "Verwijderen",
+    "delete_error": "Kan ACL-regel niet verwijderen",
+    "deny": "Weigeren",
+    "edit": "Bewerken",
+    "effective_allowed": "Toegestaan",
+    "effective_denied": "Geweigerd",
+    "effective_error": "Kan effectieve rechten niet laden",
+    "effective_submit": "Effectieve rechten bekijken",
+    "effective_title": "Effectieve rechten",
+    "explanation": "Uitleg",
+    "group": "Groep",
+    "group_badge": "Groep",
+    "group_id": "Groep-ID",
+    "group_required": "Selecteer of voer een groep in",
+    "inherited_from": "Geërfd van album",
+    "legacy_owner_badge": "Oude eigenaar",
+    "no_rules": "Geen directe ACL-regels",
+    "open": "Albumtoegang beheren",
+    "permission": "Toestemming",
+    "permissions": {
+      "download": "Downloaden",
+      "manage": "Beheren",
+      "read": "Lezen",
+      "share": "Delen",
+      "write": "Schrijven"
+    },
+    "preset": "Toestemmingsvoorinstelling",
+    "presets": {
+      "custom": "Aangepast",
+      "editor": "Redacteur",
+      "manager": "Beheerder",
+      "viewer": "Kijker",
+      "viewer_download": "Kijker + downloaden"
+    },
+    "principal": "Onderwerp",
+    "principal_kinds": {
+      "group": "Groep",
+      "user": "Gebruiker"
+    },
+    "principal_type": "Type onderwerp",
+    "retention_note": "ACL-regels houden een album niet beschikbaar als het rootpad ontbreekt.",
+    "rule_editor_title": "Regel toevoegen of bewerken",
+    "rules_title": "Directe ACL-regels",
+    "save": "Regel opslaan",
+    "save_error": "Kan ACL-regel niet opslaan",
+    "select_group": "Groep selecteren",
+    "select_user": "Gebruiker selecteren",
+    "source": "Bron",
+    "sources": {
+      "anonymous": "Anoniem",
+      "default_deny": "Standaard weigeren",
+      "direct": "Directe regel",
+      "group": "Groepsregel",
+      "legacy_owner": "Oude eigenaar",
+      "system_admin": "Systeembeheerder"
+    },
+    "title": "Albumtoegang",
+    "user": "Gebruiker",
+    "user_id": "Gebruikers-ID",
+    "user_required": "Selecteer of voer een gebruiker in"
+  },
+  "album_face_recognition": {
+    "load_error": "Kan instellingen voor gezichtsherkenning niet laden",
+    "mode_label": "Gezichtsherkenning",
+    "modes": {
+      "disabled": "Uitgeschakeld",
+      "enabled": "Ingeschakeld",
+      "inherit": "Overnemen van bovenliggend album"
+    },
+    "status": {
+      "configured_disabled": "Uitgeschakeld op dit album.",
+      "configured_enabled": "Ingeschakeld op dit album.",
+      "default_enabled": "Standaard ingeschakeld.",
+      "global_disabled": "Gezichtsherkenning is uitgeschakeld op deze server.",
+      "inherited_disabled": "Uitgeschakeld door \"{{album}}\".",
+      "inherited_enabled": "Ingeschakeld door \"{{album}}\"."
+    },
+    "title": "Gezichtsherkenning"
+  },
+  "album_filter": {
+    "only_favorites": "Toon favorieten",
+    "order_direction": {
+      "ascending": "Oplopend",
+      "descending": "Aflopend"
+    },
+    "sort": "Sorteren",
+    "sort_by": "Sorteren op",
+    "sort_direction": "Sorteerrichting",
+    "sorting_options": {
+      "date_imported": "Importdatum",
+      "date_shot": "Opnamedatum",
+      "title": "Titel",
+      "type": "Type"
+    }
+  },
+  "database_backup": {
+    "settings": {
+      "cancel": "Annuleren",
+      "choose_file": "Back-upbestand kiezen",
+      "confirm_action": "Herstellen en database vervangen",
+      "confirm_body": "Herstellen van “{{filename}}” vervangt alle databasetabellen. Originele mediabestanden worden niet gewijzigd.",
+      "confirm_checkbox": "Ik begrijp dat de huidige database wordt vervangen",
+      "confirm_consequence_data": "Gebruikers, wachtwoorden, tokens, toegangsregels en metadata worden vervangen door de inhoud van de back-up.",
+      "confirm_consequence_media": "Originele mediabestanden op schijf worden niet gewijzigd.",
+      "confirm_consequence_session": "Mogelijk moet je na het herstellen opnieuw inloggen.",
+      "confirm_title": "Huidige database vervangen?",
+      "description": "Exporteer of herstel de databaseback-up van de applicatie. Alleen databasetabellen worden opgenomen; de originele mediabestanden worden nooit gewijzigd.",
+      "error_busy": "Er is al een andere databaseback-up of herstelbewerking bezig.",
+      "error_export_failed": "Kan de databaseback-up niet maken. Probeer het opnieuw.",
+      "error_failed": "Kan de database niet herstellen. De huidige database is niet gewijzigd.",
+      "error_forbidden": "Je hebt geen toestemming om deze bewerking uit te voeren.",
+      "error_invalid_file": "Het geselecteerde bestand is geen geldige Awesome Memories-databaseback-up voor dit databasetype.",
+      "error_network": "Kan de server niet bereiken. Controleer je verbinding en probeer het opnieuw.",
+      "error_scanner_active": "De bibliotheekscanner is momenteel actief. Wacht tot het scannen is voltooid en probeer het opnieuw.",
+      "error_too_large": "Het back-upbestand overschrijdt de maximaal toegestane grootte (4 GiB).",
+      "error_unauthorized": "Je sessie is verlopen. Meld je opnieuw aan en probeer het opnieuw.",
+      "error_unavailable": "De service is tijdelijk niet beschikbaar tijdens het herstellen van de database. Probeer het binnenkort opnieuw.",
+      "export_button": "Databaseback-up downloaden",
+      "export_description": "Download een draagbaar archief van alle databasetabellen.",
+      "export_title": "Database exporteren",
+      "exporting": "Back-up wordt gemaakt…",
+      "file_hint": "Alleen back-ups die door deze applicatie voor hetzelfde databasetype zijn gemaakt, worden ondersteund.",
+      "file_label": "Back-upbestand",
+      "no_file_selected": "Geen bestand gekozen",
+      "reload_button": "Pagina herladen / opnieuw inloggen",
+      "restore_button": "Database herstellen",
+      "restore_description": "Upload een .ambackup-archief om de huidige database te vervangen. Vóór het herstellen wordt automatisch een veiligheidsback-up gemaakt.",
+      "restore_success": "Database is hersteld.",
+      "restore_title": "Database herstellen",
+      "restoring": "Database wordt hersteld…",
+      "summary_rows": "Herstelde rijen",
+      "summary_safety_backup": "Back-upbestand",
+      "summary_tables": "Herstelde tabellen",
+      "title": "Databaseback-up",
+      "warning_restore": "Herstellen vervangt de volledige huidige database en wijzigt de originele mediabestanden niet.",
+      "warning_runtime_refresh_failed": "De database is hersteld, maar de runtime-instellingen konden niet worden vernieuwd. Herlaad de pagina of start de server opnieuw.",
+      "warning_sensitive": "Back-upbestanden bevatten gevoelige gegevens, waaronder gebruikers, wachtwoordhashes, tokens, toegangsregels en metadata. Bewaar ze veilig."
+    }
+  },
+  "general": {
+    "action": {
+      "add": "Toevoegen",
+      "cancel": "Annuleren",
+      "remove": "Verwijderen",
+      "save": "Opslaan"
+    },
+    "back": "Terug",
+    "loading": {
+      "album": "Album laden",
+      "default": "Laden...",
+      "page": "Pagina laden",
+      "paginate": {
+        "albums": "Meer albums laden",
+        "faces": "Meer personen laden",
+        "media": "Meer media laden"
+      },
+      "shares": "Laden gedeelde albums..."
+    }
+  },
+  "header": {
+    "search": {
+      "loading": "Resultaten laden...",
+      "no_results": "Geen resultaten gevonden",
+      "placeholder": "Zoeken",
+      "result_type": {
+        "albums": "Albums",
+        "media": "Media"
+      }
+    }
+  },
+  "login_page": {
+    "field": {
+      "password": "Wachtwoord",
+      "submit": "Inloggen",
+      "username": "Gebruikersnaam"
+    },
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "Foto locatie",
+          "placeholder": "/pad/naar/foto's"
+        },
+        "submit": "Awesome Memories instellen"
+      },
+      "title": "Initiële configuratie"
+    },
+    "welcome": "Welkom bij Awesome Memories"
+  },
+  "meta": {
+    "description": "Eenvoudige en gebruiksvriendelijke fotogalerij voor zelf hosting"
+  },
+  "people_page": {
+    "action_label": {
+      "back": "Terug",
+      "change_label": "Label wijzigen",
+      "detach_images": "Gezicht loskoppelen",
+      "hide": "Verbergen",
+      "merge_face": "Gezicht samenvoegen",
+      "merge_people": "Gezichten samenvoegen",
+      "move_faces": "Gezichten verplaatsen",
+      "restore": "Herstellen"
+    },
+    "face_group": {
+      "hidden_notice": "Deze persoon is verborgen voor Personen en gezichtsherkenning. Gebruik Herstellen om deze weer te tonen.",
+      "hidden_section": "Verborgen",
+      "hidden_success": "Persoon verborgen. Je kunt deze herstellen in het gedeelte Verborgen.",
+      "label_placeholder": "Label",
+      "unlabeled": "Zonder label",
+      "unlabeled_person": "Onbekende persoon",
+      "unlabeled_section": "Zonder naam"
+    },
+    "modal": {
+      "action": {
+        "merge": "Samenvoegen",
+        "next": "Volgende"
+      },
+      "detach_image_faces": {
+        "action": {
+          "detach": "Gezichten loskoppelen",
+          "select_images": "Selecteer afbeeldingen om los te koppelen"
+        },
+        "description": "Koppel geselecteerde afbeeldingen los van deze gezichtsgroep en verplaats ze naar een nieuwe groep",
+        "title": "Gezichten loskoppelen"
+      },
+      "merge_face_groups": {
+        "destination_description": "Selecteer de gezichtsgroep waarin andere groepen worden samengevoegd.",
+        "destination_table": {
+          "title": "Selecteer doelgezicht"
+        },
+        "sources_description": "Selecteer alle gezichtsgroepen die samengevoegd worden met de doelgroep.",
+        "sources_table": {
+          "title": "Selecteer één of meer brongezichten:"
+        },
+        "title": "Gezichtsgroepen samenvoegen"
+      },
+      "move_image_faces": {
+        "description": "Verplaats geselecteerde afbeeldingen naar een andere gezichtsgroep",
+        "destination_face_group_table": {
+          "move_action": "Gezichten verplaatsen",
+          "title": "Selecteer doelgezichtsgroep"
+        },
+        "image_select_table": {
+          "next_action": "Volgende",
+          "title": "Selecteer afbeeldingen"
+        },
+        "title": "Gezichten verplaatsen"
+      }
+    },
+    "recognize_unlabeled_faces_button": "Herken onbekende gezichten",
+    "recognize_unlabeled_faces_error": "Kan niet-gelabelde gezichten niet herkennen. Probeer het opnieuw.",
+    "recognize_unlabeled_faces_recognizing": "Herkenning...",
+    "recognize_unlabeled_faces_success": "Herkende gezichten: {{count}}",
+    "tableselect_face_group": {
+      "search_faces_placeholder": "Zoek gezichten..."
+    },
+    "tableselect_image_faces": {
+      "search_images_placeholder": "Zoek afbeeldingen..."
+    }
+  },
+  "photos_page": {
+    "title": "Tijdlijn"
+  },
+  "places_page": {
+    "title": "Locaties"
+  },
+  "routes": {
+    "page_not_found": "Pagina niet gevonden"
+  },
+  "search_page": {
+    "empty_query": "Voer een zoekopdracht in",
+    "title": "Zoekresultaten"
+  },
+  "settings": {
+    "account": {
+      "description": "Uw account en huidige sessie.",
+      "role_admin": "Beheerder",
+      "role_user": "Gebruiker",
+      "session_note": "Huidige sessie"
+    },
+    "appearance": {
+      "autosave": "Wijzigingen worden automatisch opgeslagen",
+      "description": "Thema en interfacetaal voor uw account."
+    },
+    "concurrent_workers": {
+      "decrease": "Aantal parallelle workers verlagen",
+      "description": "Het maximale aantal scanprocessen dat tegelijk mag draaien",
+      "increase": "Aantal parallelle workers verhogen",
+      "title": "Aantal gelijktijdige scans"
+    },
+    "groups": {
+      "actions": "Acties",
+      "add_member": "Lid toevoegen",
+      "add_member_error": "Kan lid niet toevoegen",
+      "confirm_delete_description": "Dit verwijdert ook de leden en albumregels.",
+      "confirm_delete_title": "Groep verwijderen",
+      "create": "Groep maken",
+      "create_error": "Kan groep niet maken",
+      "delete": "Verwijderen",
+      "delete_error": "Kan groep niet verwijderen",
+      "description": "Organiseer gebruikers in groepen en wijs albumtoegang toe aan groepen.",
+      "description_field": "Beschrijving",
+      "edit": "Bewerken",
+      "load_error": "Kan groepen niet laden",
+      "member_select": "Gebruiker selecteren",
+      "members": "Leden",
+      "members_count_one": "{{count}} lid",
+      "members_count_other": "{{count}} leden",
+      "name": "Naam",
+      "name_required": "Voer een groepsnaam in",
+      "new_group": "Nieuwe groep",
+      "no_available_users": "Geen gebruikers om toe te voegen",
+      "no_groups": "Geen groepen",
+      "no_members": "Geen leden",
+      "remove_member": "Verwijderen",
+      "remove_member_error": "Kan lid niet verwijderen",
+      "save": "Opslaan",
+      "select_member": "Gebruiker selecteren",
+      "title": "Groepen",
+      "update_error": "Kan groep niet bijwerken"
+    },
+    "logout": "Uitloggen",
+    "page": {
+      "subtitle_admin": "Weergave, bibliotheekscan, gebruikers, groepen en albumtoegang.",
+      "subtitle_user": "Weergave en voorkeuren van uw account."
+    },
+    "periodic_scanner": {
+      "checkbox_label": "Periodieke scan inschakelen",
+      "description": "Alle gebruikers automatisch volgens schema scannen op nieuwe media",
+      "field": {
+        "description": "Hoe vaak automatisch alle gebruikers gescand worden",
+        "label": "Scaninterval"
+      },
+      "interval_unit": {
+        "days": "Dagen",
+        "hour": "Uur",
+        "minutes": "Minuten",
+        "months": "Maanden",
+        "seconds": "Seconden"
+      },
+      "title": "Periodieke scanner"
+    },
+    "scanner": {
+      "description": "Scant alle gebruikers op nieuwe of gewijzigde media",
+      "scan_all_users": "Scan alle gebruikers",
+      "status_albums_progress_title": "Albumvoortgang",
+      "status_checking_files_title": "Bestanden controleren",
+      "status_complete_meta": "Alle albums in de wachtrij zijn verwerkt",
+      "status_complete_title": "Scannen voltooid",
+      "status_counting_title": "Media-bestanden tellen",
+      "status_file_meta": "Album {{album}} van {{albumTotal}} · {{inProgress}} actief · {{waiting}} in wachtrij",
+      "status_file_progress": "{{completed}} van {{total}} bestanden",
+      "status_file_progress_label": "Bestandsvoortgang",
+      "status_load_error": "Scannstatus kon niet worden geladen",
+      "status_meta": "{{inProgress}} actief · {{waiting}} in wachtrij",
+      "status_processing_files_title": "Bestanden verwerken",
+      "status_progress": "{{completed}} van {{total}} albums",
+      "status_progress_label": "Scanvoortgang",
+      "status_scanning_button": "Scannen…",
+      "status_scanning_title": "Scannen bezig",
+      "title": "Scanner",
+      "title_panel": "Bibliotheekscanner"
+    },
+    "sections": {
+      "about": "Over",
+      "account": "Account",
+      "album_access": "Albumtoegang",
+      "appearance": "Weergave",
+      "database_backup": "Databaseback-up",
+      "group_admin": "Beheer",
+      "group_personal": "Persoonlijk",
+      "group_system": "Systeem",
+      "groups": "Groepen",
+      "scanner": "Bibliotheekscanner",
+      "stats": "Bibliotheekstatistieken",
+      "title": "Instellingensecties",
+      "users": "Gebruikers"
+    },
+    "stats": {
+      "albums": "Albums",
+      "albums_sub": "inclusief geneste",
+      "catalog_estimate": "Bij benadering aantal mediabestanden in de catalogus - {{files}}",
+      "description": "Overzicht van de mediabibliotheek, albums en gebruikersaccounts.",
+      "load_error": "Kan statistieken niet laden",
+      "loading": "Laden",
+      "photos": "Foto's",
+      "photos_sub": "in de bibliotheek",
+      "users": "Gebruikers",
+      "users_sub": "accounts",
+      "videos": "Video's",
+      "videos_sub": "in de bibliotheek"
+    },
+    "user_preferences": {
+      "change_language": {
+        "description": "Wijzig de taal voor deze gebruiker",
+        "label": "Website taal"
+      },
+      "language_selector": {
+        "placeholder": "Selecteer taal"
+      },
+      "theme": {
+        "auto": {
+          "label": "Zelfde als systeem"
+        },
+        "dark": {
+          "label": "Donker"
+        },
+        "description": "Wijzig het uiterlijk van de website",
+        "light": {
+          "label": "Licht"
+        },
+        "title": "Thema-instellingen"
+      },
+      "title": "Gebruikersvoorkeuren"
+    },
+    "users": {
+      "add_user": {
+        "submit": "Gebruiker toevoegen"
+      },
+      "confirm_delete_user": {
+        "action": "Verwijder {{user}}",
+        "description": "<0>Weet je zeker dat je <1></1> wilt verwijderen?</0><p>Deze actie kan niet ongedaan worden gemaakt</p>",
+        "title": "Gebruiker verwijderen"
+      },
+      "description": "Gebruikersaccounts, hoofdroots en beheerdersrechten.",
+      "load_error": "Kan gebruikers niet laden",
+      "password_reset": {
+        "description": "Wijzig wachtwoord voor <1>{{username}}</1>",
+        "form": {
+          "label": "Nieuw wachtwoord",
+          "placeholder": "wachtwoord",
+          "submit": "Wachtwoord wijzigen"
+        },
+        "title": "Wachtwoord wijzigen"
+      },
+      "table": {
+        "column_names": {
+          "action": "Actie",
+          "capabilities": "Rechten",
+          "photo_path": "Foto locatie",
+          "username": "Gebruikersnaam"
+        },
+        "new_user": "Nieuwe gebruiker",
+        "row": {
+          "action": {
+            "change_password": "Wachtwoord wijzigen",
+            "delete": "Verwijderen",
+            "edit": "Bewerken",
+            "scan": "Scannen"
+          },
+          "no_paths": "Geen fotopaden"
+        }
+      },
+      "title": "Gebruikers"
+    },
+    "version_info": {
+      "build_date_title": "Builddatum",
+      "description": "Versie, builddatum en GitHub-repository van de actieve applicatie.",
+      "github_title": "GitHub",
+      "title": "Awesome Memories versie",
+      "version_title": "Releaseversie"
+    }
+  },
+  "share_page": {
+    "media": {
+      "title": "Gedeelde media"
+    },
+    "protected_share": {
+      "description": "Dit album is beveiligd met een wachtwoord.",
+      "password_required_error": "Wachtwoord is verplicht",
+      "title": "Beveiligd album"
+    },
+    "share_not_found": "Album niet gevonden",
+    "share_not_found_description": "Misschien is het album verlopen of verwijderd.",
+    "wrong_password": "Onjuist wachtwoord, probeer opnieuw."
+  },
+  "sidebar": {
+    "album": {
+      "album_cover": "Albumhoes",
+      "download": {
+        "high-resolutions": {
+          "description": "Hoge resolutie jpegs of RAW foto's",
+          "title": "Hoge resolutie"
+        },
+        "originals": {
+          "description": "De originele foto's and video's",
+          "title": "Originelen"
+        },
+        "thumbnails": {
+          "description": "Lage resolutie foto's, geen video's",
+          "title": "Thumbnails"
+        },
+        "web-videos": {
+          "description": "Video's die geoptimaliseerd zijn voor web",
+          "title": "Geconverteerde video's"
+        }
+      },
+      "reset_cover": "Omslagfoto resetten",
+      "set_cover": "Instellen als omslagfoto",
+      "title_placeholder": "Albumtitel"
+    },
+    "download": {
+      "filesize": {
+        "byte_one": "{{count}} Byte",
+        "byte_other": "{{count}} Bytes",
+        "giga_byte_one": "{{count}} GB",
+        "giga_byte_other": "{{count}} GB",
+        "kilo_byte_one": "{{count}} KB",
+        "kilo_byte_other": "{{count}} KB",
+        "mega_byte_one": "{{count}} MB",
+        "mega_byte_other": "{{count}} MB",
+        "tera_byte_one": "{{count}} TB",
+        "tera_byte_other": "{{count}} TB"
+      },
+      "table_columns": {
+        "dimensions": "Afmetingen",
+        "file_size": "Grootte",
+        "file_type": "Type",
+        "name": "Naam"
+      },
+      "title": "Downloaden"
+    },
+    "location": {
+      "title": "Locatie"
+    },
+    "media": {
+      "album_path": "Album locatie",
+      "details": "Details",
+      "exif": {
+        "description": "Omschrijving",
+        "exposure_program": {
+          "action_program": "Actie programma",
+          "aperture_priority": "Diaframe prioriteit",
+          "bulb": "Bulb",
+          "creative_program": "Creatieve programma",
+          "landscape_mode": "Landschap mode",
+          "manual": "Handmatig",
+          "normal_program": "Normale programma",
+          "not_defined": "Not gedefinieerd",
+          "portrait_mode": "Portret mode",
+          "shutter_priority": "Sluitertijd prioriteit"
+        },
+        "flash": {
+          "auto": "Auto",
+          "did_not_fire": "Niet afgegaan",
+          "fired": "Flitser afgegaan",
+          "no_flash": "Niet geflitst",
+          "no_flash_function": "Geen flits functie",
+          "off": "Uit",
+          "on": "Aan",
+          "red_eye_reduction": "Rode-ogenreductie",
+          "return_detected": "Flits gedetecteerd",
+          "return_not_detected": "Flits niet gedetecteerd"
+        },
+        "name": {
+          "aperture": "Diafragma",
+          "camera": "Camera",
+          "coordinates": "Coördinaten",
+          "date_shot": "Opnamedatum",
+          "exposure": "Belichting",
+          "exposure_program": "Programma",
+          "flash": "Flitser",
+          "focal_length": "Brandpuntsafstand",
+          "iso": "ISO",
+          "lens": "Lens",
+          "maker": "Fabrikant"
+        }
+      }
+    },
+    "metadata": {
+      "add_tag": "Tag toevoegen",
+      "conflicts": "Metadataconflicten",
+      "default": "Standaard",
+      "delete": "Verwijderen",
+      "delete_description": "Beschrijving verwijderen",
+      "description": "Beschrijving",
+      "description_lang": "Taal",
+      "description_language": "Beschrijvingstaal",
+      "description_text": "Beschrijvingstekst",
+      "edit": "Bewerken",
+      "edit_description": "Beschrijving bewerken",
+      "fallback_used": "Terugvaltaal gebruikt",
+      "loading": "Metadata laden...",
+      "new_tag": "Nieuwe tag",
+      "no_tags": "Geen tags",
+      "preferred_language": "Voorkeurstaal",
+      "remove_tag": "Tag verwijderen",
+      "revision_conflict": "Metadata is elders gewijzigd. Herlaad en probeer opnieuw.",
+      "save_description": "Beschrijving opslaan",
+      "selected_language": "Geselecteerde taal",
+      "set_default": "Als standaard instellen",
+      "set_default_description": "Als standaard instellen",
+      "tags": "Tags",
+      "title": "Metadata",
+      "update_description": "Beschrijving bijwerken",
+      "write_back": {
+        "blockers": "Blokkades",
+        "cancel": "Annuleren",
+        "changes": "Wijzigingen",
+        "completed": "Terugschrijven voltooid",
+        "confirm_external": "Externe wijzigingen overschrijven",
+        "execute": "Terugschrijven uitvoeren",
+        "manifest": "Manifest",
+        "status": "Status",
+        "targets": "Doelen",
+        "title": "Terugschrijfplan",
+        "warnings": "Waarschuwingen"
+      },
+      "write_to_files": "Naar bestanden schrijven"
+    },
+    "people": {
+      "action_label": {
+        "detach_image": "Afbeelding loskoppelen",
+        "merge_face": "Gezicht samenvoegen",
+        "move_face": "Gezicht verplaatsen"
+      },
+      "confirm_image_detach": "Weet je zeker dat je deze afbeelding wilt loskoppelen?",
+      "title": "Personen"
+    },
+    "sharing": {
+      "add_share": "Share toevoegen",
+      "copy_link": "Link kopiëren",
+      "delete": "Verwijderen",
+      "expiration_date": "Vervaldatum",
+      "more": "Meer",
+      "no_shares_found": "Geen albums gevonden",
+      "public_link": "Publieke link",
+      "share_label": "Deellabel",
+      "share_label_placeholder": "Familie, klant, website...",
+      "share_label_update_error": "Deellabel kon niet worden bijgewerkt",
+      "title": "Deelopties"
+    }
+  },
+  "sidemenu": {
+    "albums": "Albums",
+    "people": "Personen",
+    "photos": "Tijdlijn",
+    "places": "Locaties",
+    "settings": "Instellingen"
+  },
+  "timeline_filter": {
+    "date": {
+      "dropdown_all": "Vanaf vandaag",
+      "dropdown_year": "{{year}} en eerder",
+      "label": "Datum"
+    }
+  },
+  "title": {
+    "loading_album": "Album laden",
+    "login": "Inloggen",
+    "people": "Personen",
+    "settings": "Instellingen"
+  }
+}

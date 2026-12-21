@@ -1,0 +1,129 @@
+# Refer to https://gqlgen.com/config/
+
+schema:
+  - graphql/resolvers/*.graphql
+
+exec:
+  filename: graphql/generated.go
+
+model:
+  filename: graphql/models/generated.go
+  package: models
+
+resolver:
+  layout: follow-schema
+  dir: graphql/resolvers
+  package: resolvers
+  filename_template: "{name}.go"
+
+autobind: []
+
+models:
+  ID:
+    model: github.com/99designs/gqlgen/graphql.IntID
+  User:
+    model: github.com/photoview/photoview/api/graphql/models.User
+    fields:
+      albums:
+        resolver: true
+  UserPreferences:
+    model: github.com/photoview/photoview/api/graphql/models.UserPreferences
+  Media:
+    model: github.com/photoview/photoview/api/graphql/models.Media
+    fields:
+      exif:
+        resolver: true
+      faces:
+        resolver: true
+      type:
+        resolver: true
+      album:
+        resolver: true
+  MediaURL:
+    model: github.com/photoview/photoview/api/graphql/models.MediaURL
+  MediaEXIF:
+    model: github.com/photoview/photoview/api/graphql/models.MediaEXIF
+    fields:
+      dateShot:
+        fieldName: DateShotWithOffset
+  VideoMetadata:
+    model: github.com/photoview/photoview/api/graphql/models.VideoMetadata
+  Album:
+    model: github.com/photoview/photoview/api/graphql/models.Album
+    fields:
+      parentAlbum:
+        resolver: true
+      faceRecognitionMode:
+        resolver: true
+      effectiveFaceRecognitionMode:
+        resolver: true
+      faceRecognitionSourceAlbum:
+        resolver: true
+  FaceRecognitionMode:
+    model: github.com/photoview/photoview/api/graphql/models.FaceRecognitionMode
+  ShareToken:
+    model: github.com/photoview/photoview/api/graphql/models.ShareToken
+    fields:
+      label:
+        resolver: true
+      album:
+        resolver: true
+      media:
+        resolver: true
+  FaceGroup:
+    model: github.com/photoview/photoview/api/graphql/models.FaceGroup
+    fields:
+      imageFaces:
+        resolver: true
+  ImageFace:
+    model: github.com/photoview/photoview/api/graphql/models.ImageFace
+    fields:
+      faceGroup:
+        resolver: true
+      media:
+        resolver: true
+  FaceRectangle:
+    model: github.com/photoview/photoview/api/graphql/models.FaceRectangle
+  SiteInfo:
+    model: github.com/photoview/photoview/api/graphql/models.SiteInfo
+  MediaType:
+    model: github.com/photoview/photoview/api/graphql/models.MediaType
+  AlbumACLEntry:
+    model: github.com/photoview/photoview/api/graphql/models.AlbumACLEntry
+    fields:
+      allow:
+        resolver: true
+      deny:
+        resolver: true
+      user:
+        resolver: true
+      group:
+        resolver: true
+  Group:
+    model: github.com/photoview/photoview/api/graphql/models.Group
+    fields:
+      members:
+        resolver: true
+  MediaMetadata:
+    model: github.com/photoview/photoview/api/graphql/models.MetadataView
+    fields:
+      description:
+        resolver: true
+  MediaMetadataTag:
+    model: github.com/photoview/photoview/api/graphql/models.MetadataTag
+  MediaMetadataDescription:
+    model: github.com/photoview/photoview/api/graphql/models.MetadataDescription
+  MediaMetadataConflict:
+    model: github.com/photoview/photoview/api/graphql/models.MetadataConflict
+  SelectedMediaDescription:
+    model: github.com/photoview/photoview/api/metadata.SelectedDescription
+  MediaMetadataWriteBackPlan:
+    model: github.com/photoview/photoview/api/graphql/models.WriteBackPlan
+  MediaMetadataWriteBackTarget:
+    model: github.com/photoview/photoview/api/graphql/models.WriteBackTarget
+  MediaMetadataWriteBackIssue:
+    model: github.com/photoview/photoview/api/graphql/models.WriteBackIssue
+  MediaMetadataWriteBackDiff:
+    model: github.com/photoview/photoview/api/graphql/models.WriteBackDiff
+  MediaMetadataWriteBackResult:
+    model: github.com/photoview/photoview/api/graphql/models.WriteBackResult

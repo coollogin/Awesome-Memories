@@ -1,0 +1,14 @@
+type LibraryStats {
+  photos: Int!
+  videos: Int!
+  albums: Int!
+  users: Int!
+}
+
+extend type Query {
+  "Counts of photos, videos, albums and users in the library (admin only)"
+  libraryStats: LibraryStats! @isAdmin
+
+  "Approximate count of media files by extension in the library root folders (admin only)"
+  libraryCatalogEstimate: Int! @isAdmin
+}

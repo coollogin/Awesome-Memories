@@ -1,0 +1,81 @@
+enum AlbumPermission {
+  read
+  download
+  write
+  share
+  manage
+}
+
+type Group {
+  id: ID!
+  name: String!
+  description: String
+  members: [User!]!
+  createdAt: Time!
+  updatedAt: Time!
+}
+
+type AlbumACLEntry {
+  id: ID!
+  albumId: ID!
+  user: User
+  group: Group
+  allow: [AlbumPermission!]!
+  deny: [AlbumPermission!]!
+  createdAt: Time!
+  updatedAt: Time!
+}
+
+type AlbumAccessGrant {
+  albumId: ID!
+  source: String!
+  groupId: ID
+  groupName: String
+  ruleAlbumId: ID
+  inherited: Boolean!
+}
+
+type EffectiveAlbumPermission {
+  permission: AlbumPermission!
+  allowed: Boolean!
+  source: String!
+  ruleId: ID
+  groupId: ID
+  groupName: String
+  ruleAlbumId: ID
+  inherited: Boolean!
+}
+
+extend type Query {
+  "List all groups (admin only)"
+  groups: [Group!]! @isAdmin
+  "Get a group by id (admin only)"
+  group(id: ID!): Group @isAdmin
+  "Direct ACL rules for an album (admin only)"
+  albumACL(albumId: ID!): [AlbumACLEntry!]! @isAdmin
+  "Effective permissions of a user on an album (admin only)"
+  effectiveAlbumPermissions(userId: ID!, albumId: ID!): [EffectiveAlbumPermission!]! @isAdmin
+  "Effective permissions of the logged in user on an album"
+  myAlbumPermissions(albumId: ID!): [EffectiveAlbumPermission!]! @isAuthorized
+  "Effective read access of a user across all albums (admin only)"
+  userAlbumAccess(userId: ID!): [AlbumAccessGrant!]! @isAdmin
+  "Direct ACL rules of one user or group across all albums (admin only)"
+  principalAlbumACL(userId: ID, groupId: ID): [AlbumACLEntry!]! @isAdmin
+}
+
+extend type Mutation {
+  "Set a direct ACL rule for a user or group on an album (admin only)"
+  setAlbumACL(albumId: ID!, userId: ID, groupId: ID, allow: [AlbumPermission!]!, deny: [AlbumPermission!]!): AlbumACLEntry @isAdmin
+  "Delete a direct ACL rule for a user or group on an album (admin only)"
+  deleteAlbumACL(albumId: ID!, userId: ID, groupId: ID): Boolean! @isAdmin
+  "Create a group (admin only)"
+  createGroup(name: String!, description: String): Group! @isAdmin
+  "Update a group (admin only)"
+  updateGroup(id: ID!, name: String, description: String): Group! @isAdmin
+  "Delete a group (admin only)"
+  deleteGroup(id: ID!): Group! @isAdmin
+  "Add a user to a group (admin only)"
+  addUserToGroup(groupId: ID!, userId: ID!): Group! @isAdmin
+  "Remove a user from a group (admin only)"
+  removeUserFromGroup(groupId: ID!, userId: ID!): Group! @isAdmin
+}

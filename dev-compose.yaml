@@ -1,0 +1,85 @@
+name: awesome-memories
+
+services:
+  ui:
+    image: awesome-memories/ui
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: ui
+      args:
+        - NODE_ENV=development
+    env_file: ui/example.env
+    volumes:
+      - .:/app:rw
+    ports:
+      - 1234:1234
+    command:
+      - /bin/bash
+      - -c
+      - |
+        npm ci
+        npm run mon
+
+  api:
+    image: awesome-memories/api
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: api
+    env_file: api/example.env
+    environment:
+      AWESOME_MEMORIES_DATABASE_DRIVER: sqlite # Change to the right database driver
+      AWESOME_MEMORIES_SQLITE_PATH: photoview.db
+      AWESOME_MEMORIES_MYSQL_URL: awesome_memories:photosecret@tcp(mariadb)/awesome_memories_test
+      AWESOME_MEMORIES_POSTGRES_URL: postgres://awesome_memories:photosecret@postgres:5432/awesome_memories_test
+    volumes:
+      - .:/app:rw
+    ports:
+      - 4001:4001
+    command:
+      - /bin/bash
+      - -c
+      - |
+        export $(cat /env)
+        reflex -g '*.go' -s -- go run .
+
+  mariadb:
+    image: mariadb:lts
+    profiles:
+      - mysql
+    environment:
+      MYSQL_DATABASE: awesome_memories_test
+      MYSQL_USER: awesome_memories
+      MYSQL_PASSWORD: photosecret
+      MYSQL_RANDOM_ROOT_PASSWORD: yes
+    healthcheck:
+      test:
+        - CMD
+        - mariadb-admin
+        - --user=awesome_memories
+        - --password=photosecret
+        - ping
+      interval: 20s
+      timeout: 5s
+      retries: 10
+    expose:
+      - "3306"
+
+  postgres:
+    image: postgres:18-alpine
+    profiles:
+      - postgres
+    environment:
+      POSTGRES_DB: awesome_memories_test
+      POSTGRES_USER: awesome_memories
+      POSTGRES_PASSWORD: photosecret
+    healthcheck:
+      test:
+        - CMD
+        - pg_isready
+      interval: 20s
+      timeout: 5s
+      retries: 10
+    expose:
+      - "5432"

@@ -1,0 +1,686 @@
+{
+  "album_access": {
+    "settings": {
+      "access_root_folder": "Kök klasör erişimi",
+      "access_via_group": "\"{{group}}\" grubu aracılığıyla erişim",
+      "admin_notice": "Sistem yöneticileri tüm albümlere erişebilir.",
+      "albums_total": "{{total}} albüm",
+      "collapse_album": "{{name}} öğesini daralt",
+      "collapse_all": "Tümünü daralt",
+      "default_preset": "Yeni onay kutuları için ön ayar",
+      "delete_error": "Erişim kuralı silinemedi",
+      "description": "Bir kullanıcı veya grup seçin ve erişebilecekleri albümleri işaretleyin.",
+      "expand_album": "{{name}} öğesini genişlet",
+      "expand_all": "Tümünü genişlet",
+      "granted_summary": "{{total}} albümden {{granted}} tanesi",
+      "inherited_from": "\"{{name}}\" albümünden devralındı",
+      "inherited_from_group": "\"{{album}}\" albümünden \"{{group}}\" grubu aracılığıyla devralındı",
+      "inherited_from_root": "\"{{name}}\" kök klasöründen devralındı",
+      "load_error": "Albüm erişimi yüklenemedi",
+      "no_albums": "Albüm yok",
+      "preset_for_album": "{{name}} için ön ayar",
+      "principal_type": "Özne türü",
+      "save_error": "Erişim kuralı kaydedilemedi",
+      "title": "Albüm erişimi"
+    }
+  },
+  "album_acl": {
+    "actions": "İşlemler",
+    "album_id": "Albüm Kimliği",
+    "allow": "İzin ver",
+    "allowed": "İzin verildi",
+    "applied_here": "Bu albümde uygulandı",
+    "back_to_gallery": "Galeriye dön",
+    "delete": "Sil",
+    "delete_error": "ACL kuralı silinemedi",
+    "deny": "Reddet",
+    "edit": "Düzenle",
+    "effective_allowed": "İzin verildi",
+    "effective_denied": "Reddedildi",
+    "effective_error": "Geçerli izinler yüklenemedi",
+    "effective_submit": "Geçerli izinleri görüntüle",
+    "effective_title": "Geçerli izinler",
+    "explanation": "Açıklama",
+    "group": "Grup",
+    "group_badge": "Grup",
+    "group_id": "Grup Kimliği",
+    "group_required": "Bir grup seçin veya girin",
+    "inherited_from": "Albümden devralındı",
+    "legacy_owner_badge": "Eski sahip",
+    "no_rules": "Doğrudan ACL kuralı yok",
+    "open": "Albüm erişimini yönet",
+    "permission": "İzin",
+    "permissions": {
+      "download": "İndirme",
+      "manage": "Yönetme",
+      "read": "Okuma",
+      "share": "Paylaşma",
+      "write": "Yazma"
+    },
+    "preset": "İzin ön ayarı",
+    "presets": {
+      "custom": "Özel",
+      "editor": "Düzenleyici",
+      "manager": "Yönetici",
+      "viewer": "Görüntüleyici",
+      "viewer_download": "Görüntüleyici + İndirme"
+    },
+    "principal": "Özne",
+    "principal_kinds": {
+      "group": "Grup",
+      "user": "Kullanıcı"
+    },
+    "principal_type": "Özne türü",
+    "retention_note": "Kök yolu eksikse ACL kuralları albümü kullanılabilir tutmaz.",
+    "rule_editor_title": "Kural ekle veya düzenle",
+    "rules_title": "Doğrudan ACL kuralları",
+    "save": "Kuralı kaydet",
+    "save_error": "ACL kuralı kaydedilemedi",
+    "select_group": "Grup seç",
+    "select_user": "Kullanıcı seç",
+    "source": "Kaynak",
+    "sources": {
+      "anonymous": "Anonim",
+      "default_deny": "Varsayılan reddet",
+      "direct": "Doğrudan kural",
+      "group": "Grup kuralı",
+      "legacy_owner": "Eski sahip",
+      "system_admin": "Sistem yöneticisi"
+    },
+    "title": "Albüm erişimi",
+    "user": "Kullanıcı",
+    "user_id": "Kullanıcı Kimliği",
+    "user_required": "Bir kullanıcı seçin veya girin"
+  },
+  "album_face_recognition": {
+    "load_error": "Yüz tanıma ayarları yüklenemedi",
+    "mode_label": "Yüz tanıma",
+    "modes": {
+      "disabled": "Devre dışı",
+      "enabled": "Etkin",
+      "inherit": "Üst albümden devral"
+    },
+    "status": {
+      "configured_disabled": "Bu albümde devre dışı.",
+      "configured_enabled": "Bu albümde etkin.",
+      "default_enabled": "Varsayılan olarak etkin.",
+      "global_disabled": "Yüz tanıma bu sunucuda devre dışı.",
+      "inherited_disabled": "\"{{album}}\" tarafından devre dışı bırakıldı.",
+      "inherited_enabled": "\"{{album}}\" tarafından etkinleştirildi."
+    },
+    "title": "Yüz tanıma"
+  },
+  "album_filter": {
+    "only_favorites": "Sadece favorileri göster",
+    "order_direction": {
+      "ascending": "Artan",
+      "descending": "Azalan"
+    },
+    "sort": "Sırala",
+    "sort_by": "Sırala:",
+    "sort_direction": "Sıralama yönü",
+    "sorting_options": {
+      "date_imported": "Alındığı tarih",
+      "date_shot": "Çekildiği tarih",
+      "title": "Başlık",
+      "type": "Tür"
+    }
+  },
+  "database_backup": {
+    "settings": {
+      "cancel": "İptal",
+      "choose_file": "Yedek dosyası seç",
+      "confirm_action": "Geri yükle ve veritabanını değiştir",
+      "confirm_body": "“{{filename}}” geri yüklendiğinde tüm veritabanı tabloları değiştirilecek. Orijinal medya dosyaları değiştirilmez.",
+      "confirm_checkbox": "Mevcut veritabanının değiştirileceğini anlıyorum",
+      "confirm_consequence_data": "Kullanıcılar, parolalar, belirteçler, erişim kuralları ve meta veriler yedeğin içeriğiyle değiştirilecek.",
+      "confirm_consequence_media": "Diskteki orijinal medya dosyaları değiştirilmez.",
+      "confirm_consequence_session": "Geri yüklemeden sonra yeniden oturum açmanız gerekebilir.",
+      "confirm_title": "Mevcut veritabanı değiştirilsin mi?",
+      "description": "Uygulama veritabanını dışa aktarın veya geri yükleyin. Yalnızca veritabanı tabloları dahil edilir; orijinal medya dosyaları asla değiştirilmez.",
+      "error_busy": "Başka bir veritabanı yedekleme veya geri yükleme işlemi zaten sürüyor.",
+      "error_export_failed": "Veritabanı yedeği oluşturulamadı. Tekrar deneyin.",
+      "error_failed": "Veritabanı geri yüklenemedi. Mevcut veritabanı değiştirilmedi.",
+      "error_forbidden": "Bu işlemi yapma izniniz yok.",
+      "error_invalid_file": "Seçilen dosya bu veritabanı türü için geçerli bir Awesome Memories veritabanı yedeği değil.",
+      "error_network": "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
+      "error_scanner_active": "Kitaplık tarayıcısı şu anda çalışıyor. Taramanın bitmesini bekleyin ve tekrar deneyin.",
+      "error_too_large": "Yedek dosyası izin verilen en büyük boyutu (4 GiB) aşıyor.",
+      "error_unauthorized": "Oturumunuzun süresi doldu. Yeniden oturum açıp tekrar deneyin.",
+      "error_unavailable": "Veritabanı geri yüklenirken hizmet geçici olarak kullanılamıyor. Kısa süre sonra tekrar deneyin.",
+      "export_button": "Veritabanı yedeğini indir",
+      "export_description": "Tüm veritabanı tablolarının taşınabilir bir arşivini indirin.",
+      "export_title": "Veritabanını dışa aktar",
+      "exporting": "Yedek oluşturuluyor…",
+      "file_hint": "Yalnızca bu uygulama tarafından aynı veritabanı türü için oluşturulan yedekler desteklenir.",
+      "file_label": "Yedek dosyası",
+      "no_file_selected": "Dosya seçilmedi",
+      "reload_button": "Sayfayı yenile / yeniden oturum aç",
+      "restore_button": "Veritabanını geri yükle",
+      "restore_description": "Mevcut veritabanını değiştirmek için bir .ambackup arşivi yükleyin. Geri yüklemeden önce otomatik olarak güvenlik yedeği oluşturulur.",
+      "restore_success": "Veritabanı başarıyla geri yüklendi.",
+      "restore_title": "Veritabanını geri yükle",
+      "restoring": "Veritabanı geri yükleniyor…",
+      "summary_rows": "Geri yüklenen satırlar",
+      "summary_safety_backup": "Güvenlik yedek dosyası",
+      "summary_tables": "Geri yüklenen tablolar",
+      "title": "Veritabanı yedeği",
+      "warning_restore": "Geri yükleme mevcut veritabanının tamamını değiştirir ve orijinal medya dosyalarına dokunmaz.",
+      "warning_runtime_refresh_failed": "Veritabanı geri yüklendi, ancak çalışma zamanı ayarları yenilenemedi. Sayfayı yeniden yükleyin veya sunucuyu yeniden başlatın.",
+      "warning_sensitive": "Yedek dosyaları kullanıcılar, parola karmaları, belirteçler, erişim kuralları ve meta veriler dahil hassas veriler içerir. Bunları güvenli bir yerde saklayın."
+    }
+  },
+  "general": {
+    "action": {
+      "add": "Ekle",
+      "cancel": "İptal",
+      "remove": "Kaldır",
+      "save": "Kaydet"
+    },
+    "back": "Geri",
+    "loading": {
+      "album": "Albüm yükleniyor",
+      "default": "Yükleniyor...",
+      "page": "Sayfa yükleniyor",
+      "paginate": {
+        "albums": "Daha fazla albüm yükleniyor",
+        "faces": "Daha fazla kişi yükleniyor",
+        "media": "Daha fazla medya yükleniyor"
+      },
+      "shares": "Paylaşımlar yükleniyor..."
+    }
+  },
+  "header": {
+    "search": {
+      "loading": "Sonuçlar yükleniyor...",
+      "no_results": "Sonuç bulunamadı",
+      "placeholder": "Ara",
+      "result_type": {
+        "albums": "Albümler",
+        "media": "Medya"
+      }
+    }
+  },
+  "login_page": {
+    "field": {
+      "password": "Parola",
+      "submit": "Oturum aç",
+      "username": "Kullanıcı adı"
+    },
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "Fotoğraf yolu",
+          "placeholder": "/path/to/photos"
+        },
+        "submit": "Awesome Memories Kurulumu"
+      },
+      "title": "İlk Kurulum"
+    },
+    "welcome": "Awesome Memories Uygulamasına Hoş Geldiniz"
+  },
+  "meta": {
+    "description": "Kişisel Sunucular için Basit ve Kullanıcı Dostu Fotoğraf Galerisi"
+  },
+  "people_page": {
+    "action_label": {
+      "back": "Geri",
+      "change_label": "Etiketi değiştir",
+      "detach_images": "Yüzü ayır",
+      "hide": "Gizle",
+      "merge_face": "Yüzü birleştir",
+      "merge_people": "Yüzü birleştir",
+      "move_faces": "Yüzleri taşı",
+      "restore": "Geri yükle"
+    },
+    "face_group": {
+      "hidden_notice": "Bu kişi Kişiler bölümünden ve yüz tanımadan gizlendi. Yeniden göstermek için Geri yükle'yi kullanın.",
+      "hidden_section": "Gizli",
+      "hidden_success": "Kişi gizlendi. Gizli bölümünden geri yükleyebilirsiniz.",
+      "label_placeholder": "Etiket",
+      "unlabeled": "Etiketsiz",
+      "unlabeled_person": "Etiketsiz kişi",
+      "unlabeled_section": "Adsız"
+    },
+    "modal": {
+      "action": {
+        "merge": "Birleştir",
+        "next": "İleri"
+      },
+      "detach_image_faces": {
+        "action": {
+          "detach": "Resimdeki yüzleri ayır",
+          "select_images": "Ayırılacak resimleri seçin"
+        },
+        "description": "Bu yüz grubunun seçili resimlerini ayırın ve bunları yeni bir yüz grubuna taşıyın",
+        "title": "Resimdeki Yüzleri Ayır"
+      },
+      "merge_face_groups": {
+        "destination_description": "Diğer grupların birleştirileceği yüz grubunu seçin.",
+        "destination_table": {
+          "title": "Hedef yüzü seçin"
+        },
+        "sources_description": "Hedef grupla birleştirilecek tüm yüz gruplarını seçin.",
+        "sources_table": {
+          "title": "Birleştirilecek bir veya daha fazla kaynak yüz seçin:"
+        },
+        "title": "Yüz Gruplarını Birleştir"
+      },
+      "move_image_faces": {
+        "description": "Bu yüz grubunun seçili resimlerini başka bir yüz grubuna taşı",
+        "destination_face_group_table": {
+          "move_action": "Resimdeki yüzleri taşı",
+          "title": "Hedef yüz grubunu seçin"
+        },
+        "image_select_table": {
+          "next_action": "Sonraki",
+          "title": "Taşınacak resimleri seçin"
+        },
+        "title": "Resimdeki Yüzleri Taşı"
+      }
+    },
+    "recognize_unlabeled_faces_button": "Etiketlenmemiş yüzleri tanı",
+    "recognize_unlabeled_faces_error": "Etiketlenmemiş yüzler tanınamadı. Lütfen tekrar deneyin.",
+    "recognize_unlabeled_faces_recognizing": "Tanınıyor...",
+    "recognize_unlabeled_faces_success": "Tanınan yüzler: {{count}}",
+    "tableselect_face_group": {
+      "search_faces_placeholder": "Yüzlerde ara..."
+    },
+    "tableselect_image_faces": {
+      "search_images_placeholder": "Resimlerde ara..."
+    }
+  },
+  "photos_page": {
+    "title": "Zaman çizelgesi"
+  },
+  "places_page": {
+    "title": "Yerler"
+  },
+  "routes": {
+    "page_not_found": "Sayfa bulunamadı"
+  },
+  "search_page": {
+    "empty_query": "Bir arama sorgusu girin",
+    "title": "Arama sonuçları"
+  },
+  "settings": {
+    "account": {
+      "description": "Hesabınız ve geçerli oturum.",
+      "role_admin": "Yönetici",
+      "role_user": "Kullanıcı",
+      "session_note": "Geçerli oturum"
+    },
+    "appearance": {
+      "autosave": "Değişiklikler otomatik olarak kaydedilir",
+      "description": "Hesabınız için tema ve arayüz dili."
+    },
+    "concurrent_workers": {
+      "decrease": "Eşzamanlı çalışan sayısını azalt",
+      "description": "Aynı anda çalışmasına izin verilen tarayıcı işi miktarı",
+      "increase": "Eşzamanlı çalışan sayısını artır",
+      "title": "Eş zamanlı tarayıcı işlemleri"
+    },
+    "groups": {
+      "actions": "İşlemler",
+      "add_member": "Üye ekle",
+      "add_member_error": "Üye eklenemedi",
+      "confirm_delete_description": "Bu ayrıca üyelerini ve albüm kurallarını da kaldırır.",
+      "confirm_delete_title": "Grubu sil",
+      "create": "Grup oluştur",
+      "create_error": "Grup oluşturulamadı",
+      "delete": "Sil",
+      "delete_error": "Grup silinemedi",
+      "description": "Kullanıcıları gruplar halinde düzenleyin ve gruplara albüm erişimi atayın.",
+      "description_field": "Açıklama",
+      "edit": "Düzenle",
+      "load_error": "Gruplar yüklenemedi",
+      "member_select": "Kullanıcı seç",
+      "members": "Üyeler",
+      "members_count_one": "{{count}} üye",
+      "members_count_other": "{{count}} üye",
+      "name": "Ad",
+      "name_required": "Bir grup adı girin",
+      "new_group": "Yeni grup",
+      "no_available_users": "Eklenecek kullanıcı yok",
+      "no_groups": "Grup yok",
+      "no_members": "Üye yok",
+      "remove_member": "Kaldır",
+      "remove_member_error": "Üye kaldırılamadı",
+      "save": "Kaydet",
+      "select_member": "Kullanıcı seç",
+      "title": "Gruplar",
+      "update_error": "Grup güncellenemedi"
+    },
+    "logout": "Oturumu kapat",
+    "page": {
+      "subtitle_admin": "Görünüm, kitaplık taraması, kullanıcılar, gruplar ve albüm erişimi.",
+      "subtitle_user": "Hesabınızın görünümü ve tercihleri."
+    },
+    "periodic_scanner": {
+      "checkbox_label": "Düzenli tarayıcıyı etkinleştir",
+      "description": "Tüm kullanıcıları zamanlamaya göre yeni medya için otomatik tara",
+      "field": {
+        "description": "Tarayıcının tüm kullanıcılar için otomatik taramaları ne sıklıkla gerçekleştirmesi gerekir",
+        "label": "Düzenli tarama aralığı"
+      },
+      "interval_unit": {
+        "days": "Gün",
+        "hour": "Saat",
+        "minutes": "Dakika",
+        "months": "Ay",
+        "seconds": "Saniye"
+      },
+      "title": "Düzenli tarayıcı"
+    },
+    "scanner": {
+      "description": "Yeni veya güncellenmiş medya için tüm kullanıcıları tarar",
+      "scan_all_users": "Tüm kullanıcıları tara",
+      "status_albums_progress_title": "Albüm ilerlemesi",
+      "status_checking_files_title": "Dosyalar denetleniyor",
+      "status_complete_meta": "Sıradaki tüm albümler işlendi",
+      "status_complete_title": "Tarama tamamlandı",
+      "status_counting_title": "Medya dosyaları sayılıyor",
+      "status_file_meta": "Albüm {{album}} / {{albumTotal}} · {{inProgress}} çalışıyor · {{waiting}} sırada",
+      "status_file_progress": "{{total}} dosyadan {{completed}} tanesi",
+      "status_file_progress_label": "Dosya ilerlemesi",
+      "status_load_error": "Tarayıcı durumu yüklenemedi",
+      "status_meta": "{{inProgress}} çalışıyor · {{waiting}} sırada",
+      "status_processing_files_title": "Dosyalar işleniyor",
+      "status_progress": "{{total}} albümden {{completed}} tanesi",
+      "status_progress_label": "Tarama ilerlemesi",
+      "status_scanning_button": "Taranıyor…",
+      "status_scanning_title": "Tarama sürüyor",
+      "title": "Tarayıcı",
+      "title_panel": "Kitaplık tarayıcısı"
+    },
+    "sections": {
+      "about": "Hakkında",
+      "account": "Hesap",
+      "album_access": "Albüm erişimi",
+      "appearance": "Görünüm",
+      "database_backup": "Veritabanı yedeği",
+      "group_admin": "Yönetim",
+      "group_personal": "Kişisel",
+      "group_system": "Sistem",
+      "groups": "Gruplar",
+      "scanner": "Kitaplık tarayıcısı",
+      "stats": "Kitaplık istatistikleri",
+      "title": "Ayarlar bölümleri",
+      "users": "Kullanıcılar"
+    },
+    "stats": {
+      "albums": "Albümler",
+      "albums_sub": "iç içe olanlar dahil",
+      "catalog_estimate": "Katalogdaki medya dosyalarının yaklaşık sayısı - {{files}}",
+      "description": "Medya kitaplığı, albümler ve kullanıcı hesaplarının özeti.",
+      "load_error": "İstatistikler yüklenemedi",
+      "loading": "Yükleniyor",
+      "photos": "Fotoğraflar",
+      "photos_sub": "kitaplıkta",
+      "users": "Kullanıcılar",
+      "users_sub": "hesaplar",
+      "videos": "Videolar",
+      "videos_sub": "kitaplıkta"
+    },
+    "user_preferences": {
+      "change_language": {
+        "description": "Bu kullanıcıya özel web sitesi dilini değiştir",
+        "label": "Web sitesi dili"
+      },
+      "language_selector": {
+        "placeholder": "Dil seç"
+      },
+      "theme": {
+        "auto": {
+          "label": "Sistem ile aynı"
+        },
+        "dark": {
+          "label": "Koyu"
+        },
+        "description": "Web sitesinin görünümünü değiştirin",
+        "light": {
+          "label": "Açık"
+        },
+        "title": "Tema tercihleri"
+      },
+      "title": "Kullanıcı tercihleri"
+    },
+    "users": {
+      "add_user": {
+        "submit": "Kullanıcı ekle"
+      },
+      "confirm_delete_user": {
+        "action": "Sil: {{user}}",
+        "description": "<0>Silmek istediğinize emin misiniz <1></1>?</0><p>Bu işlem geri alınamaz</p>",
+        "title": "Kullanıcı sil"
+      },
+      "description": "Kullanıcı hesapları, kök klasörler ve yönetici izinleri.",
+      "load_error": "Kullanıcılar yüklenemedi",
+      "password_reset": {
+        "description": "<1>{{username}}</1> için parola değiştir",
+        "form": {
+          "label": "Yeni parola",
+          "placeholder": "parola",
+          "submit": "Parolayı değiştir"
+        },
+        "title": "Parola değiştir"
+      },
+      "table": {
+        "column_names": {
+          "action": "Eylem",
+          "capabilities": "Özellikler",
+          "photo_path": "Fotoğraf yolu",
+          "username": "Kullanıcı adı"
+        },
+        "new_user": "Yeni kullanıcı",
+        "row": {
+          "action": {
+            "change_password": "Parola değiştir",
+            "delete": "Sil",
+            "edit": "Düzenle",
+            "scan": "Tara"
+          },
+          "no_paths": "Fotoğraf yolu yok"
+        }
+      },
+      "title": "Kullanıcılar"
+    },
+    "version_info": {
+      "build_date_title": "Yapı tarihi",
+      "description": "Çalışan uygulamanın sürümü, derleme tarihi ve GitHub deposu.",
+      "github_title": "GitHub",
+      "title": "Awesome Memories Sürümü",
+      "version_title": "Yayın Sürümü"
+    }
+  },
+  "share_page": {
+    "media": {
+      "title": "Paylaşılan medya"
+    },
+    "protected_share": {
+      "description": "Bu paylaşım şifre ile korunmaktadır.",
+      "password_required_error": "Parola gereklidir",
+      "title": "Korumalı paylaşım"
+    },
+    "share_not_found": "Paylaşım bulunamadı",
+    "share_not_found_description": "Paylaşımın süresi dolmuş veya silinmiş olabilir.",
+    "wrong_password": "Yanlış parola, lütfen tekrar deneyin."
+  },
+  "sidebar": {
+    "album": {
+      "album_cover": "Albüm kapağı",
+      "download": {
+        "high-resolutions": {
+          "description": "RAW resimlerin yüksek çözünürlüklü jpeg dosyaları",
+          "title": "Yüksek çözünürlükler"
+        },
+        "originals": {
+          "description": "Orijinal resimler ve videolar",
+          "title": "Orijinaller"
+        },
+        "thumbnails": {
+          "description": "Düşük çözünürlüklü resimler, video yok",
+          "title": "Küçük resimler"
+        },
+        "web-videos": {
+          "description": "Web için optimize edilmiş videolar",
+          "title": "Dönüştürülmüş videolar"
+        }
+      },
+      "reset_cover": "Kapak fotoğrafını sıfırla",
+      "set_cover": "Albüm kapak fotoğrafı olarak ayarla",
+      "title_placeholder": "Albüm başlığı"
+    },
+    "download": {
+      "filesize": {
+        "byte_one": "{{count}} Bayt",
+        "byte_other": "{{count}} Bayt",
+        "giga_byte_one": "{{count}} GB",
+        "giga_byte_other": "{{count}} GB",
+        "kilo_byte_one": "{{count}} KB",
+        "kilo_byte_other": "{{count}} KB",
+        "mega_byte_one": "{{count}} MB",
+        "mega_byte_other": "{{count}} MB",
+        "tera_byte_one": "{{count}} TB",
+        "tera_byte_other": "{{count}} TB"
+      },
+      "table_columns": {
+        "dimensions": "Boyutlar",
+        "file_size": "Boyut",
+        "file_type": "Tür",
+        "name": "Ad"
+      },
+      "title": "İndir"
+    },
+    "location": {
+      "title": "Konum"
+    },
+    "media": {
+      "album_path": "Albüm yolu",
+      "details": "Ayrıntılar",
+      "exif": {
+        "description": "Açıklama",
+        "exposure_program": {
+          "action_program": "Action program",
+          "aperture_priority": "Diyafram önceliği",
+          "bulb": "Ampul",
+          "creative_program": "Yaratıcı izlence",
+          "landscape_mode": "Manzara modu",
+          "manual": "El ile",
+          "normal_program": "Normal izlence",
+          "not_defined": "Tanımlanmamış",
+          "portrait_mode": "Portre modu",
+          "shutter_priority": "Perde önceliği"
+        },
+        "flash": {
+          "auto": "Otomatik",
+          "did_not_fire": "Patlamadı",
+          "fired": "Patladı",
+          "no_flash": "Flaşsız",
+          "no_flash_function": "Flaş fonksiyonu yok",
+          "off": "Kapalı",
+          "on": "Açık",
+          "red_eye_reduction": "Kırmızı göz önleme",
+          "return_detected": "Dönüş algılandı",
+          "return_not_detected": "Dönüş algılanmadı"
+        },
+        "name": {
+          "aperture": "Diyafram",
+          "camera": "Kamera",
+          "coordinates": "Koordinatlar",
+          "date_shot": "Çekildiği tarih",
+          "exposure": "Pozlandırma",
+          "exposure_program": "Program",
+          "flash": "Flaş",
+          "focal_length": "Odak uzunluğu",
+          "iso": "ISO",
+          "lens": "Lens",
+          "maker": "Üretici"
+        }
+      }
+    },
+    "metadata": {
+      "add_tag": "Etiket ekle",
+      "conflicts": "Meta veri çakışmaları",
+      "default": "Varsayılan",
+      "delete": "Sil",
+      "delete_description": "Açıklamayı sil",
+      "description": "Açıklama",
+      "description_lang": "Dil",
+      "description_language": "Açıklama dili",
+      "description_text": "Açıklama metni",
+      "edit": "Düzenle",
+      "edit_description": "Açıklamayı düzenle",
+      "fallback_used": "Yedek dil kullanıldı",
+      "loading": "Meta veriler yükleniyor...",
+      "new_tag": "Yeni etiket",
+      "no_tags": "Etiket yok",
+      "preferred_language": "Tercih edilen dil",
+      "remove_tag": "Etiketi kaldır",
+      "revision_conflict": "Meta veriler başka bir yerde değiştirildi. Yeniden yükleyip tekrar deneyin.",
+      "save_description": "Açıklamayı kaydet",
+      "selected_language": "Seçili dil",
+      "set_default": "Varsayılan olarak ayarla",
+      "set_default_description": "Varsayılan olarak ayarla",
+      "tags": "Etiketler",
+      "title": "Meta veriler",
+      "update_description": "Açıklamayı güncelle",
+      "write_back": {
+        "blockers": "Engelleyiciler",
+        "cancel": "İptal",
+        "changes": "Değişiklikler",
+        "completed": "Geri yazma tamamlandı",
+        "confirm_external": "Dış değişikliklerin üzerine yaz",
+        "execute": "Geri yazmayı yürüt",
+        "manifest": "Manifesto",
+        "status": "Durum",
+        "targets": "Hedefler",
+        "title": "Geri yazma planı",
+        "warnings": "Uyarılar"
+      },
+      "write_to_files": "Dosyalara yaz"
+    },
+    "people": {
+      "action_label": {
+        "detach_image": "Resmi ayır",
+        "merge_face": "Yüzü birleştir",
+        "move_face": "Yüzü taşı"
+      },
+      "confirm_image_detach": "Bu resmi ayırmak istediğinizden emin misiniz?",
+      "title": "Kişiler"
+    },
+    "sharing": {
+      "add_share": "Paylaşımlara ekle",
+      "copy_link": "Bağlantıyı Kopyala",
+      "delete": "Sil",
+      "expiration_date": "Bitiş tarihi",
+      "more": "Diğer",
+      "no_shares_found": "Paylaşım bulunamadı",
+      "public_link": "Genel bağlantı",
+      "share_label": "Paylaşım etiketi",
+      "share_label_placeholder": "Aile, müşteri, web sitesi...",
+      "share_label_update_error": "Paylaşım etiketi güncellenemedi",
+      "title": "Paylaşım seçenekleri"
+    }
+  },
+  "sidemenu": {
+    "albums": "Albümler",
+    "people": "Kişiler",
+    "photos": "Zaman Çizelgesi",
+    "places": "Yerler",
+    "settings": "Ayarlar"
+  },
+  "timeline_filter": {
+    "date": {
+      "dropdown_all": "Bugün",
+      "dropdown_year": "{{year}} ve öncesi",
+      "label": "Tarih"
+    }
+  },
+  "title": {
+    "loading_album": "Albüm yükleniyor",
+    "login": "Oturum Aç",
+    "people": "Kişiler",
+    "settings": "Ayarlar"
+  }
+}

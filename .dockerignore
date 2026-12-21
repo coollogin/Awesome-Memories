@@ -1,0 +1,40 @@
+.dockerignore
+.git
+.github
+.gitignore
+.husky
+.prettierrc
+.eslintcache
+.vscode
+.env
+docker-compose example
+docker-compose.yml
+docker-compose-dev.yml
+Dockerfile
+Dockerfile-dev
+example.env
+Makefile
+photos_path
+screenshots
+storage
+photoview.db*
+
+# testing
+ui/node_modules/
+ui/build/
+ui/.cache/
+ui/coverage*
+api/coverage*
+api/test-*-report.xml
+api/photo_cache
+api/*.cov
+
+# local-only documentation and workspace state
+AI instructions
+docs
+docs_private
+AGENTS.md
+.local-data
+.superpowers
+Test-Albums
+Logo and icons

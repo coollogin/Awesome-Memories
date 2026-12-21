@@ -1,0 +1,698 @@
+{
+  "album_access": {
+    "settings": {
+      "access_root_folder": "Dostęp do folderu głównego",
+      "access_via_group": "Dostęp przez grupę \"{{group}}\"",
+      "admin_notice": "Administratorzy systemu mają dostęp do wszystkich albumów.",
+      "albums_total": "{{total}} albumów",
+      "collapse_album": "Zwiń {{name}}",
+      "collapse_all": "Zwiń wszystko",
+      "default_preset": "Profil dla nowych pól wyboru",
+      "delete_error": "Nie udało się usunąć reguły dostępu",
+      "description": "Wybierz użytkownika lub grupę i zaznacz albumy, do których mają dostęp.",
+      "expand_album": "Rozwiń {{name}}",
+      "expand_all": "Rozwiń wszystko",
+      "granted_summary": "{{granted}} z {{total}} albumów",
+      "inherited_from": "Odziedziczone z albumu \"{{name}}\"",
+      "inherited_from_group": "Odziedziczone z \"{{album}}\" przez grupę \"{{group}}\"",
+      "inherited_from_root": "Odziedziczone z folderu głównego \"{{name}}\"",
+      "load_error": "Nie udało się wczytać dostępu do albumu",
+      "no_albums": "Brak albumów",
+      "preset_for_album": "Profil dla {{name}}",
+      "principal_type": "Typ podmiotu",
+      "save_error": "Nie udało się zapisać reguły dostępu",
+      "title": "Dostęp do albumu"
+    }
+  },
+  "album_acl": {
+    "actions": "Akcje",
+    "album_id": "ID albumu",
+    "allow": "Zezwól",
+    "allowed": "Dozwolone",
+    "applied_here": "Zastosowano w tym albumie",
+    "back_to_gallery": "Wróć do galerii",
+    "delete": "Usuń",
+    "delete_error": "Nie udało się usunąć reguły ACL",
+    "deny": "Odmów",
+    "edit": "Edytuj",
+    "effective_allowed": "Dozwolone",
+    "effective_denied": "Zabronione",
+    "effective_error": "Nie udało się wczytać efektywnych uprawnień",
+    "effective_submit": "Pokaż efektywne uprawnienia",
+    "effective_title": "Efektywne uprawnienia",
+    "explanation": "Wyjaśnienie",
+    "group": "Grupa",
+    "group_badge": "Grupa",
+    "group_id": "ID grupy",
+    "group_required": "Wybierz lub wpisz grupę",
+    "inherited_from": "Odziedziczone z albumu",
+    "legacy_owner_badge": "Poprzedni właściciel",
+    "no_rules": "Brak bezpośrednich reguł ACL",
+    "open": "Zarządzaj dostępem do albumu",
+    "permission": "Uprawnienie",
+    "permissions": {
+      "download": "Pobieranie",
+      "manage": "Zarządzanie",
+      "read": "Odczyt",
+      "share": "Udostępnianie",
+      "write": "Zapis"
+    },
+    "preset": "Profil uprawnień",
+    "presets": {
+      "custom": "Niestandardowy",
+      "editor": "Edytor",
+      "manager": "Menedżer",
+      "viewer": "Widz",
+      "viewer_download": "Widz + pobieranie"
+    },
+    "principal": "Podmiot",
+    "principal_kinds": {
+      "group": "Grupa",
+      "user": "Użytkownik"
+    },
+    "principal_type": "Typ podmiotu",
+    "retention_note": "Reguły ACL nie utrzymują dostępności albumu, jeśli brakuje jego ścieżki głównej.",
+    "rule_editor_title": "Dodaj lub edytuj regułę",
+    "rules_title": "Bezpośrednie reguły ACL",
+    "save": "Zapisz regułę",
+    "save_error": "Nie udało się zapisać reguły ACL",
+    "select_group": "Wybierz grupę",
+    "select_user": "Wybierz użytkownika",
+    "source": "Źródło",
+    "sources": {
+      "anonymous": "Anonimowy",
+      "default_deny": "Domyślnie odmawiaj",
+      "direct": "Reguła bezpośrednia",
+      "group": "Reguła grupy",
+      "legacy_owner": "Poprzedni właściciel",
+      "system_admin": "Administrator systemu"
+    },
+    "title": "Dostęp do albumu",
+    "user": "Użytkownik",
+    "user_id": "ID użytkownika",
+    "user_required": "Wybierz lub wpisz użytkownika"
+  },
+  "album_face_recognition": {
+    "load_error": "Nie udało się wczytać ustawień rozpoznawania twarzy",
+    "mode_label": "Rozpoznawanie twarzy",
+    "modes": {
+      "disabled": "Wyłączone",
+      "enabled": "Włączone",
+      "inherit": "Dziedzicz z albumu nadrzędnego"
+    },
+    "status": {
+      "configured_disabled": "Wyłączone w tym albumie.",
+      "configured_enabled": "Włączone w tym albumie.",
+      "default_enabled": "Domyślnie włączone.",
+      "global_disabled": "Rozpoznawanie twarzy jest wyłączone na tym serwerze.",
+      "inherited_disabled": "Wyłączone przez \"{{album}}\".",
+      "inherited_enabled": "Włączone przez \"{{album}}\"."
+    },
+    "title": "Rozpoznawanie twarzy"
+  },
+  "album_filter": {
+    "only_favorites": "Pokaż tylko ulubione",
+    "order_direction": {
+      "ascending": "Rosnąco",
+      "descending": "Malejąco"
+    },
+    "sort": "Sortuj",
+    "sort_by": "Sortuj",
+    "sort_direction": "Kierunek sortowania",
+    "sorting_options": {
+      "date_imported": "Data zaimportowania",
+      "date_shot": "Data wykonania",
+      "title": "Tytuł",
+      "type": "Rodzaj"
+    }
+  },
+  "database_backup": {
+    "settings": {
+      "cancel": "Anuluj",
+      "choose_file": "Wybierz plik kopii zapasowej",
+      "confirm_action": "Przywróć i zastąp bazę danych",
+      "confirm_body": "Przywrócenie „{{filename}}” zastąpi wszystkie tabele bazy danych. Oryginalne pliki multimedialne nie zostaną zmienione.",
+      "confirm_checkbox": "Rozumiem, że bieżąca baza danych zostanie zastąpiona",
+      "confirm_consequence_data": "Użytkownicy, hasła, tokeny, reguły dostępu i metadane zostaną zastąpione zawartością kopii.",
+      "confirm_consequence_media": "Oryginalne pliki multimedialne na dysku nie zostaną zmienione.",
+      "confirm_consequence_session": "Po przywróceniu może być konieczne ponowne zalogowanie się.",
+      "confirm_title": "Zastąpić bieżącą bazę danych?",
+      "description": "Eksportuj lub przywróć bazę danych aplikacji. Uwzględniane są wyłącznie tabele bazy danych; oryginalne pliki multimedialne nie są nigdy zmieniane.",
+      "error_busy": "Inna kopia zapasowa lub przywracanie bazy danych jest już w toku.",
+      "error_export_failed": "Nie udało się utworzyć kopii zapasowej bazy danych. Spróbuj ponownie.",
+      "error_failed": "Nie udało się przywrócić bazy danych. Bieżąca baza danych nie została zmieniona.",
+      "error_forbidden": "Nie masz uprawnień do wykonania tej operacji.",
+      "error_invalid_file": "Wybrany plik nie jest prawidłową kopią zapasową Awesome Memories dla tego typu bazy danych.",
+      "error_network": "Nie można połączyć się z serwerem. Sprawdź połączenie i spróbuj ponownie.",
+      "error_scanner_active": "Skaner biblioteki jest obecnie uruchomiony. Poczekaj na zakończenie skanowania i spróbuj ponownie.",
+      "error_too_large": "Plik kopii przekracza maksymalny dozwolony rozmiar (4 GiB).",
+      "error_unauthorized": "Twoja sesja wygasła. Zaloguj się ponownie i spróbuj jeszcze raz.",
+      "error_unavailable": "Usługa jest tymczasowo niedostępna podczas przywracania bazy danych. Spróbuj ponownie za chwilę.",
+      "export_button": "Pobierz kopię zapasową bazy danych",
+      "export_description": "Pobierz przenośne archiwum wszystkich tabel bazy danych.",
+      "export_title": "Eksportuj bazę danych",
+      "exporting": "Tworzenie kopii zapasowej…",
+      "file_hint": "Obsługiwane są tylko kopie utworzone przez tę aplikację dla tego samego typu bazy danych.",
+      "file_label": "Plik kopii zapasowej",
+      "no_file_selected": "Nie wybrano pliku",
+      "reload_button": "Odśwież stronę / zaloguj się ponownie",
+      "restore_button": "Przywróć bazę danych",
+      "restore_description": "Prześlij archiwum .ambackup, aby zastąpić bieżącą bazę danych. Przed przywróceniem automatycznie tworzona jest kopia bezpieczeństwa.",
+      "restore_success": "Baza danych została pomyślnie przywrócona.",
+      "restore_title": "Przywróć bazę danych",
+      "restoring": "Przywracanie bazy danych…",
+      "summary_rows": "Przywrócone wiersze",
+      "summary_safety_backup": "Plik kopii bezpieczeństwa",
+      "summary_tables": "Przywrócone tabele",
+      "title": "Kopia zapasowa bazy danych",
+      "warning_restore": "Przywracanie zastępuje całą bieżącą bazę danych i nie dotyka oryginalnych plików multimedialnych.",
+      "warning_runtime_refresh_failed": "Baza danych została przywrócona, ale nie udało się odświeżyć ustawień środowiska uruchomieniowego. Odśwież stronę lub uruchom serwer ponownie.",
+      "warning_sensitive": "Pliki kopii zawierają dane wrażliwe, w tym użytkowników, skróty haseł, tokeny, reguły dostępu i metadane. Przechowuj je bezpiecznie."
+    }
+  },
+  "general": {
+    "action": {
+      "add": "Dodaj",
+      "cancel": "Anuluj",
+      "remove": "Usuń",
+      "save": "Zapisz"
+    },
+    "back": "Wstecz",
+    "loading": {
+      "album": "Ładowanie albumu",
+      "default": "Ładowanie...",
+      "page": "Ładowanie strony",
+      "paginate": {
+        "albums": "Ładowanie kolejnych albumów",
+        "faces": "Ładowanie kolejnych osób",
+        "media": "Ładowanie kolejnych mediów"
+      },
+      "shares": "Ładowanie udostępnionych..."
+    }
+  },
+  "header": {
+    "search": {
+      "loading": "Rezultaty ładowania...",
+      "no_results": "Nie znaleziono wyników",
+      "placeholder": "Szukaj",
+      "result_type": {
+        "albums": "Albumy",
+        "media": "Multimedia"
+      }
+    }
+  },
+  "login_page": {
+    "field": {
+      "password": "Hasło",
+      "submit": "Zaloguj się",
+      "username": "Nazwa użytkownika"
+    },
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "Ścieżka zdjęcia",
+          "placeholder": "/sciezka/do/zdjec"
+        },
+        "submit": "Konfiguracja Awesome Memories"
+      },
+      "title": "Konfiguracja początkowa"
+    },
+    "welcome": "Witaj w Awesome Memories"
+  },
+  "meta": {
+    "description": "Prosta i przyjazna dla użytkownika galeria zdjęć"
+  },
+  "people_page": {
+    "action_label": {
+      "back": "Wstecz",
+      "change_label": "Zmień etykietę",
+      "detach_images": "Odłącz twarz",
+      "hide": "Ukryj",
+      "merge_face": "Scal twarze",
+      "merge_people": "Połącz twarze",
+      "move_faces": "Przenieś twarze",
+      "restore": "Przywróć"
+    },
+    "face_group": {
+      "hidden_notice": "Ta osoba jest ukryta na liście Ludzie i w rozpoznawaniu twarzy. Użyj Przywróć, aby ją ponownie pokazać.",
+      "hidden_section": "Ukryte",
+      "hidden_success": "Osoba ukryta. Możesz ją przywrócić w sekcji Ukryte.",
+      "label_placeholder": "Etykieta",
+      "unlabeled": "Nieoznakowany",
+      "unlabeled_person": "Nieoznakowana osoba",
+      "unlabeled_section": "Bez nazwy"
+    },
+    "modal": {
+      "action": {
+        "merge": "Połącz",
+        "next": "Dalej"
+      },
+      "detach_image_faces": {
+        "action": {
+          "detach": "Odłącz zdjęcia twarzy",
+          "select_images": "Zaznacz zdjęcia do odłączenia"
+        },
+        "description": "Odłącz wybrane zdjęcia w tej grupie twarzy i przenieś je do nowej grupy twarzy",
+        "title": "Odłącz zdjęcia twarzy"
+      },
+      "merge_face_groups": {
+        "destination_description": "Wybierz grupę twarzy, do której mają zostać scalone inne grupy.",
+        "destination_table": {
+          "title": "Wybierz twarz"
+        },
+        "sources_description": "Wybierz wszystkie grupy twarzy, które mają zostać scalone z grupą docelową.",
+        "sources_table": {
+          "title": "Wybierz jedną lub więcej twarzy źródłowych do scalenia z:"
+        },
+        "title": "Połącz grupy twarzy"
+      },
+      "move_image_faces": {
+        "description": "Przenieś wybrane obrazy tej grupy twarzy do innej grupy twarzy",
+        "destination_face_group_table": {
+          "move_action": "Przenieś twarze z obrazu",
+          "title": "Wybierz docelową grupę twarzy"
+        },
+        "image_select_table": {
+          "next_action": "Dalej",
+          "title": "Wybierz obrazy do przeniesienia"
+        },
+        "title": "Przenieś twarze z obrazu"
+      }
+    },
+    "recognize_unlabeled_faces_button": "Rozpoznaj nieoznakowane twarze",
+    "recognize_unlabeled_faces_error": "Nie udało się rozpoznać nieoznaczonych twarzy. Spróbuj ponownie.",
+    "recognize_unlabeled_faces_recognizing": "Rozpoznawanie...",
+    "recognize_unlabeled_faces_success": "Rozpoznane twarze: {{count}}",
+    "tableselect_face_group": {
+      "search_faces_placeholder": "Szukaj twarzy..."
+    },
+    "tableselect_image_faces": {
+      "search_images_placeholder": "Szukaj obrazów..."
+    }
+  },
+  "photos_page": {
+    "title": "Oś czasu"
+  },
+  "places_page": {
+    "title": "Miejsca"
+  },
+  "routes": {
+    "page_not_found": "Nie znaleziono strony"
+  },
+  "search_page": {
+    "empty_query": "Wprowadź zapytanie wyszukiwania",
+    "title": "Wyniki wyszukiwania"
+  },
+  "settings": {
+    "account": {
+      "description": "Twoje konto i bieżąca sesja.",
+      "role_admin": "Administrator",
+      "role_user": "Użytkownik",
+      "session_note": "Bieżąca sesja"
+    },
+    "appearance": {
+      "autosave": "Zmiany są zapisywane automatycznie",
+      "description": "Motyw i język interfejsu dla Twojego konta."
+    },
+    "concurrent_workers": {
+      "decrease": "Zmniejsz liczbę równoległych procesów",
+      "description": "Maksymalna liczba zadań skanera, które mogą być uruchomione jednocześnie",
+      "increase": "Zwiększ liczbę równoległych procesów",
+      "title": "Liczba zadań skanera"
+    },
+    "groups": {
+      "actions": "Akcje",
+      "add_member": "Dodaj członka",
+      "add_member_error": "Nie udało się dodać członka",
+      "confirm_delete_description": "Spowoduje to również usunięcie członków grupy i reguł albumów.",
+      "confirm_delete_title": "Usuń grupę",
+      "create": "Utwórz grupę",
+      "create_error": "Nie udało się utworzyć grupy",
+      "delete": "Usuń",
+      "delete_error": "Nie udało się usunąć grupy",
+      "description": "Grupuj użytkowników i przypisuj grupom dostęp do albumów.",
+      "description_field": "Opis",
+      "edit": "Edytuj",
+      "load_error": "Nie udało się wczytać grup",
+      "member_select": "Wybierz użytkownika",
+      "members": "Członkowie",
+      "members_count_few": "{{count}} członków",
+      "members_count_many": "{{count}} członków",
+      "members_count_one": "{{count}} członek",
+      "members_count_other": "{{count}} członka",
+      "name": "Nazwa",
+      "name_required": "Wpisz nazwę grupy",
+      "new_group": "Nowa grupa",
+      "no_available_users": "Brak użytkowników do dodania",
+      "no_groups": "Brak grup",
+      "no_members": "Brak członków",
+      "remove_member": "Usuń",
+      "remove_member_error": "Nie udało się usunąć członka",
+      "save": "Zapisz",
+      "select_member": "Wybierz użytkownika",
+      "title": "Grupy",
+      "update_error": "Nie udało się zaktualizować grupy"
+    },
+    "logout": "Wyloguj",
+    "page": {
+      "subtitle_admin": "Wygląd, skanowanie biblioteki, użytkownicy, grupy i dostęp do albumów.",
+      "subtitle_user": "Wygląd i ustawienia Twojego konta."
+    },
+    "periodic_scanner": {
+      "checkbox_label": "Włącz skaner okresowy",
+      "description": "Automatycznie skanuj nowe multimedia wszystkich użytkowników według harmonogramu",
+      "field": {
+        "description": "Jak często skaner powinien wykonywać automatyczne skanowanie dla wszystkich użytkowników",
+        "label": "Interwał skanowania okresowego"
+      },
+      "interval_unit": {
+        "days": "Dni",
+        "hour": "Godzin",
+        "minutes": "Minut",
+        "months": "Miesięcy",
+        "seconds": "Sekund"
+      },
+      "title": "Skaner okresowy"
+    },
+    "scanner": {
+      "description": "Skanuje wszystkich użytkowników w poszukiwaniu nowych lub zaktualizowanych mediów",
+      "scan_all_users": "Przeskanuj wszystkich użytkowników",
+      "status_albums_progress_title": "Postęp albumów",
+      "status_checking_files_title": "Sprawdzanie plików",
+      "status_complete_meta": "Wszystkie albumy w kolejce zostały przetworzone",
+      "status_complete_title": "Skanowanie zakończone",
+      "status_counting_title": "Liczenie plików multimedialnych",
+      "status_file_meta": "Album {{album}} z {{albumTotal}} · {{inProgress}} w toku · {{waiting}} w kolejce",
+      "status_file_progress": "{{completed}} z {{total}} plików",
+      "status_file_progress_label": "Postęp plików",
+      "status_load_error": "Nie udało się załadować stanu skanera",
+      "status_meta": "{{inProgress}} w trakcie · {{waiting}} w kolejce",
+      "status_processing_files_title": "Przetwarzanie plików",
+      "status_progress": "{{completed}} z {{total}} albumów",
+      "status_progress_label": "Postęp skanowania",
+      "status_scanning_button": "Skanowanie…",
+      "status_scanning_title": "Skanowanie w toku",
+      "title": "Skaner",
+      "title_panel": "Skaner biblioteki"
+    },
+    "sections": {
+      "about": "O aplikacji",
+      "account": "Konto",
+      "album_access": "Dostęp do albumów",
+      "appearance": "Wygląd",
+      "database_backup": "Kopia zapasowa bazy danych",
+      "group_admin": "Administracja",
+      "group_personal": "Osobiste",
+      "group_system": "System",
+      "groups": "Grupy",
+      "scanner": "Skaner biblioteki",
+      "stats": "Statystyki biblioteki",
+      "title": "Sekcje ustawień",
+      "users": "Użytkownicy"
+    },
+    "stats": {
+      "albums": "Albumy",
+      "albums_sub": "w tym zagnieżdżone",
+      "catalog_estimate": "Przybliżona liczba plików multimedialnych w katalogu - {{files}}",
+      "description": "Podsumowanie biblioteki multimediów, albumów i kont użytkowników.",
+      "load_error": "Nie udało się załadować statystyk",
+      "loading": "Ładowanie",
+      "photos": "Zdjęcia",
+      "photos_sub": "w bibliotece",
+      "users": "Użytkownicy",
+      "users_sub": "konta",
+      "videos": "Filmy",
+      "videos_sub": "w bibliotece"
+    },
+    "user_preferences": {
+      "change_language": {
+        "description": "Zmień język strony dla tego użytkownika",
+        "label": "Język witryny"
+      },
+      "language_selector": {
+        "placeholder": "Wybierz język"
+      },
+      "theme": {
+        "auto": {
+          "label": "Taki jak system"
+        },
+        "dark": {
+          "label": "Ciemny"
+        },
+        "description": "Zmień wygląd strony",
+        "light": {
+          "label": "Jasny"
+        },
+        "title": "Motyw"
+      },
+      "title": "Preferencje użytkownika"
+    },
+    "users": {
+      "add_user": {
+        "submit": "Dodaj użytkownika"
+      },
+      "confirm_delete_user": {
+        "action": "Usuń {{user}}",
+        "description": "<0>Czy jesteś pewien, że chcesz usunąć <1></1>?</0><p>Tej czynności nie można cofnąć</p>",
+        "title": "Usuń użytkownika"
+      },
+      "description": "Konta użytkowników, katalogi główne i uprawnienia administratora.",
+      "load_error": "Nie udało się załadować użytkowników",
+      "password_reset": {
+        "description": "Zmiana hasła dla <1>{{username}}</1>",
+        "form": {
+          "label": "Nowe hasło",
+          "placeholder": "hasło",
+          "submit": "Zmień hasło"
+        },
+        "title": "Zmień hasło"
+      },
+      "table": {
+        "column_names": {
+          "action": "Akcja",
+          "capabilities": "Możliwości",
+          "photo_path": "Ścieżka zdjęć",
+          "username": "Nazwa użytkownika"
+        },
+        "new_user": "Nowy użytkownik",
+        "row": {
+          "action": {
+            "change_password": "Zmień hasła",
+            "delete": "Usuń",
+            "edit": "Edytuj",
+            "scan": "Skanuj"
+          },
+          "no_paths": "Brak ścieżek do zdjęć"
+        }
+      },
+      "title": "Użytkownicy"
+    },
+    "version_info": {
+      "build_date_title": "Data kompilacji",
+      "description": "Wersja, data kompilacji i repozytorium GitHub uruchomionej aplikacji.",
+      "github_title": "GitHub",
+      "title": "Wersja Awesome Memories",
+      "version_title": "Wersja produkcyjna"
+    }
+  },
+  "share_page": {
+    "media": {
+      "title": "Udostępnione"
+    },
+    "protected_share": {
+      "description": "Ten udział jest chroniony hasłem.",
+      "password_required_error": "Hasło jest wymagane",
+      "title": "Udział chroniony"
+    },
+    "share_not_found": "Nie znaleziono udziału",
+    "share_not_found_description": "Może udział wygasł lub został usunięty.",
+    "wrong_password": "Błędne hasło, proszę spróbować ponownie."
+  },
+  "sidebar": {
+    "album": {
+      "album_cover": "Okładka albumu",
+      "download": {
+        "high-resolutions": {
+          "description": "Wysokiej rozdzielczości zdjęcia typu jpeg z obrazów RAW",
+          "title": "Wysokie rozdzielczości"
+        },
+        "originals": {
+          "description": "Oryginalne zdjęcia i filmy",
+          "title": "Oryginały"
+        },
+        "thumbnails": {
+          "description": "Zdjęcia o niskiej rozdzielczości, bez filmów",
+          "title": "Miniatury"
+        },
+        "web-videos": {
+          "description": "Filmy zoptymalizowane pod kątem sieci",
+          "title": "Przekonwertowane filmy"
+        }
+      },
+      "reset_cover": "Zresetuj zdjęcie okładki",
+      "set_cover": "Ustaw jako zdjęcie okładki albumu",
+      "title_placeholder": "Tytuł albumu"
+    },
+    "download": {
+      "filesize": {
+        "byte_few": "{{count}} bajty",
+        "byte_many": "{{count}} bajtów",
+        "byte_one": "{{count}} bajt",
+        "byte_other": "{{count}} bajty",
+        "giga_byte_few": "{{count}} GB",
+        "giga_byte_many": "{{count}} GB",
+        "giga_byte_one": "{{count}} GB",
+        "giga_byte_other": "{{count}} GB",
+        "kilo_byte_few": "{{count}} KB",
+        "kilo_byte_many": "{{count}} KB",
+        "kilo_byte_one": "{{count}} KB",
+        "kilo_byte_other": "{{count}} KB",
+        "mega_byte_few": "{{count}} MB",
+        "mega_byte_many": "{{count}} MB",
+        "mega_byte_one": "{{count}} MB",
+        "mega_byte_other": "{{count}} MB",
+        "tera_byte_few": "{{count}} TB",
+        "tera_byte_many": "{{count}} TB",
+        "tera_byte_one": "{{count}} TB",
+        "tera_byte_other": "{{count}} TB"
+      },
+      "table_columns": {
+        "dimensions": "Wymiary",
+        "file_size": "Rozmiar",
+        "file_type": "Typ",
+        "name": "Nazwa"
+      },
+      "title": "Pobierz"
+    },
+    "location": {
+      "title": "Lokalizacja"
+    },
+    "media": {
+      "album_path": "Ścieżka albumu",
+      "details": "Szczegóły",
+      "exif": {
+        "description": "Opis",
+        "exposure_program": {
+          "action_program": "Program działania",
+          "aperture_priority": "Priorytet przysłony",
+          "bulb": "Lampa",
+          "creative_program": "Program kreatywny",
+          "landscape_mode": "Tryb krajobrazowy",
+          "manual": "Ręczny",
+          "normal_program": "Normalny program",
+          "not_defined": "Nieokreślony",
+          "portrait_mode": "Tryb portretowy",
+          "shutter_priority": "Priorytet migawki"
+        },
+        "flash": {
+          "auto": "Auto",
+          "did_not_fire": "Bez błysku",
+          "fired": "Błysk",
+          "no_flash": "Bez lampy",
+          "no_flash_function": "Brak lampy błyskowej",
+          "off": "Wyłączona",
+          "on": "Włączona",
+          "red_eye_reduction": "Redukcja efektu czerwonych oczu",
+          "return_detected": "Wykryto powrót",
+          "return_not_detected": "Nie wykryto powrotu"
+        },
+        "name": {
+          "aperture": "Przysłona",
+          "camera": "Aparat ",
+          "coordinates": "Współrzędne",
+          "date_shot": "Data wykonania",
+          "exposure": "Ekspozycja",
+          "exposure_program": "Program",
+          "flash": "Lampa",
+          "focal_length": "Ogniskowa",
+          "iso": "ISO",
+          "lens": "Obiektyw",
+          "maker": "Twórca"
+        }
+      }
+    },
+    "metadata": {
+      "add_tag": "Dodaj tag",
+      "conflicts": "Konflikty metadanych",
+      "default": "Domyślny",
+      "delete": "Usuń",
+      "delete_description": "Usuń opis",
+      "description": "Opis",
+      "description_lang": "Język",
+      "description_language": "Język opisu",
+      "description_text": "Tekst opisu",
+      "edit": "Edytuj",
+      "edit_description": "Edytuj opis",
+      "fallback_used": "Użyto języka zapasowego",
+      "loading": "Ładowanie metadanych...",
+      "new_tag": "Nowy tag",
+      "no_tags": "Brak tagów",
+      "preferred_language": "Preferowany język",
+      "remove_tag": "Usuń tag",
+      "revision_conflict": "Metadane zostały zmienione w innym miejscu. Odśwież i spróbuj ponownie.",
+      "save_description": "Zapisz opis",
+      "selected_language": "Wybrany język",
+      "set_default": "Ustaw jako domyślny",
+      "set_default_description": "Ustaw jako domyślny",
+      "tags": "Tagi",
+      "title": "Metadane",
+      "update_description": "Zaktualizuj opis",
+      "write_back": {
+        "blockers": "Blokady",
+        "cancel": "Anuluj",
+        "changes": "Zmiany",
+        "completed": "Zapis zakończony",
+        "confirm_external": "Nadpisz zmiany zewnętrzne",
+        "execute": "Wykonaj zapis",
+        "manifest": "Manifest",
+        "status": "Status",
+        "targets": "Cele",
+        "title": "Plan zapisu",
+        "warnings": "Ostrzeżenia"
+      },
+      "write_to_files": "Zapisz do plików"
+    },
+    "people": {
+      "action_label": {
+        "detach_image": "Odłącz zdjęcie",
+        "merge_face": "Połącz twarz",
+        "move_face": "Przesuń twarz"
+      },
+      "confirm_image_detach": "Czy na pewno chcesz odłączyć to zdjęcie?",
+      "title": "Ludzie"
+    },
+    "sharing": {
+      "add_share": "Dodaj udział",
+      "copy_link": "Skopiuj link",
+      "delete": "Usuń",
+      "expiration_date": "Data wygaśnięcia",
+      "more": "Więcej",
+      "no_shares_found": "Nie znaleziono udostępnionych",
+      "public_link": "Link publiczny",
+      "share_label": "Etykieta udostępnienia",
+      "share_label_placeholder": "Rodzina, klient, witryna...",
+      "share_label_update_error": "Nie udało się zaktualizować etykiety udostępnienia",
+      "title": "Opcje udostępniania"
+    }
+  },
+  "sidemenu": {
+    "albums": "Albumy",
+    "people": "Ludzie",
+    "photos": "Zdjęcia",
+    "places": "Miejsca",
+    "settings": "Ustawienia"
+  },
+  "timeline_filter": {
+    "date": {
+      "dropdown_all": "Od dziś",
+      "dropdown_year": "{{year}} i wcześniej",
+      "label": "Data"
+    }
+  },
+  "title": {
+    "loading_album": "Ładowanie albumu",
+    "login": "Logowanie",
+    "people": "Ludzie",
+    "settings": "Ustawienia"
+  }
+}

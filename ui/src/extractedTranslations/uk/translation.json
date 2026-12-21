@@ -1,0 +1,698 @@
+{
+  "album_access": {
+    "settings": {
+      "access_root_folder": "Доступ до кореневої папки",
+      "access_via_group": "Доступ через групу «{{group}}»",
+      "admin_notice": "Системні адміністратори мають доступ до всіх альбомів.",
+      "albums_total": "{{total}} альбомів",
+      "collapse_album": "Згорнути {{name}}",
+      "collapse_all": "Згорнути всі",
+      "default_preset": "Набір дозволів для нових галочок",
+      "delete_error": "Не вдалося видалити правило доступу",
+      "description": "Виберіть користувача або групу та позначте альбоми, до яких у них буде доступ.",
+      "expand_album": "Розгорнути {{name}}",
+      "expand_all": "Розгорнути всі",
+      "granted_summary": "{{granted}} з {{total}} альбомів",
+      "inherited_from": "Успадковано від «{{name}}»",
+      "inherited_from_group": "Успадковано від «{{album}}» через групу «{{group}}»",
+      "inherited_from_root": "Успадковано від кореневої папки «{{name}}»",
+      "load_error": "Не вдалося завантажити доступ до альбому",
+      "no_albums": "Немає альбомів",
+      "preset_for_album": "Набір дозволів для {{name}}",
+      "principal_type": "Тип субʼєкта",
+      "save_error": "Не вдалося зберегти правило доступу",
+      "title": "Доступ до альбому"
+    }
+  },
+  "album_acl": {
+    "actions": "Дії",
+    "album_id": "ID альбому",
+    "allow": "Дозволити",
+    "allowed": "Дозволено",
+    "applied_here": "Застосовано до цього альбому",
+    "back_to_gallery": "Назад до галереї",
+    "delete": "Видалити",
+    "delete_error": "Не вдалося видалити правило ACL",
+    "deny": "Заборонити",
+    "edit": "Редагувати",
+    "effective_allowed": "Дозволено",
+    "effective_denied": "Заборонено",
+    "effective_error": "Не вдалося завантажити чинні дозволи",
+    "effective_submit": "Переглянути чинні дозволи",
+    "effective_title": "Чинні дозволи",
+    "explanation": "Пояснення",
+    "group": "Група",
+    "group_badge": "Група",
+    "group_id": "ID групи",
+    "group_required": "Виберіть або введіть групу",
+    "inherited_from": "Успадковано від альбому",
+    "legacy_owner_badge": "Попередній власник",
+    "no_rules": "Немає прямих правил ACL",
+    "open": "Керування доступом до альбому",
+    "permission": "Дозвіл",
+    "permissions": {
+      "download": "Завантаження",
+      "manage": "Керування",
+      "read": "Читання",
+      "share": "Спільний доступ",
+      "write": "Запис"
+    },
+    "preset": "Набір дозволів",
+    "presets": {
+      "custom": "Власний",
+      "editor": "Редактор",
+      "manager": "Керівник",
+      "viewer": "Глядач",
+      "viewer_download": "Глядач + завантаження"
+    },
+    "principal": "Субʼєкт",
+    "principal_kinds": {
+      "group": "Група",
+      "user": "Користувач"
+    },
+    "principal_type": "Тип субʼєкта",
+    "retention_note": "Правила ACL не зберігають доступ до альбому, якщо його кореневий шлях відсутній.",
+    "rule_editor_title": "Додати або редагувати правило",
+    "rules_title": "Прямі правила ACL",
+    "save": "Зберегти правило",
+    "save_error": "Не вдалося зберегти правило ACL",
+    "select_group": "Виберіть групу",
+    "select_user": "Виберіть користувача",
+    "source": "Джерело",
+    "sources": {
+      "anonymous": "Анонім",
+      "default_deny": "Заборона за замовчуванням",
+      "direct": "Пряме правило",
+      "group": "Правило групи",
+      "legacy_owner": "Попередній власник",
+      "system_admin": "Системний адміністратор"
+    },
+    "title": "Доступ до альбому",
+    "user": "Користувач",
+    "user_id": "ID користувача",
+    "user_required": "Виберіть або введіть користувача"
+  },
+  "album_face_recognition": {
+    "load_error": "Не вдалося завантажити налаштування розпізнавання облич",
+    "mode_label": "Розпізнавання облич",
+    "modes": {
+      "disabled": "Вимкнено",
+      "enabled": "Увімкнено",
+      "inherit": "Успадкувати від батьківського альбому"
+    },
+    "status": {
+      "configured_disabled": "Вимкнено в цьому альбомі.",
+      "configured_enabled": "Увімкнено в цьому альбомі.",
+      "default_enabled": "Увімкнено за замовчуванням.",
+      "global_disabled": "Розпізнавання облич вимкнено на цьому сервері.",
+      "inherited_disabled": "Вимкнено в альбомі «{{album}}».",
+      "inherited_enabled": "Увімкнено в альбомі «{{album}}»."
+    },
+    "title": "Розпізнавання облич"
+  },
+  "album_filter": {
+    "only_favorites": "Показати тільки улюблені",
+    "order_direction": {
+      "ascending": "За зростанням",
+      "descending": "За спаданням"
+    },
+    "sort": "Сортування",
+    "sort_by": "Сортувати за",
+    "sort_direction": "Напрям сортування",
+    "sorting_options": {
+      "date_imported": "Дата імпортування",
+      "date_shot": "Дата фотографування",
+      "title": "Назва",
+      "type": "Тип"
+    }
+  },
+  "database_backup": {
+    "settings": {
+      "cancel": "Скасувати",
+      "choose_file": "Вибрати файл резервної копії",
+      "confirm_action": "Відновити й замінити БД",
+      "confirm_body": "Відновлення файлу «{{filename}}» замінить усі таблиці бази даних. Оригінальні медіафайли не зміняться.",
+      "confirm_checkbox": "Розумію, що поточні дані БД буде замінено",
+      "confirm_consequence_data": "Користувачів, паролі, токени, правила доступу та метадані буде замінено вмістом резервної копії.",
+      "confirm_consequence_media": "Оригінальні медіафайли на диску не зміняться.",
+      "confirm_consequence_session": "Після відновлення може знадобитися повторний вхід.",
+      "confirm_title": "Замінити поточну базу даних?",
+      "description": "Експортуйте або відновіть базу даних застосунку. До архіву входять лише таблиці БД; оригінальні медіафайли ніколи не змінюються.",
+      "error_busy": "Інша операція резервного копіювання або відновлення БД уже виконується.",
+      "error_export_failed": "Не вдалося створити резервну копію бази даних. Спробуйте знову.",
+      "error_failed": "Не вдалося відновити базу даних. Поточну базу даних не змінено.",
+      "error_forbidden": "У вас немає прав на виконання цієї операції.",
+      "error_invalid_file": "Вибраний файл не є коректною резервною копією Awesome Memories для цього типу БД.",
+      "error_network": "Не вдалося зв’язатися із сервером. Перевірте підключення й спробуйте знову.",
+      "error_scanner_active": "Зараз виконується сканування бібліотеки. Дочекайтеся завершення й спробуйте знову.",
+      "error_too_large": "Розмір файлу резервної копії перевищує максимально дозволений (4 ГіБ).",
+      "error_unauthorized": "Сесія завершилася. Увійдіть знову й повторіть операцію.",
+      "error_unavailable": "Сервіс тимчасово недоступний під час відновлення бази даних. Спробуйте знову незабаром.",
+      "export_button": "Завантажити резервну копію БД",
+      "export_description": "Завантажте переносний архів усіх таблиць бази даних.",
+      "export_title": "Експорт бази даних",
+      "exporting": "Створення резервної копії…",
+      "file_hint": "Підтримуються лише резервні копії, створені цим застосунком для того самого типу БД.",
+      "file_label": "Файл резервної копії",
+      "no_file_selected": "Файл не вибрано",
+      "reload_button": "Перезавантажити сторінку / увійти знову",
+      "restore_button": "Відновити БД",
+      "restore_description": "Завантажте архів .ambackup, щоб замінити поточну базу даних. Перед відновленням автоматично створюється страхувальна копія.",
+      "restore_success": "Базу даних успішно відновлено.",
+      "restore_title": "Відновлення бази даних",
+      "restoring": "Відновлення бази даних…",
+      "summary_rows": "Відновлено рядків",
+      "summary_safety_backup": "Файл страхувальної копії",
+      "summary_tables": "Відновлено таблиць",
+      "title": "Резервна копія БД",
+      "warning_restore": "Відновлення замінює поточну базу даних повністю й не зачіпає оригінальні медіафайли.",
+      "warning_runtime_refresh_failed": "Базу даних відновлено, але не вдалося оновити налаштування часу виконання. Перезавантажте сторінку або перезапустіть сервер.",
+      "warning_sensitive": "Файли резервних копій містять чутливі дані: користувачів, хеші паролів, токени, правила доступу та метадані. Зберігайте їх у безпечному місці."
+    }
+  },
+  "general": {
+    "action": {
+      "add": "Додати",
+      "cancel": "Відмінити",
+      "remove": "Видалити",
+      "save": "Зберегти"
+    },
+    "back": "Назад",
+    "loading": {
+      "album": "Завантаження альбому",
+      "default": "Завантаження...",
+      "page": "Завантаження сторінки",
+      "paginate": {
+        "albums": "Завантаження наступних альбомів",
+        "faces": "Завантаження ще людей",
+        "media": "Завантаження ще медіафайлів"
+      },
+      "shares": "Завантаження спільних ресурсів..."
+    }
+  },
+  "header": {
+    "search": {
+      "loading": "Завантаження результатів...",
+      "no_results": "Результатів не знайдено",
+      "placeholder": "Пошук",
+      "result_type": {
+        "albums": "Альбоми",
+        "media": "Медіафайли"
+      }
+    }
+  },
+  "login_page": {
+    "field": {
+      "password": "Пароль",
+      "submit": "Увійти",
+      "username": "Імʼя користувача"
+    },
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "Шлях до медіафайлів",
+          "placeholder": "/шлях/до/медіафайлів"
+        },
+        "submit": "Налаштувати Awesome Memories"
+      },
+      "title": "Початкове налаштування"
+    },
+    "welcome": "Ласкаво просимо до Awesome Memories"
+  },
+  "meta": {
+    "description": "Проста та зручна фотогалерея для персональних серверів"
+  },
+  "people_page": {
+    "action_label": {
+      "back": "Назад",
+      "change_label": "Змінити мітку",
+      "detach_images": "Від’єднати обличчя",
+      "hide": "Приховати",
+      "merge_face": "Об'єднати обличчя",
+      "merge_people": "Обʼєднати обличчя",
+      "move_faces": "Перемістити обличчя",
+      "restore": "Відновити"
+    },
+    "face_group": {
+      "hidden_notice": "Цю людину приховано з розділу «Люди» та з розпізнавання облич. Натисніть «Відновити», щоб повернути її.",
+      "hidden_section": "Приховані",
+      "hidden_success": "Людину приховано. Відновити її можна в розділі «Приховані».",
+      "label_placeholder": "Мітка",
+      "unlabeled": "Без мітки",
+      "unlabeled_person": "Людина без мітки",
+      "unlabeled_section": "Без імені"
+    },
+    "modal": {
+      "action": {
+        "merge": "Обʼєднати",
+        "next": "Далі"
+      },
+      "detach_image_faces": {
+        "action": {
+          "detach": "Від’єднати світлини з обличчями",
+          "select_images": "Вибрати світлини для від’єднання"
+        },
+        "description": "Від’єднати обрані світлини цієї групи обличь та перемістити їх до нових груп",
+        "title": "Від’єднати світлини з обличчями"
+      },
+      "merge_face_groups": {
+        "destination_description": "Оберіть групу облич, до якої буде обʼєднано інші групи.",
+        "destination_table": {
+          "title": "Оберіть обличчя призначення"
+        },
+        "sources_description": "Виберіть усі групи облич, які потрібно об'єднати з цільовою групою.",
+        "sources_table": {
+          "title": "Виберіть одне або кілька вихідних облич для об'єднання з:"
+        },
+        "title": "Об’єднати групи обличь"
+      },
+      "move_image_faces": {
+        "description": "Перемістити вибрані світлини цієї групи обличь до іншої групи обличь",
+        "destination_face_group_table": {
+          "move_action": "Перемістити світлини обличь",
+          "title": "Оберіть групу обличь призначення"
+        },
+        "image_select_table": {
+          "next_action": "Далі",
+          "title": "Оберіть світлини для переміщення"
+        },
+        "title": "Перемістити світлини обличь"
+      }
+    },
+    "recognize_unlabeled_faces_button": "Розпізнати обличчя без міток",
+    "recognize_unlabeled_faces_error": "Не вдалося розпізнати непозначені обличчя. Спробуйте ще раз.",
+    "recognize_unlabeled_faces_recognizing": "Розпізнавання...",
+    "recognize_unlabeled_faces_success": "Розпізнано облич: {{count}}",
+    "tableselect_face_group": {
+      "search_faces_placeholder": "Шукати обличчя..."
+    },
+    "tableselect_image_faces": {
+      "search_images_placeholder": "Шукати світлини..."
+    }
+  },
+  "photos_page": {
+    "title": "Хронологія"
+  },
+  "places_page": {
+    "title": "Місця"
+  },
+  "routes": {
+    "page_not_found": "Сторінку не знайдено"
+  },
+  "search_page": {
+    "empty_query": "Введіть пошуковий запит",
+    "title": "Результати пошуку"
+  },
+  "settings": {
+    "account": {
+      "description": "Ваш обліковий запис і поточна сесія.",
+      "role_admin": "Адміністратор",
+      "role_user": "Користувач",
+      "session_note": "Поточна сесія"
+    },
+    "appearance": {
+      "autosave": "Зміни зберігаються автоматично",
+      "description": "Тема та мова інтерфейсу для вашого облікового запису."
+    },
+    "concurrent_workers": {
+      "decrease": "Зменшити кількість паралельних обробників",
+      "description": "Максимальна кількість завдань сканування, які можна запускати одночасно",
+      "increase": "Збільшити кількість паралельних обробників",
+      "title": "Кількість одночасних оброблювачів завдань"
+    },
+    "groups": {
+      "actions": "Дії",
+      "add_member": "Додати учасника",
+      "add_member_error": "Не вдалося додати учасника",
+      "confirm_delete_description": "Це також видаляє учасників групи та правила альбомів.",
+      "confirm_delete_title": "Видалити групу",
+      "create": "Створити групу",
+      "create_error": "Не вдалося створити групу",
+      "delete": "Видалити",
+      "delete_error": "Не вдалося видалити групу",
+      "description": "Обʼєднуйте користувачів у групи та призначайте групам доступ до альбомів.",
+      "description_field": "Опис",
+      "edit": "Редагувати",
+      "load_error": "Не вдалося завантажити групи",
+      "member_select": "Виберіть користувача",
+      "members": "Учасники",
+      "members_count_few": "{{count}} учасники",
+      "members_count_many": "{{count}} учасників",
+      "members_count_one": "{{count}} учасник",
+      "members_count_other": "{{count}} учасника",
+      "name": "Назва",
+      "name_required": "Введіть назву групи",
+      "new_group": "Нова група",
+      "no_available_users": "Немає користувачів для додавання",
+      "no_groups": "Немає груп",
+      "no_members": "Немає учасників",
+      "remove_member": "Прибрати",
+      "remove_member_error": "Не вдалося прибрати учасника",
+      "save": "Зберегти",
+      "select_member": "Виберіть користувача",
+      "title": "Групи",
+      "update_error": "Не вдалося оновити групу"
+    },
+    "logout": "Завершити сесію користувача",
+    "page": {
+      "subtitle_admin": "Вигляд, сканування бібліотеки, користувачі, групи та доступ до альбомів.",
+      "subtitle_user": "Вигляд і налаштування вашого облікового запису."
+    },
+    "periodic_scanner": {
+      "checkbox_label": "Увімкнути періодичне сканування",
+      "description": "Автоматично сканувати нові медіа всіх користувачів за розкладом",
+      "field": {
+        "description": "Як часто сканер повинен виконувати автоматичне сканування для всіх користувачів",
+        "label": "Періодичний інтервал сканування"
+      },
+      "interval_unit": {
+        "days": "Дні",
+        "hour": "Години",
+        "minutes": "Хвилини",
+        "months": "Місяці",
+        "seconds": "Секунди"
+      },
+      "title": "Періодичне сканування"
+    },
+    "scanner": {
+      "description": "Сканує всіх користувачів на наявність нових або оновлених медіафайлів",
+      "scan_all_users": "Сканувати всіх користувачів",
+      "status_albums_progress_title": "Прогрес альбомів",
+      "status_checking_files_title": "Перевірка файлів",
+      "status_complete_meta": "Усі альбоми з черги оброблено",
+      "status_complete_title": "Сканування завершено",
+      "status_counting_title": "Підрахунок кількості медіафайлів",
+      "status_file_meta": "Альбом {{album}} з {{albumTotal}} · {{inProgress}} у роботі · {{waiting}} у черзі",
+      "status_file_progress": "{{completed}} з {{total}} файлів",
+      "status_file_progress_label": "Прогрес файлів",
+      "status_load_error": "Не вдалося завантажити стан сканера",
+      "status_meta": "{{inProgress}} у роботі · {{waiting}} у черзі",
+      "status_processing_files_title": "Обробка файлів",
+      "status_progress": "{{completed}} з {{total}} альбомів",
+      "status_progress_label": "Прогрес сканування",
+      "status_scanning_button": "Сканування…",
+      "status_scanning_title": "Триває сканування",
+      "title": "Сканер",
+      "title_panel": "Сканер бібліотеки"
+    },
+    "sections": {
+      "about": "Про застосунок",
+      "account": "Обліковий запис",
+      "album_access": "Доступ до альбомів",
+      "appearance": "Вигляд",
+      "database_backup": "Резервна копія БД",
+      "group_admin": "Адміністрування",
+      "group_personal": "Особисті",
+      "group_system": "Система",
+      "groups": "Групи",
+      "scanner": "Сканер бібліотеки",
+      "stats": "Статистика бібліотеки",
+      "title": "Розділи налаштувань",
+      "users": "Користувачі"
+    },
+    "stats": {
+      "albums": "Альбоми",
+      "albums_sub": "включно з вкладеними",
+      "catalog_estimate": "Приблизна кількість медіафайлів у каталозі - {{files}}",
+      "description": "Підсумок медіабібліотеки, альбомів і облікових записів.",
+      "load_error": "Не вдалося завантажити статистику",
+      "loading": "Завантаження",
+      "photos": "Фотографії",
+      "photos_sub": "у бібліотеці",
+      "users": "Користувачі",
+      "users_sub": "облікові записи",
+      "videos": "Відео",
+      "videos_sub": "у бібліотеці"
+    },
+    "user_preferences": {
+      "change_language": {
+        "description": "Змінити мову сайту для цього користувача",
+        "label": "Мова сайту"
+      },
+      "language_selector": {
+        "placeholder": "Обрати мову"
+      },
+      "theme": {
+        "auto": {
+          "label": "Така-ж, як в системі"
+        },
+        "dark": {
+          "label": "Темна"
+        },
+        "description": "Змінити зовнішній вигляд сайту",
+        "light": {
+          "label": "Світла"
+        },
+        "title": "Налаштування теми"
+      },
+      "title": "Налаштування користувача"
+    },
+    "users": {
+      "add_user": {
+        "submit": "Додати користувача"
+      },
+      "confirm_delete_user": {
+        "action": "Видалити {{user}}",
+        "description": "<0>Ви впевнені, що бажаєте видалити <1></1>?</0><p>Цю дію не можна буде скасувати</p>",
+        "title": "Видалити користувача"
+      },
+      "description": "Облікові записи, кореневі папки та права адміністратора.",
+      "load_error": "Не вдалося завантажити користувачів",
+      "password_reset": {
+        "description": "Зміна пароля для <1>{{username}}</1>",
+        "form": {
+          "label": "Новий пароль",
+          "placeholder": "пароль",
+          "submit": "Змінити пароль"
+        },
+        "title": "Зміна пароля"
+      },
+      "table": {
+        "column_names": {
+          "action": "Дія",
+          "capabilities": "Можливості",
+          "photo_path": "Шлях до медіафайлів",
+          "username": "Імʼя користувача"
+        },
+        "new_user": "Новий користувач",
+        "row": {
+          "action": {
+            "change_password": "Змінити пароль",
+            "delete": "Видалити",
+            "edit": "Редагувати",
+            "scan": "Сканувати"
+          },
+          "no_paths": "Немає шляхів до фотографій"
+        }
+      },
+      "title": "Користувачі"
+    },
+    "version_info": {
+      "build_date_title": "Дата збірки",
+      "description": "Версія, дата збірки та GitHub-репозиторій запущеного застосунку.",
+      "github_title": "GitHub",
+      "title": "Версія Awesome Memories",
+      "version_title": "Версія релізу"
+    }
+  },
+  "share_page": {
+    "media": {
+      "title": "Спільні медіатеки"
+    },
+    "protected_share": {
+      "description": "Ця спільна медіатека захищена паролем.",
+      "password_required_error": "Пароль потрібен",
+      "title": "Захищена медіатека"
+    },
+    "share_not_found": "Спільну медіатеку не знайдено",
+    "share_not_found_description": "Можливо, спільний доступ закінчився або його було видалено.",
+    "wrong_password": "Неправильний пароль, спробуйте ще раз."
+  },
+  "sidebar": {
+    "album": {
+      "album_cover": "Обкладинка альбому",
+      "download": {
+        "high-resolutions": {
+          "description": "JPEG-файли високої роздільної здатності RAW-зображень",
+          "title": "Висока роздільна здатність"
+        },
+        "originals": {
+          "description": "Оригінальні світлини та відео",
+          "title": "Оригінали"
+        },
+        "thumbnails": {
+          "description": "Зображення з низькою роздільною здатністю, без відео",
+          "title": "Мініатюри"
+        },
+        "web-videos": {
+          "description": "Відео, оптимізовані для Інтернету",
+          "title": "Конвертовані відео"
+        }
+      },
+      "reset_cover": "Скинути обкладинку",
+      "set_cover": "Встановити як обкладинку альбому",
+      "title_placeholder": "Назва альбому"
+    },
+    "download": {
+      "filesize": {
+        "byte_few": "{{count}} байти",
+        "byte_many": "{{count}} байтів",
+        "byte_one": "{{count}} Байт",
+        "byte_other": "{{count}} Байтів",
+        "giga_byte_few": "{{count}} ГБ",
+        "giga_byte_many": "{{count}} ГБ",
+        "giga_byte_one": "{{count}} ГБ",
+        "giga_byte_other": "{{count}} ГБ",
+        "kilo_byte_few": "{{count}} КБ",
+        "kilo_byte_many": "{{count}} КБ",
+        "kilo_byte_one": "{{count}} КБ",
+        "kilo_byte_other": "{{count}} КБ",
+        "mega_byte_few": "{{count}} МБ",
+        "mega_byte_many": "{{count}} МБ",
+        "mega_byte_one": "{{count}} МБ",
+        "mega_byte_other": "{{count}} МБ",
+        "tera_byte_few": "{{count}} ТБ",
+        "tera_byte_many": "{{count}} ТБ",
+        "tera_byte_one": "{{count}} ТБ",
+        "tera_byte_other": "{{count}} ТБ"
+      },
+      "table_columns": {
+        "dimensions": "Габарити",
+        "file_size": "Розмір",
+        "file_type": "Тип",
+        "name": "Імʼя"
+      },
+      "title": "Завантажити"
+    },
+    "location": {
+      "title": "Місцезнаходження"
+    },
+    "media": {
+      "album_path": "Шлях до альбому",
+      "details": "Деталі",
+      "exif": {
+        "description": "Опис",
+        "exposure_program": {
+          "action_program": "Програма дії",
+          "aperture_priority": "Пріоритет діафрагми",
+          "bulb": "Лампочка",
+          "creative_program": "Творча програма",
+          "landscape_mode": "Альбомний режим",
+          "manual": "Ручний",
+          "normal_program": "Нормальна програма",
+          "not_defined": "Не визначений",
+          "portrait_mode": "Портретний режим",
+          "shutter_priority": "Пріоритет витримки"
+        },
+        "flash": {
+          "auto": "Автоматичний",
+          "did_not_fire": "Не стріляв",
+          "fired": "Стріляв",
+          "no_flash": "Без спалаху",
+          "no_flash_function": "Немає функції спалаху",
+          "off": "Вимкнено",
+          "on": "Увімкнено",
+          "red_eye_reduction": "Зменшення ефекту червоних очей",
+          "return_detected": "Повернення виявлено",
+          "return_not_detected": "Повернення не виявлено"
+        },
+        "name": {
+          "aperture": "Діафрагма",
+          "camera": "Камера",
+          "coordinates": "Координати",
+          "date_shot": "Дата зйомки",
+          "exposure": "Експозиція",
+          "exposure_program": "Експозиційна програма",
+          "flash": "Спалах",
+          "focal_length": "Фокусна відстань",
+          "iso": "ISO",
+          "lens": "Об'єктив",
+          "maker": "Виробник"
+        }
+      }
+    },
+    "metadata": {
+      "add_tag": "Додати тег",
+      "conflicts": "Конфлікти метаданих",
+      "default": "За замовчуванням",
+      "delete": "Видалити",
+      "delete_description": "Видалити опис",
+      "description": "Опис",
+      "description_lang": "Мова",
+      "description_language": "Мова опису",
+      "description_text": "Текст опису",
+      "edit": "Редагувати",
+      "edit_description": "Редагувати опис",
+      "fallback_used": "Використано резервну мову",
+      "loading": "Завантаження метаданих...",
+      "new_tag": "Новий тег",
+      "no_tags": "Немає тегів",
+      "preferred_language": "Бажана мова",
+      "remove_tag": "Видалити тег",
+      "revision_conflict": "Метадані змінено в іншому місці. Перезавантажте та спробуйте ще раз.",
+      "save_description": "Зберегти опис",
+      "selected_language": "Вибрана мова",
+      "set_default": "Зробити типовим",
+      "set_default_description": "Зробити типовим",
+      "tags": "Теги",
+      "title": "Метадані",
+      "update_description": "Оновити опис",
+      "write_back": {
+        "blockers": "Блокери",
+        "cancel": "Скасувати",
+        "changes": "Зміни",
+        "completed": "Запис виконано",
+        "confirm_external": "Перезаписати зовнішні зміни",
+        "execute": "Виконати запис",
+        "manifest": "Маніфест",
+        "status": "Статус",
+        "targets": "Цілі",
+        "title": "План запису",
+        "warnings": "Попередження"
+      },
+      "write_to_files": "Записати у файли"
+    },
+    "people": {
+      "action_label": {
+        "detach_image": "Від’єднати зображення",
+        "merge_face": "Об'єднати обличчя",
+        "move_face": "Перемістити обличчя"
+      },
+      "confirm_image_detach": "Ви впевнені, що бажаєте від’єднати це зображення?",
+      "title": "Люди"
+    },
+    "sharing": {
+      "add_share": "Додати спільний доступ",
+      "copy_link": "Копіювати посилання",
+      "delete": "Видалити",
+      "expiration_date": "Термін дії",
+      "more": "Більше",
+      "no_shares_found": "Спільних доступів не знайдено",
+      "public_link": "Публічне посилання",
+      "share_label": "Мітка спільного доступу",
+      "share_label_placeholder": "Сім’я, клієнт, вебсайт...",
+      "share_label_update_error": "Не вдалося оновити мітку спільного доступу",
+      "title": "Параметри спільного доступу"
+    }
+  },
+  "sidemenu": {
+    "albums": "Альбоми",
+    "people": "Люди",
+    "photos": "Хронологія",
+    "places": "Місця",
+    "settings": "Налаштування"
+  },
+  "timeline_filter": {
+    "date": {
+      "dropdown_all": "Від сьогодні",
+      "dropdown_year": "{{year}} та раніше",
+      "label": "Дата"
+    }
+  },
+  "title": {
+    "loading_album": "Завантаження альбому",
+    "login": "Логін",
+    "people": "Люди",
+    "settings": "Налаштування"
+  }
+}

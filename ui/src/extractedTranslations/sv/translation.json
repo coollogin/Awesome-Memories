@@ -1,0 +1,686 @@
+{
+  "album_access": {
+    "settings": {
+      "access_root_folder": "Åtkomst till rotmapp",
+      "access_via_group": "Åtkomst via gruppen \"{{group}}\"",
+      "admin_notice": "Systemadministratörer har åtkomst till alla album.",
+      "albums_total": "{{total}} album",
+      "collapse_album": "Fäll ihop {{name}}",
+      "collapse_all": "Fäll ihop alla",
+      "default_preset": "Förinställning för nya kryssrutor",
+      "delete_error": "Det gick inte att ta bort åtkomstregeln",
+      "description": "Välj en användare eller grupp och markera de album som de ska ha åtkomst till.",
+      "expand_album": "Fäll ut {{name}}",
+      "expand_all": "Fäll ut alla",
+      "granted_summary": "{{granted}} av {{total}} album",
+      "inherited_from": "Ärvt från \"{{name}}\"",
+      "inherited_from_group": "Ärvt från \"{{album}}\" via gruppen \"{{group}}\"",
+      "inherited_from_root": "Ärvt från rotmappen \"{{name}}\"",
+      "load_error": "Det gick inte att läsa in albumåtkomst",
+      "no_albums": "Inga album",
+      "preset_for_album": "Förinställning för {{name}}",
+      "principal_type": "Subjektstyp",
+      "save_error": "Det gick inte att spara åtkomstregeln",
+      "title": "Albumåtkomst"
+    }
+  },
+  "album_acl": {
+    "actions": "Åtgärder",
+    "album_id": "Album-ID",
+    "allow": "Tillåt",
+    "allowed": "Tillåtet",
+    "applied_here": "Tillämpat på detta album",
+    "back_to_gallery": "Tillbaka till galleriet",
+    "delete": "Ta bort",
+    "delete_error": "Det gick inte att ta bort ACL-regeln",
+    "deny": "Neka",
+    "edit": "Redigera",
+    "effective_allowed": "Tillåtet",
+    "effective_denied": "Nekat",
+    "effective_error": "Det gick inte att läsa in gällande behörigheter",
+    "effective_submit": "Visa gällande behörigheter",
+    "effective_title": "Gällande behörigheter",
+    "explanation": "Förklaring",
+    "group": "Grupp",
+    "group_badge": "Grupp",
+    "group_id": "Grupp-ID",
+    "group_required": "Välj eller ange en grupp",
+    "inherited_from": "Ärvt från album",
+    "legacy_owner_badge": "Tidigare ägare",
+    "no_rules": "Inga direkta ACL-regler",
+    "open": "Hantera albumåtkomst",
+    "permission": "Behörighet",
+    "permissions": {
+      "download": "Ladda ner",
+      "manage": "Hantera",
+      "read": "Läs",
+      "share": "Dela",
+      "write": "Skriv"
+    },
+    "preset": "Behörighetsförinställning",
+    "presets": {
+      "custom": "Anpassad",
+      "editor": "Redigerare",
+      "manager": "Hanterare",
+      "viewer": "Visare",
+      "viewer_download": "Visare + nedladdning"
+    },
+    "principal": "Subjekt",
+    "principal_kinds": {
+      "group": "Grupp",
+      "user": "Användare"
+    },
+    "principal_type": "Subjektstyp",
+    "retention_note": "ACL-regler håller inte ett album tillgängligt om dess rotväg saknas.",
+    "rule_editor_title": "Lägg till eller redigera regel",
+    "rules_title": "Direkta ACL-regler",
+    "save": "Spara regel",
+    "save_error": "Det gick inte att spara ACL-regeln",
+    "select_group": "Välj grupp",
+    "select_user": "Välj användare",
+    "source": "Källa",
+    "sources": {
+      "anonymous": "Anonym",
+      "default_deny": "Neka som standard",
+      "direct": "Direkt regel",
+      "group": "Gruppregel",
+      "legacy_owner": "Tidigare ägare",
+      "system_admin": "Systemadministratör"
+    },
+    "title": "Albumåtkomst",
+    "user": "Användare",
+    "user_id": "Användar-ID",
+    "user_required": "Välj eller ange en användare"
+  },
+  "album_face_recognition": {
+    "load_error": "Kunde inte läsa in inställningarna för ansiktsigenkänning",
+    "mode_label": "Ansiktsigenkänning",
+    "modes": {
+      "disabled": "Inaktiverad",
+      "enabled": "Aktiverad",
+      "inherit": "Ärv från överordnat album"
+    },
+    "status": {
+      "configured_disabled": "Inaktiverad i det här albumet.",
+      "configured_enabled": "Aktiverad i det här albumet.",
+      "default_enabled": "Aktiverad som standard.",
+      "global_disabled": "Ansiktsigenkänning är inaktiverad på den här servern.",
+      "inherited_disabled": "Inaktiverad av \"{{album}}\".",
+      "inherited_enabled": "Aktiverad av \"{{album}}\"."
+    },
+    "title": "Ansiktsigenkänning"
+  },
+  "album_filter": {
+    "only_favorites": "Visa endast favoriter",
+    "order_direction": {
+      "ascending": "Stigande",
+      "descending": "Fallande"
+    },
+    "sort": "Sortering",
+    "sort_by": "Sortera efter",
+    "sort_direction": "Sorteringsriktning",
+    "sorting_options": {
+      "date_imported": "Datum för import",
+      "date_shot": "Datum",
+      "title": "Titel",
+      "type": "Typ"
+    }
+  },
+  "database_backup": {
+    "settings": {
+      "cancel": "Avbryt",
+      "choose_file": "Välj säkerhetskopiefil",
+      "confirm_action": "Återställ och ersätt databas",
+      "confirm_body": "Återställning av ”{{filename}}” ersätter alla databastabeller. Originalmediefilerna ändras inte.",
+      "confirm_checkbox": "Jag förstår att den aktuella databasen kommer att ersättas",
+      "confirm_consequence_data": "Användare, lösenord, token, åtkomstregler och metadata ersätts med säkerhetskopians innehåll.",
+      "confirm_consequence_media": "Originalmediefilerna på disken ändras inte.",
+      "confirm_consequence_session": "Du kan behöva logga in igen efter återställningen.",
+      "confirm_title": "Ersätta den aktuella databasen?",
+      "description": "Exportera eller återställ programmets databas. Endast databastabeller ingår; originalmediefilerna ändras aldrig.",
+      "error_busy": "En annan databassäkerhetskopiering eller återställning pågår redan.",
+      "error_export_failed": "Det gick inte att skapa databasens säkerhetskopia. Försök igen.",
+      "error_failed": "Det gick inte att återställa databasen. Den aktuella databasen ändrades inte.",
+      "error_forbidden": "Du har inte behörighet att utföra den här åtgärden.",
+      "error_invalid_file": "Den valda filen är inte en giltig Awesome Memories-databassäkerhetskopia för den här databastypen.",
+      "error_network": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.",
+      "error_scanner_active": "Biblioteksskannern körs just nu. Vänta tills skanningen är klar och försök igen.",
+      "error_too_large": "Säkerhetskopiefilen överskrider den maximalt tillåtna storleken (4 GiB).",
+      "error_unauthorized": "Din session har gått ut. Logga in igen och försök på nytt.",
+      "error_unavailable": "Tjänsten är tillfälligt otillgänglig under återställningen av databasen. Försök igen om en stund.",
+      "export_button": "Ladda ner säkerhetskopia av databas",
+      "export_description": "Ladda ner ett flyttbart arkiv med alla databastabeller.",
+      "export_title": "Exportera databas",
+      "exporting": "Skapar säkerhetskopia…",
+      "file_hint": "Endast säkerhetskopior som skapats av den här applikationen för samma databastyp stöds.",
+      "file_label": "Säkerhetskopiefil",
+      "no_file_selected": "Ingen fil vald",
+      "reload_button": "Ladda om sidan / logga in igen",
+      "restore_button": "Återställ databas",
+      "restore_description": "Ladda upp ett .ambackup-arkiv för att ersätta den aktuella databasen. En säkerhetskopia skapas automatiskt innan återställningen.",
+      "restore_success": "Databasen har återställts.",
+      "restore_title": "Återställ databas",
+      "restoring": "Återställer databas…",
+      "summary_rows": "Återställda rader",
+      "summary_safety_backup": "Säkerhetskopiefil",
+      "summary_tables": "Återställda tabeller",
+      "title": "Säkerhetskopia av databas",
+      "warning_restore": "Återställning ersätter hela den aktuella databasen och rör inte originalmediefilerna.",
+      "warning_runtime_refresh_failed": "Databasen återställdes, men körtidsinställningarna kunde inte uppdateras. Ladda om sidan eller starta om servern.",
+      "warning_sensitive": "Säkerhetskopior innehåller känsliga uppgifter, bland annat användare, lösenordshashar, token, åtkomstregler och metadata. Förvara dem säkert."
+    }
+  },
+  "general": {
+    "action": {
+      "add": "Lägg till",
+      "cancel": "Avbryt",
+      "remove": "Ta bort",
+      "save": "Spara"
+    },
+    "back": "Tillbaka",
+    "loading": {
+      "album": "Laddar album",
+      "default": "Laddar...",
+      "page": "Laddar sida",
+      "paginate": {
+        "albums": "Laddar fler album",
+        "faces": "Laddar fler personer",
+        "media": "Laddar fler media"
+      },
+      "shares": "Loading delningar..."
+    }
+  },
+  "header": {
+    "search": {
+      "loading": "Laddar resultat...",
+      "no_results": "Inga resultat hittades",
+      "placeholder": "Sök",
+      "result_type": {
+        "albums": "Album",
+        "media": "Media"
+      }
+    }
+  },
+  "login_page": {
+    "field": {
+      "password": "Lösenord",
+      "submit": "Logga in",
+      "username": "Användarnamn"
+    },
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "Sökväg till bild",
+          "placeholder": "/sökväg/till/bilder"
+        },
+        "submit": "Uppstart Awesome Memories"
+      },
+      "title": "Första Uppstart"
+    },
+    "welcome": "Välkommen till Awesome Memories"
+  },
+  "meta": {
+    "description": "Enkelt och Användarvänligt fotogalleri för personliga servrar"
+  },
+  "people_page": {
+    "action_label": {
+      "back": "Tillbaka",
+      "change_label": "Byt märkning",
+      "detach_images": "Skilj ansikte",
+      "hide": "Dölj",
+      "merge_face": "Slå ihop ansikte",
+      "merge_people": "Slå ihop ansikten",
+      "move_faces": "Flytta ansikten",
+      "restore": "Återställ"
+    },
+    "face_group": {
+      "hidden_notice": "Denna person är dold från Personer och ansiktsigenkänning. Använd Återställ för att visa personen igen.",
+      "hidden_section": "Dolda",
+      "hidden_success": "Personen är dold. Du kan återställa personen i avsnittet Dolda.",
+      "label_placeholder": "Märkning",
+      "unlabeled": "Omärkt",
+      "unlabeled_person": "Omärkt person",
+      "unlabeled_section": "Namnlösa"
+    },
+    "modal": {
+      "action": {
+        "merge": "Slå ihop",
+        "next": "Nästa"
+      },
+      "detach_image_faces": {
+        "action": {
+          "detach": "Separera ansikten från bilder",
+          "select_images": "Välj bilder att separera"
+        },
+        "description": "Separera valda bilder från denna ansiktsgrupp och flytta dem till nya ansiktsgrupper",
+        "title": "Separera ansiktsbilder"
+      },
+      "merge_face_groups": {
+        "destination_description": "Välj målansiktsgruppen som andra ansikten ska slås samman med.",
+        "destination_table": {
+          "title": "Välj målansiktet"
+        },
+        "sources_description": "Välj en eller flera ansiktsgrupper att slå samman med målgruppen",
+        "sources_table": {
+          "title": "Välj minst ett ansikte att slå ihop med:"
+        },
+        "title": "Slå Ihop Ansiktsgrupper"
+      },
+      "move_image_faces": {
+        "description": "Flytta valda bilder från denna ansiktsgrupp till en annan ansiktsgrupp",
+        "destination_face_group_table": {
+          "move_action": "Flytta ansikten i bilder",
+          "title": "Välj målansiktsgrupp"
+        },
+        "image_select_table": {
+          "next_action": "Nästa",
+          "title": "Välj bilder att flytta"
+        },
+        "title": "Flytta ansiktsbilder"
+      }
+    },
+    "recognize_unlabeled_faces_button": "Identifiera omärkta ansikten",
+    "recognize_unlabeled_faces_error": "Det gick inte att identifiera omärkta ansikten. Försök igen.",
+    "recognize_unlabeled_faces_recognizing": "Identifierar...",
+    "recognize_unlabeled_faces_success": "Identifierade ansikten: {{count}}",
+    "tableselect_face_group": {
+      "search_faces_placeholder": "Sök ansikten..."
+    },
+    "tableselect_image_faces": {
+      "search_images_placeholder": "Sök bilder..."
+    }
+  },
+  "photos_page": {
+    "title": "Bilder"
+  },
+  "places_page": {
+    "title": "Platser"
+  },
+  "routes": {
+    "page_not_found": "Sidan hittades inte"
+  },
+  "search_page": {
+    "empty_query": "Ange en sökfråga",
+    "title": "Sökresultat"
+  },
+  "settings": {
+    "account": {
+      "description": "Ditt konto och aktuell session.",
+      "role_admin": "Administratör",
+      "role_user": "Användare",
+      "session_note": "Aktuell session"
+    },
+    "appearance": {
+      "autosave": "Ändringar sparas automatiskt",
+      "description": "Tema och gränssnittsspråk för ditt konto."
+    },
+    "concurrent_workers": {
+      "decrease": "Minska antalet parallella arbetare",
+      "description": "Max antal skannerjobb som får köras sammtidigt",
+      "increase": "Öka antalet parallella arbetare",
+      "title": "Samtidiga skannerarbetare"
+    },
+    "groups": {
+      "actions": "Åtgärder",
+      "add_member": "Lägg till medlem",
+      "add_member_error": "Det gick inte att lägga till medlemmen",
+      "confirm_delete_description": "Detta tar även bort dess medlemmar och albumregler.",
+      "confirm_delete_title": "Ta bort grupp",
+      "create": "Skapa grupp",
+      "create_error": "Det gick inte att skapa gruppen",
+      "delete": "Ta bort",
+      "delete_error": "Det gick inte att ta bort gruppen",
+      "description": "Ordna användare i grupper och tilldela albumåtkomst till grupper.",
+      "description_field": "Beskrivning",
+      "edit": "Redigera",
+      "load_error": "Det gick inte att läsa in grupper",
+      "member_select": "Välj användare",
+      "members": "Medlemmar",
+      "members_count_one": "{{count}} medlem",
+      "members_count_other": "{{count}} medlemmar",
+      "name": "Namn",
+      "name_required": "Ange ett gruppnamn",
+      "new_group": "Ny grupp",
+      "no_available_users": "Inga användare att lägga till",
+      "no_groups": "Inga grupper",
+      "no_members": "Inga medlemmar",
+      "remove_member": "Ta bort",
+      "remove_member_error": "Det gick inte att ta bort medlemmen",
+      "save": "Spara",
+      "select_member": "Välj användare",
+      "title": "Grupper",
+      "update_error": "Det gick inte att uppdatera gruppen"
+    },
+    "logout": "Logga ut",
+    "page": {
+      "subtitle_admin": "Utseende, biblioteksskanning, användare, grupper och albumåtkomst.",
+      "subtitle_user": "Utseende och inställningar för ditt konto."
+    },
+    "periodic_scanner": {
+      "checkbox_label": "Aktivera periodisk skanner",
+      "description": "Skanna automatiskt alla användare efter nya media enligt schema",
+      "field": {
+        "description": "Hur ofta ska skannern utföra automatiska skanningar av alla användare",
+        "label": "Periodiskt skanningsintervall"
+      },
+      "interval_unit": {
+        "days": "Dagar",
+        "hour": "Timmar",
+        "minutes": "Minuter",
+        "months": "Månader",
+        "seconds": "Sekunder"
+      },
+      "title": "Periodisk skanner"
+    },
+    "scanner": {
+      "description": "Ska skanna alla användare efter nya eller uppdaterade media ",
+      "scan_all_users": "Skanna alla användare",
+      "status_albums_progress_title": "Albumförlopp",
+      "status_checking_files_title": "Kontrollerar filer",
+      "status_complete_meta": "Alla album i kön har bearbetats",
+      "status_complete_title": "Skanning klar",
+      "status_counting_title": "Räknar mediefiler",
+      "status_file_meta": "Album {{album}} av {{albumTotal}} · {{inProgress}} pågår · {{waiting}} i kö",
+      "status_file_progress": "{{completed}} av {{total}} filer",
+      "status_file_progress_label": "Filförlopp",
+      "status_load_error": "Kunde inte läsa in skannerstatus",
+      "status_meta": "{{inProgress}} pågår · {{waiting}} i kö",
+      "status_processing_files_title": "Bearbetar filer",
+      "status_progress": "{{completed}} av {{total}} album",
+      "status_progress_label": "Skanningsförlopp",
+      "status_scanning_button": "Skannar…",
+      "status_scanning_title": "Skanning pågår",
+      "title": "Skanner",
+      "title_panel": "Biblioteksskanner"
+    },
+    "sections": {
+      "about": "Om",
+      "account": "Konto",
+      "album_access": "Albumåtkomst",
+      "appearance": "Utseende",
+      "database_backup": "Säkerhetskopia av databas",
+      "group_admin": "Administration",
+      "group_personal": "Personligt",
+      "group_system": "System",
+      "groups": "Grupper",
+      "scanner": "Biblioteksskanner",
+      "stats": "Biblioteksstatistik",
+      "title": "Inställningsavsnitt",
+      "users": "Användare"
+    },
+    "stats": {
+      "albums": "Album",
+      "albums_sub": "inklusive nästlade",
+      "catalog_estimate": "Ungefärligt antal mediefiler i katalogen - {{files}}",
+      "description": "Sammanfattning av mediebiblioteket, album och användarkonton.",
+      "load_error": "Kunde inte läsa in statistik",
+      "loading": "Läser in",
+      "photos": "Foton",
+      "photos_sub": "i biblioteket",
+      "users": "Användare",
+      "users_sub": "konton",
+      "videos": "Videor",
+      "videos_sub": "i biblioteket"
+    },
+    "user_preferences": {
+      "change_language": {
+        "description": "Andrä språk specifikt för den här användaren",
+        "label": "Språk"
+      },
+      "language_selector": {
+        "placeholder": "Välj språk"
+      },
+      "theme": {
+        "auto": {
+          "label": "Samma som systemet"
+        },
+        "dark": {
+          "label": "Mörkt"
+        },
+        "description": "Ändra webbplatsens utseende",
+        "light": {
+          "label": "Ljust"
+        },
+        "title": "Temainställningar"
+      },
+      "title": "Användarinställningar"
+    },
+    "users": {
+      "add_user": {
+        "submit": "Lägg till användare"
+      },
+      "confirm_delete_user": {
+        "action": "Radera {{user}}",
+        "description": "<0>Är du säker att du vill radera <1></1>?</0><p>Denna åtgärd kan inte ångras</p>",
+        "title": "Radera användare"
+      },
+      "description": "Användarkonton, rotmappar och administratörsbehörigheter.",
+      "load_error": "Kunde inte läsa in användare",
+      "password_reset": {
+        "description": "Ändra lösenord för <1>{{username}}</1>",
+        "form": {
+          "label": "Nytt lösenord",
+          "placeholder": "lösenord",
+          "submit": "Byta lösenord"
+        },
+        "title": "Byta lösenord"
+      },
+      "table": {
+        "column_names": {
+          "action": "Åtgärd",
+          "capabilities": "Behörigheter",
+          "photo_path": "Sökväg till bild",
+          "username": "Användarnamn"
+        },
+        "new_user": "Ny användare",
+        "row": {
+          "action": {
+            "change_password": "Byta lösenord",
+            "delete": "Radera",
+            "edit": "Redigera",
+            "scan": "Skanna"
+          },
+          "no_paths": "Inga fotosökvägar"
+        }
+      },
+      "title": "Användare"
+    },
+    "version_info": {
+      "build_date_title": "Byggdatum",
+      "description": "Version, byggdatum och GitHub-repositorium för den körande applikationen.",
+      "github_title": "GitHub",
+      "title": "Awesome Memories-version",
+      "version_title": "Utgivningsversion"
+    }
+  },
+  "share_page": {
+    "media": {
+      "title": "Delad media"
+    },
+    "protected_share": {
+      "description": "Denna delning är skyddad med ett lösenord.",
+      "password_required_error": "Lösenord krävs",
+      "title": "Skyddad delning"
+    },
+    "share_not_found": "Delning hittades inte",
+    "share_not_found_description": "Delningen har kanske gått ut eller tagits bort.",
+    "wrong_password": "Fel lösenord, försök igen."
+  },
+  "sidebar": {
+    "album": {
+      "album_cover": "Albumomslag",
+      "download": {
+        "high-resolutions": {
+          "description": "Högupplösta JPEG-filer från RAW-bilder",
+          "title": "Hög upplösning"
+        },
+        "originals": {
+          "description": "Originalbilderna och -videorna",
+          "title": "Original"
+        },
+        "thumbnails": {
+          "description": "Bilder med låg upplösning, inga videor",
+          "title": "Miniatyrbilder"
+        },
+        "web-videos": {
+          "description": "Videor optimerade för webben",
+          "title": "Konverterade videor"
+        }
+      },
+      "reset_cover": "Återställ omslagsfoto",
+      "set_cover": "Använd som albumomslag",
+      "title_placeholder": "Albumtitel"
+    },
+    "download": {
+      "filesize": {
+        "byte_one": "{{count}} byte",
+        "byte_other": "{{count}} byte",
+        "giga_byte_one": "{{count}} GB",
+        "giga_byte_other": "{{count}} GB",
+        "kilo_byte_one": "{{count}} KB",
+        "kilo_byte_other": "{{count}} KB",
+        "mega_byte_one": "{{count}} MB",
+        "mega_byte_other": "{{count}} MB",
+        "tera_byte_one": "{{count}} TB",
+        "tera_byte_other": "{{count}} TB"
+      },
+      "table_columns": {
+        "dimensions": "Mått",
+        "file_size": "Storlek",
+        "file_type": "Typ",
+        "name": "Namn"
+      },
+      "title": "Ladda ner"
+    },
+    "location": {
+      "title": "Plats"
+    },
+    "media": {
+      "album_path": "Albumsökväg",
+      "details": "Detaljer",
+      "exif": {
+        "description": "Beskrivning",
+        "exposure_program": {
+          "action_program": "Actionprogram",
+          "aperture_priority": "Bländarprioritet",
+          "bulb": "Bulb",
+          "creative_program": "Kreativ program",
+          "landscape_mode": "Landskapsläge",
+          "manual": "Manuell",
+          "normal_program": "Normal program",
+          "not_defined": "Odefinierad",
+          "portrait_mode": "Porträttläge",
+          "shutter_priority": "Slutarprioritet"
+        },
+        "flash": {
+          "auto": "Auto",
+          "did_not_fire": "Avfyrades ej",
+          "fired": "Avfyrades",
+          "no_flash": "Ingen blixt",
+          "no_flash_function": "Ingen blixt funktion",
+          "off": "Av",
+          "on": "På",
+          "red_eye_reduction": "Minskning av röda ögon",
+          "return_detected": "Retur upttäcktes",
+          "return_not_detected": "Retur upttäcktes inte"
+        },
+        "name": {
+          "aperture": "Bländare",
+          "camera": "Kamera",
+          "coordinates": "Koordinater",
+          "date_shot": "Datum tagen",
+          "exposure": "Exponering",
+          "exposure_program": "Program",
+          "flash": "Blixt",
+          "focal_length": "Brännvidd",
+          "iso": "ISO",
+          "lens": "Objektiv",
+          "maker": "Märke"
+        }
+      }
+    },
+    "metadata": {
+      "add_tag": "Lägg till tagg",
+      "conflicts": "Metadatakonflikter",
+      "default": "Standard",
+      "delete": "Ta bort",
+      "delete_description": "Ta bort beskrivning",
+      "description": "Beskrivning",
+      "description_lang": "Språk",
+      "description_language": "Beskrivningsspråk",
+      "description_text": "Beskrivningstext",
+      "edit": "Redigera",
+      "edit_description": "Redigera beskrivning",
+      "fallback_used": "Reservspråk användes",
+      "loading": "Läser in metadata...",
+      "new_tag": "Ny tagg",
+      "no_tags": "Inga taggar",
+      "preferred_language": "Föredraget språk",
+      "remove_tag": "Ta bort tagg",
+      "revision_conflict": "Metadata ändrades någon annanstans. Ladda om och försök igen.",
+      "save_description": "Spara beskrivning",
+      "selected_language": "Valt språk",
+      "set_default": "Ange som standard",
+      "set_default_description": "Ange som standard",
+      "tags": "Taggar",
+      "title": "Metadata",
+      "update_description": "Uppdatera beskrivning",
+      "write_back": {
+        "blockers": "Blockerare",
+        "cancel": "Avbryt",
+        "changes": "Ändringar",
+        "completed": "Återskrivning slutförd",
+        "confirm_external": "Skriv över externa ändringar",
+        "execute": "Utför återskrivning",
+        "manifest": "Manifest",
+        "status": "Status",
+        "targets": "Mål",
+        "title": "Återskrivningsplan",
+        "warnings": "Varningar"
+      },
+      "write_to_files": "Skriv till filer"
+    },
+    "people": {
+      "action_label": {
+        "detach_image": "Separera bild",
+        "merge_face": "Slå samman ansikte",
+        "move_face": "Flytta ansikte"
+      },
+      "confirm_image_detach": "Är du säker på att du vill separera den här bilden?",
+      "title": "Personer"
+    },
+    "sharing": {
+      "add_share": "Dela",
+      "copy_link": "Kopiera länk",
+      "delete": "Ta bort",
+      "expiration_date": "Utgångsdatum",
+      "more": "Mer",
+      "no_shares_found": "Inga delningar hittades",
+      "public_link": "Publika länkar",
+      "share_label": "Delningsetikett",
+      "share_label_placeholder": "Familj, kund, webbplats...",
+      "share_label_update_error": "Det gick inte att uppdatera delningsetiketten",
+      "title": "Delningsinställningar"
+    }
+  },
+  "sidemenu": {
+    "albums": "Album",
+    "people": "Personer",
+    "photos": "Bilder",
+    "places": "Platser",
+    "settings": "Inställningar"
+  },
+  "timeline_filter": {
+    "date": {
+      "dropdown_all": "Från och med idag",
+      "dropdown_year": "{{year}} och tidigare",
+      "label": "Datum"
+    }
+  },
+  "title": {
+    "loading_album": "Laddar album",
+    "login": "Logga in",
+    "people": "Personer",
+    "settings": "Inställningar"
+  }
+}
