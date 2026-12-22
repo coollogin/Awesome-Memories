@@ -88,25 +88,6 @@ const MergeFaceGroupsModal = ({
     })
   }
 
-  const setDestinationFaceGroup = (
-    faceGroup: myFaces_myFaceGroups | singleFaceGroup_faceGroup | null
-  ) => {
-    if (isNil(faceGroup)) {
-      setSelectedFaceGroups(new Set())
-      setSelectedDestinationFaceGroup(null)
-      return
-    }
-
-    // Overwrite the selected face groups with a set containing only the selected group
-    setSelectedFaceGroups(
-      new Set<myFaces_myFaceGroups | singleFaceGroup_faceGroup | null>().add(
-        faceGroup
-      )
-    )
-
-    setSelectedDestinationFaceGroup(faceGroup)
-  }
-
   // Go straight to the sources page if a destination face group is preselected, using the preselection as the destination
   useEffect(() => {
     if (isNil(preselectedDestinationFaceGroup)) return
@@ -117,8 +98,10 @@ const MergeFaceGroupsModal = ({
     )
     if (isNil(destinationFaceGroup)) return
 
-    setDestinationFaceGroup(destinationFaceGroup)
-  }, [state, preselectedDestinationFaceGroup])
+    setSelectedDestinationFaceGroup(destinationFaceGroup)
+    setSelectedFaceGroups(new Set())
+    setState(MergeFaceGroupsModalState.SelectSources)
+  }, [state, preselectedDestinationFaceGroup, data, setState])
 
   function handleFaceGroupToggled(newValue: myFaces_myFaceGroups | singleFaceGroup_faceGroup) {
     switch (state) {

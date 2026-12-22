@@ -132,13 +132,37 @@ async function testMerge(destinationID: string, sourceIDs: string[]) {
 }
 
 test('merges a single source face group into a destination face group', async () => {
-    testMerge(mockFaceGroups[0].id, [mockFaceGroups[1].id])
+    await testMerge(mockFaceGroups[0].id, [mockFaceGroups[1].id])
 })
 
 test('merges all source face groups into a destination face group', async () => {
-    testMerge(mockFaceGroups[0].id, mockFaceGroups.slice(1).map(fg => fg.id))
+    await testMerge(mockFaceGroups[0].id, mockFaceGroups.slice(1).map(fg => fg.id))
 })
 
 test('merges multiple source face groups into a destination face group', async () => {
-    testMerge(mockFaceGroups[0].id, [mockFaceGroups[1], mockFaceGroups[2]].map(fg => fg.id))
+    await testMerge(mockFaceGroups[0].id, [mockFaceGroups[1], mockFaceGroups[2]].map(fg => fg.id))
+})
+
+test('opens source selection immediately when a destination face group is preselected', async () => {
+    const setState = vi.fn()
+
+    render(
+        <MockedProvider mocks={[myFacesMock]} addTypename={false}>
+            <MergeFaceGroupsModal
+                state={MergeFaceGroupsModalState.SelectDestination}
+                setState={setState}
+                preselectedDestinationFaceGroup={{
+                    __typename: 'FaceGroup',
+                    id: mockFaceGroups[0].id,
+                }}
+                refetchQueries={[]}
+            />
+        </MockedProvider>
+    )
+
+    await waitFor(() =>
+        expect(setState).toHaveBeenCalledWith(
+            MergeFaceGroupsModalState.SelectSources
+        )
+    )
 })
