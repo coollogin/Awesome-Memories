@@ -4,6 +4,7 @@ import PresentNavigationOverlay from './PresentNavigationOverlay'
 import PresentMedia from './PresentMedia'
 import { closePresentModeAction, GalleryAction } from '../mediaGalleryReducer'
 import { MediaGalleryFields } from '../__generated__/MediaGalleryFields'
+import { FaceRectangle } from '../FaceRectanglesOverlay'
 import { SidebarContext } from '../../sidebar/Sidebar'
 import MediaSidebar from '../../sidebar/MediaSidebar/MediaSidebar'
 
@@ -50,6 +51,7 @@ type PresentViewProps = {
   activeMedia: MediaGalleryFields
   dispatchMedia: React.Dispatch<GalleryAction>
   disableSaveCloseInHistory?: boolean
+  faceRectangles?: FaceRectangle[]
 }
 
 const PresentView = ({
@@ -58,6 +60,7 @@ const PresentView = ({
   activeMedia,
   dispatchMedia,
   disableSaveCloseInHistory,
+  faceRectangles,
 }: PresentViewProps) => {
   const {
     updateSidebar,
@@ -154,7 +157,11 @@ const PresentView = ({
           setPinned(true)
         }}
       >
-        <PresentMedia media={activeMedia} imageLoaded={imageLoaded} />
+        <PresentMedia
+          media={activeMedia}
+          imageLoaded={imageLoaded}
+          faceRectangles={faceRectangles}
+        />
       </PresentNavigationOverlay>
     </StyledContainer>
   )

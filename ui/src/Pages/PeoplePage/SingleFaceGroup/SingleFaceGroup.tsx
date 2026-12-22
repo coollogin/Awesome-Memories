@@ -2,6 +2,7 @@ import { gql, useQuery } from '@apollo/client'
 import React, { useEffect, useReducer } from 'react'
 import { useTranslation } from 'react-i18next'
 import PaginateLoader from '../../../components/PaginateLoader'
+import { FaceRectangle } from '../../../components/photoGallery/FaceRectanglesOverlay'
 import MediaGallery from '../../../components/photoGallery/MediaGallery'
 import { mediaGalleryReducer } from '../../../components/photoGallery/mediaGalleryReducer'
 import useScrollPagination from '../../../hooks/useScrollPagination'
@@ -82,6 +83,15 @@ const SingleFaceGroup = ({ faceGroupID }: SingleFaceGroupProps) => {
     dispatchMedia({ type: 'replaceMedia', media })
   }, [data])
 
+  const faceRectanglesByMediaID: Record<string, FaceRectangle[]> = {}
+  for (const imageFace of data?.faceGroup.imageFaces ?? []) {
+    const mediaID = imageFace.media.id
+    faceRectanglesByMediaID[mediaID] = [
+      ...(faceRectanglesByMediaID[mediaID] ?? []),
+      imageFace.rectangle,
+    ]
+  }
+
   const faceGroup = data?.faceGroup
 
   if (error) {
@@ -96,6 +106,7 @@ const SingleFaceGroup = ({ faceGroupID }: SingleFaceGroupProps) => {
           loading={loading}
           dispatchMedia={dispatchMedia}
           mediaState={mediaState}
+          faceRectanglesByMediaID={faceRectanglesByMediaID}
         />
         <PaginateLoader
           active={!finishedLoadingMore && !loading}

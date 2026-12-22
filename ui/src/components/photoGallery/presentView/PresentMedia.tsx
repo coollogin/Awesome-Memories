@@ -4,6 +4,7 @@ import { MediaType } from '../../../__generated__/globalTypes'
 import { exhaustiveCheck } from '../../../helpers/utils'
 import { ProtectedImage, ProtectedVideo } from '../ProtectedMedia'
 import { MediaGalleryFields } from '../__generated__/MediaGalleryFields'
+import FaceRectanglesOverlay, { FaceRectangle } from '../FaceRectanglesOverlay'
 
 // Sized to the presentation frame rather than the viewport: the frame is the
 // full viewport until the info panel is pinned beside it, and then the photo
@@ -29,11 +30,13 @@ const StyledVideo = styled(ProtectedVideo)`
 type PresentMediaProps = {
   media: MediaGalleryFields
   imageLoaded?(): void
+  faceRectangles?: FaceRectangle[]
 }
 
 const PresentMedia = ({
   media,
   imageLoaded,
+  faceRectangles,
   ...otherProps
 }: PresentMediaProps) => {
   switch (media.type) {
@@ -55,6 +58,12 @@ const PresentMedia = ({
               elem.style.display = 'initial'
               imageLoaded && imageLoaded()
             }}
+          />
+          <FaceRectanglesOverlay
+            fit="contain"
+            mediaWidth={media.thumbnail?.width}
+            mediaHeight={media.thumbnail?.height}
+            rectangles={faceRectangles}
           />
         </div>
       )

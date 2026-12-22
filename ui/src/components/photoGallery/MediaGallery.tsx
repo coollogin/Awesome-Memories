@@ -14,6 +14,7 @@ import {
 import MediaSidebar from '../sidebar/MediaSidebar/MediaSidebar'
 import { SidebarContext } from '../sidebar/Sidebar'
 import { gql } from '@apollo/client'
+import { FaceRectangle } from './FaceRectanglesOverlay'
 
 const Gallery = styled.div`
   display: flex;
@@ -58,9 +59,14 @@ type MediaGalleryProps = {
   loading: boolean
   mediaState: MediaGalleryState
   dispatchMedia: React.Dispatch<PhotoGalleryAction>
+  faceRectanglesByMediaID?: Record<string, FaceRectangle[]>
 }
 
-const MediaGallery = ({ mediaState, dispatchMedia }: MediaGalleryProps) => {
+const MediaGallery = ({
+  mediaState,
+  dispatchMedia,
+  faceRectanglesByMediaID,
+}: MediaGalleryProps) => {
   const [markFavorite] = useMarkFavoriteMutation()
 
   const { media, activeIndex, presenting } = mediaState
@@ -77,6 +83,7 @@ const MediaGallery = ({ mediaState, dispatchMedia }: MediaGalleryProps) => {
           key={media.id}
           media={media}
           active={active}
+          faceRectangles={faceRectanglesByMediaID?.[media.id]}
           selectImage={() => {
             dispatchMedia({
               type: 'selectImage',
@@ -102,16 +109,19 @@ const MediaGallery = ({ mediaState, dispatchMedia }: MediaGalleryProps) => {
     }
   }
 
+  const activeMedia = mediaState.media[mediaState.activeIndex]
+
   return (
     <>
       <Gallery data-testid="photo-gallery-wrapper">
         {mediaElements}
         <PhotoFiller />
       </Gallery>
-      {presenting && (
+      {presenting && activeMedia && (
         <PresentView
-          activeMedia={mediaState.media[mediaState.activeIndex]}
+          activeMedia={activeMedia}
           dispatchMedia={dispatchMedia}
+          faceRectangles={faceRectanglesByMediaID?.[activeMedia.id]}
         />
       )}
     </>

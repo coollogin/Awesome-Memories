@@ -1,13 +1,44 @@
 import React from 'react'
-import { render, screen, waitFor } from '@testing-library/react'
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { MockedProvider } from '@apollo/client/testing'
 import SingleFaceGroup, { SINGLE_FACE_GROUP } from './SingleFaceGroup'
 import { MemoryRouter } from 'react-router-dom'
 
 vi.mock('../../../hooks/useScrollPagination')
 
-test('single face group', async () => {
-  const graphqlMocks = [
+beforeAll(() => {
+  global.IntersectionObserver = class {
+    private callback: IntersectionObserverCallback
+
+    constructor(callback: IntersectionObserverCallback) {
+      this.callback = callback
+    }
+
+    observe(target: Element) {
+      this.callback(
+        [{ isIntersecting: true, target } as IntersectionObserverEntry],
+        this as unknown as IntersectionObserver
+      )
+    }
+
+    unobserve() {
+      return undefined
+    }
+
+    disconnect() {
+      return undefined
+    }
+  } as unknown as typeof IntersectionObserver
+})
+
+function singleFaceGroupMocks(label: string | null) {
+  return [
     {
       request: {
         query: SINGLE_FACE_GROUP,
@@ -18,7 +49,7 @@ test('single face group', async () => {
           faceGroup: {
             __typename: 'FaceGroup',
             id: '2',
-            label: 'Face Group Name',
+            label,
             hidden: false,
             imageFaces: [
               {
@@ -36,6 +67,7 @@ test('single face group', async () => {
                   id: '10',
                   type: 'Photo',
                   title: '122A2785-2.jpg',
+                  blurhash: null,
                   thumbnail: {
                     __typename: 'MediaURL',
                     url: '/photo/thumbnail_122A2785-2_jpg_lFmZcaN5.jpg',
@@ -64,6 +96,7 @@ test('single face group', async () => {
                   id: '52',
                   type: 'Photo',
                   title: 'image.png',
+                  blurhash: null,
                   thumbnail: {
                     __typename: 'MediaURL',
                     url: '/photo/thumbnail_image_png_OwTDG5fM.jpg',
@@ -83,10 +116,12 @@ test('single face group', async () => {
       },
     },
   ]
+}
 
+test('single face group', async () => {
   render(
     <MemoryRouter initialEntries={['/person/123']}>
-      <MockedProvider mocks={graphqlMocks}>
+      <MockedProvider mocks={singleFaceGroupMocks('Face Group Name')}>
         <SingleFaceGroup faceGroupID="123" />
       </MockedProvider>
     </MemoryRouter>
@@ -96,3 +131,64 @@ test('single face group', async () => {
     expect(screen.getAllByRole('img')).toHaveLength(2)
   })
 })
+
+test.each([
+  ['a named face group', 'Face Group Name'],
+  ['an unlabeled face group', null],
+])(
+  'shows face frames on previews and in fullscreen for %s',
+  async (_description, label) => {
+    render(
+      <MemoryRouter initialEntries={['/person/123']}>
+        <MockedProvider mocks={singleFaceGroupMocks(label)}>
+          <SingleFaceGroup faceGroupID="123" />
+        </MockedProvider>
+      </MemoryRouter>
+    )
+
+    await waitFor(() => {
+      expect(screen.getAllByTestId('face-rectangles-overlay')).toHaveLength(2)
+    })
+
+    const previewOverlays = screen.getAllByTestId('face-rectangles-overlay')
+    expect(
+      previewOverlays.map(overlay => overlay.getAttribute('viewBox'))
+    ).toEqual(['0 0 1024 1024', '0 0 1024 699'])
+    expect(previewOverlays[0]).toHaveAttribute(
+      'preserveAspectRatio',
+      'xMidYMid slice'
+    )
+
+    const previewRectangle = within(previewOverlays[0])
+      .getByTestId('face-rectangle')
+      .querySelector('rect')
+    expect(Number(previewRectangle?.getAttribute('x'))).toBeCloseTo(
+      0.4912109971046448 * 1024
+    )
+    expect(Number(previewRectangle?.getAttribute('y'))).toBeCloseTo(
+      0.2998049855232239 * 1024
+    )
+
+    const firstThumbnail = screen.getByTestId(
+      'photo-gallery-wrapper'
+    ).firstElementChild
+    expect(firstThumbnail).not.toBeNull()
+    fireEvent.click(firstThumbnail!)
+
+    await waitFor(() => {
+      expect(screen.getByTestId('present-overlay')).toBeInTheDocument()
+    })
+
+    const fullscreenOverlay = within(
+      screen.getByTestId('present-overlay')
+    ).getByTestId('face-rectangles-overlay')
+    expect(fullscreenOverlay).toHaveAttribute('viewBox', '0 0 1024 1024')
+    expect(fullscreenOverlay).toHaveAttribute(
+      'preserveAspectRatio',
+      'xMidYMid meet'
+    )
+    expect(
+      within(fullscreenOverlay).getAllByTestId('face-rectangle')
+    ).toHaveLength(1)
+  }
+)

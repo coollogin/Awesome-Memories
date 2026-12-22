@@ -4,6 +4,7 @@ import { ProtectedImage } from './ProtectedMedia'
 import { MediaType } from '../../__generated__/globalTypes'
 import { ReactComponent as VideoThumbnailIconSVG } from './icons/videoThumbnailIcon.svg'
 import { MediaGalleryFields } from './__generated__/MediaGalleryFields'
+import FaceRectanglesOverlay, { FaceRectangle } from './FaceRectanglesOverlay'
 
 const MediaContainer = styled.div`
   flex-grow: 1;
@@ -143,6 +144,7 @@ const VideoThumbnailIcon = styled(VideoThumbnailIconSVG)`
 type MediaThumbnailProps = {
   media: MediaGalleryFields
   active: boolean
+  faceRectangles?: FaceRectangle[]
   selectImage(): void
   clickPresent(): void
   clickFavorite(): void
@@ -151,6 +153,7 @@ type MediaThumbnailProps = {
 export const MediaThumbnail = ({
   media,
   active,
+  faceRectangles,
   selectImage,
   clickPresent,
   clickFavorite,
@@ -196,9 +199,16 @@ export const MediaThumbnail = ({
           // minWidth: `min(${minWidth}px, 100%)`,
           minWidth: `${minWidth}px`,
           height: `200px`,
+          position: 'relative',
         }}
       >
         <LazyPhoto src={media.thumbnail?.url} blurhash={media.blurhash} />
+        <FaceRectanglesOverlay
+          fit="cover"
+          mediaWidth={media.thumbnail?.width}
+          mediaHeight={media.thumbnail?.height}
+          rectangles={faceRectangles}
+        />
       </div>
       <PhotoOverlay active={active}>
         {videoIcon}
