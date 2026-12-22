@@ -217,6 +217,7 @@
       },
       "title": "Initiële configuratie"
     },
+    "too_many_attempts": "Te veel inlogpogingen. Probeer het over {{time}} opnieuw.",
     "welcome": "Welkom bij Awesome Memories"
   },
   "meta": {

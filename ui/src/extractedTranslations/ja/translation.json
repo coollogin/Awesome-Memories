@@ -217,6 +217,7 @@
       },
       "title": "初期設定"
     },
+    "too_many_attempts": "サインインの試行回数が多すぎます。{{time}}後に再試行してください。",
     "welcome": "Awesome Memories へようこそ"
   },
   "meta": {

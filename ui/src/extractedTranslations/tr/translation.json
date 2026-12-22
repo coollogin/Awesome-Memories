@@ -217,6 +217,7 @@
       },
       "title": "İlk Kurulum"
     },
+    "too_many_attempts": "Çok fazla oturum açma denemesi. {{time}} sonra tekrar deneyin.",
     "welcome": "Awesome Memories Uygulamasına Hoş Geldiniz"
   },
   "meta": {

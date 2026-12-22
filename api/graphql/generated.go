@@ -91,9 +91,10 @@ type ComplexityRoot struct {
 	}
 
 	AuthorizeResult struct {
-		Status  func(childComplexity int) int
-		Success func(childComplexity int) int
-		Token   func(childComplexity int) int
+		RetryAfterSeconds func(childComplexity int) int
+		Status            func(childComplexity int) int
+		Success           func(childComplexity int) int
+		Token             func(childComplexity int) int
 	}
 
 	Coordinates struct {
@@ -789,6 +790,12 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.AlbumAccessGrant.Source(childComplexity), true
 
+	case "AuthorizeResult.retryAfterSeconds":
+		if e.ComplexityRoot.AuthorizeResult.RetryAfterSeconds == nil {
+			break
+		}
+
+		return e.ComplexityRoot.AuthorizeResult.RetryAfterSeconds(childComplexity), true
 	case "AuthorizeResult.status":
 		if e.ComplexityRoot.AuthorizeResult.Status == nil {
 			break
@@ -2826,6 +2833,8 @@ func (ec *executionContext) childFields_AuthorizeResult(ctx context.Context, fie
 		return ec.fieldContext_AuthorizeResult_status(ctx, field)
 	case "token":
 		return ec.fieldContext_AuthorizeResult_token(ctx, field)
+	case "retryAfterSeconds":
+		return ec.fieldContext_AuthorizeResult_retryAfterSeconds(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type AuthorizeResult", field.Name)
 }
@@ -5856,6 +5865,29 @@ func (ec *executionContext) _AuthorizeResult_token(ctx context.Context, field gr
 }
 func (ec *executionContext) fieldContext_AuthorizeResult_token(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("AuthorizeResult", field, false, false, "String")
+}
+
+func (ec *executionContext) _AuthorizeResult_retryAfterSeconds(ctx context.Context, field graphql.CollectedField, obj *models.AuthorizeResult) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_AuthorizeResult_retryAfterSeconds(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.RetryAfterSeconds, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
+			return ec.marshalNInt2int(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_AuthorizeResult_retryAfterSeconds(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("AuthorizeResult", field, false, false, "Int")
 }
 
 func (ec *executionContext) _Coordinates_latitude(ctx context.Context, field graphql.CollectedField, obj *models.Coordinates) (ret graphql.Marshaler) {
@@ -15513,6 +15545,11 @@ func (ec *executionContext) _AuthorizeResult(ctx context.Context, sel ast.Select
 		case "token":
 			out.Values[i] = ec._AuthorizeResult_token(ctx, field, obj)
 			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "retryAfterSeconds":
+			out.Values[i] = ec._AuthorizeResult_retryAfterSeconds(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
 		default:

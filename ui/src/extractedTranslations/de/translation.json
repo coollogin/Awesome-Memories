@@ -217,6 +217,7 @@
       },
       "title": "Einrichtung"
     },
+    "too_many_attempts": "Zu viele Anmeldeversuche. Versuchen Sie es in {{time}} erneut.",
     "welcome": "Willkommen zu Awesome Memories"
   },
   "meta": {

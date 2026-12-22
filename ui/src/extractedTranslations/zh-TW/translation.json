@@ -217,6 +217,7 @@
       },
       "title": "初始設定"
     },
+    "too_many_attempts": "登入嘗試次數過多。請於 {{time}} 後再試。",
     "welcome": "歡迎使用 Awesome Memories"
   },
   "meta": {
