@@ -159,14 +159,19 @@ test.each([
       'xMidYMid slice'
     )
 
-    const previewRectangle = within(previewOverlays[0])
-      .getByTestId('face-rectangle')
-      .querySelector('rect')
-    expect(Number(previewRectangle?.getAttribute('x'))).toBeCloseTo(
-      0.4912109971046448 * 1024
+    const previewFrame = within(previewOverlays[0]).getByTestId(
+      'face-rectangle'
     )
-    expect(Number(previewRectangle?.getAttribute('y'))).toBeCloseTo(
-      0.2998049855232239 * 1024
+    expect(previewFrame.querySelector('rect')).toBeNull()
+    const previewCircle = previewFrame.querySelector('circle')
+    expect(Number(previewCircle?.getAttribute('cx'))).toBeCloseTo(
+      ((0.4912109971046448 + 0.5927730202674866) / 2) * 1024
+    )
+    expect(Number(previewCircle?.getAttribute('cy'))).toBeCloseTo(
+      ((0.2998049855232239 + 0.4013670086860657) / 2) * 1024
+    )
+    expect(Number(previewCircle?.getAttribute('r'))).toBeCloseTo(
+      ((0.5927730202674866 - 0.4912109971046448) / 2) * 1024
     )
 
     const firstThumbnail = screen.getByTestId(

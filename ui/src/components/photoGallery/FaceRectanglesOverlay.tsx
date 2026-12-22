@@ -48,27 +48,28 @@ const FaceRectanglesOverlay = ({
         const y = rectangle.minY * mediaHeight
         const width = (rectangle.maxX - rectangle.minX) * mediaWidth
         const height = (rectangle.maxY - rectangle.minY) * mediaHeight
+        const cx = x + width / 2
+        const cy = y + height / 2
+        const radius = Math.max(width, height) / 2
 
         return (
           <g key={index} data-testid="face-rectangle">
-            <rect
-              x={x}
-              y={y}
-              width={width}
-              height={height}
+            <circle
+              cx={cx}
+              cy={cy}
+              r={radius}
               fill="none"
-              stroke="rgba(0, 0, 0, 0.75)"
-              strokeWidth={5}
+              stroke="rgba(0, 0, 0, 0.55)"
+              strokeWidth={3}
               vectorEffect="non-scaling-stroke"
             />
-            <rect
-              x={x}
-              y={y}
-              width={width}
-              height={height}
+            <circle
+              cx={cx}
+              cy={cy}
+              r={radius}
               fill="none"
               stroke="#ffffff"
-              strokeWidth={2}
+              strokeWidth={1.25}
               vectorEffect="non-scaling-stroke"
             />
           </g>

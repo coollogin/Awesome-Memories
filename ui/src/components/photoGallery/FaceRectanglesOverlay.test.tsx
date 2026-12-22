@@ -24,13 +24,15 @@ test('maps normalized face rectangles to the media coordinates for previews', ()
   expect(overlay).toHaveAttribute('preserveAspectRatio', 'xMidYMid slice')
   expect(overlay).toHaveAttribute('aria-hidden', 'true')
 
-  const rectangle = within(overlay)
-    .getByTestId('face-rectangle')
-    .querySelector('rect')
-  expect(Number(rectangle?.getAttribute('x'))).toBeCloseTo(20)
-  expect(Number(rectangle?.getAttribute('y'))).toBeCloseTo(20)
-  expect(Number(rectangle?.getAttribute('width'))).toBeCloseTo(40)
-  expect(Number(rectangle?.getAttribute('height'))).toBeCloseTo(40)
+  const faceFrame = within(overlay).getByTestId('face-rectangle')
+  const circles = faceFrame.querySelectorAll('circle')
+  expect(faceFrame.querySelector('rect')).toBeNull()
+  expect(circles).toHaveLength(2)
+  const circle = circles[1]
+  expect(Number(circle.getAttribute('cx'))).toBeCloseTo(40)
+  expect(Number(circle.getAttribute('cy'))).toBeCloseTo(40)
+  expect(Number(circle.getAttribute('r'))).toBeCloseTo(20)
+  expect(circle).toHaveAttribute('stroke-width', '1.25')
 })
 
 test('uses meet alignment for fullscreen presentation', () => {
