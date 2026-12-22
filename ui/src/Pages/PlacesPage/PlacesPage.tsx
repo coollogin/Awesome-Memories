@@ -1,4 +1,3 @@
-import { gql, useQuery } from '@apollo/client'
 import type mapboxgl from 'mapbox-gl'
 import React, { useReducer } from 'react'
 import { Helmet } from 'react-helmet'
@@ -7,20 +6,14 @@ import styled from 'styled-components'
 import Layout from '../../components/layout/Layout'
 import { registerMediaMarkers } from '../../components/mapbox/mapboxHelperFunctions'
 import useMapboxMap from '../../components/mapbox/MapboxMap'
+import type { mapboxToken as MapboxData } from '../../components/mapbox/__generated__/mapboxToken'
 import { urlPresentModeSetupHook } from '../../components/photoGallery/mediaGalleryReducer'
 import MapPresentMarker from './MapPresentMarker'
 import { PlacesAction, placesReducer } from './placesReducer'
-import { mediaGeoJson } from './__generated__/mediaGeoJson'
 
 const MapWrapper = styled.div`
   width: 100%;
   height: calc(100vh - 120px);
-`
-
-const MAPBOX_DATA_QUERY = gql`
-  query mediaGeoJson {
-    myMediaGeoJson
-  }
 `
 
 export type PresentMarker = {
@@ -31,18 +24,14 @@ export type PresentMarker = {
 const MapPage = () => {
   const { t } = useTranslation()
 
-  const { data: mapboxData } = useQuery<mediaGeoJson>(MAPBOX_DATA_QUERY, {
-    fetchPolicy: 'cache-first',
-  })
-
   const [markerMediaState, dispatchMarkerMedia] = useReducer(placesReducer, {
     presenting: false,
     activeIndex: -1,
     media: [],
   })
 
-  const { mapContainer, mapboxMap, mapboxToken } = useMapboxMap({
-    configureMapbox: configureMapbox({ mapboxData, dispatchMarkerMedia }),
+  const { mapContainer, mapboxMap, mapboxToken, mapboxData } = useMapboxMap({
+    configureMapbox: configureMapbox({ dispatchMarkerMedia }),
     mapboxOptions: {
       projection: {
         name: 'globe',
@@ -95,17 +84,21 @@ const MapPage = () => {
 
 export const configureMapbox =
   ({
-    mapboxData,
     dispatchMarkerMedia,
   }: {
-    mapboxData?: mediaGeoJson
     dispatchMarkerMedia: React.Dispatch<PlacesAction>
   }) =>
-  (map: mapboxgl.Map, mapboxLibrary: typeof mapboxgl) => {
+  (
+    map: mapboxgl.Map,
+    mapboxLibrary: typeof mapboxgl,
+    mapboxData: MapboxData
+  ) => {
     // Add map navigation control
     map.addControl(new mapboxLibrary.NavigationControl())
 
-    map.on('load', () => {
+    let cleanupMarkers: (() => void) | undefined
+
+    const onLoad = () => {
       if (map == null) {
         console.error('ERROR: map is null')
         return
@@ -113,7 +106,7 @@ export const configureMapbox =
 
       map.addSource('media', {
         type: 'geojson',
-        data: mapboxData?.myMediaGeoJson as never,
+        data: mapboxData.myMediaGeoJson as never,
         cluster: true,
         clusterRadius: 50,
         maxzoom: 22,
@@ -131,12 +124,19 @@ export const configureMapbox =
         filter: ['!', true],
       })
 
-      registerMediaMarkers({
+      cleanupMarkers = registerMediaMarkers({
         map: map,
         mapboxLibrary,
         dispatchMarkerMedia,
       })
-    })
+    }
+
+    map.on('load', onLoad)
+
+    return () => {
+      map.off('load', onLoad)
+      cleanupMarkers?.()
+    }
   }
 
 export default MapPage

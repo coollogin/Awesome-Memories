@@ -20,7 +20,11 @@ const MapContainer = styled.div`
 `
 
 type MapboxMapProps = {
-  configureMapbox(map: mapboxgl.Map, mapboxLibrary: typeof mapboxgl): void
+  configureMapbox(
+    map: mapboxgl.Map,
+    mapboxLibrary: typeof mapboxgl,
+    mapboxData: mapboxToken
+  ): void | (() => void)
   mapboxOptions?: Partial<mapboxgl.MapboxOptions>
 }
 
@@ -29,8 +33,11 @@ const useMapboxMap = ({
   mapboxOptions = undefined,
 }: MapboxMapProps) => {
   const [mapboxLibrary, setMapboxLibrary] = useState<typeof mapboxgl>()
+  const [map, setMap] = useState<mapboxgl.Map | null>(null)
   const mapContainer = useRef<HTMLDivElement | null>(null)
-  const map = useRef<mapboxgl.Map | null>(null)
+  const mapRef = useRef<mapboxgl.Map | null>(null)
+  const configureMapboxRef = useRef(configureMapbox)
+  configureMapboxRef.current = configureMapbox
 
   const { data: mapboxData } = useQuery<mapboxToken>(MAPBOX_TOKEN_QUERY, {
     fetchPolicy: 'cache-first',
@@ -50,7 +57,7 @@ const useMapboxMap = ({
       mapboxLibrary == null ||
       mapContainer.current == null ||
       mapboxData == null ||
-      map.current != null
+      mapRef.current != null
     ) {
       return
     }
@@ -58,7 +65,7 @@ const useMapboxMap = ({
     if (mapboxData.mapboxToken)
       mapboxLibrary.accessToken = mapboxData.mapboxToken
 
-    map.current = new mapboxLibrary.Map({
+    const mapInstance = new mapboxLibrary.Map({
       container: mapContainer.current,
       style: isDarkMode()
         ? 'mapbox://styles/mapbox/dark-v10'
@@ -66,17 +73,30 @@ const useMapboxMap = ({
       ...mapboxOptions,
     })
 
-    configureMapbox(map.current, mapboxLibrary)
-    map.current?.resize()
-  }, [mapContainer, mapboxLibrary, mapboxData])
+    mapRef.current = mapInstance
+    const cleanupConfigureMapbox = configureMapboxRef.current(
+      mapInstance,
+      mapboxLibrary,
+      mapboxData
+    )
+    mapInstance.resize()
+    setMap(mapInstance)
 
-  map.current?.resize()
+    return () => {
+      cleanupConfigureMapbox?.()
+      if (mapRef.current === mapInstance) {
+        mapRef.current = null
+      }
+      mapInstance.remove()
+    }
+  }, [mapboxLibrary, mapboxData])
 
   return {
     mapContainer: <MapContainer ref={mapContainer}></MapContainer>,
-    mapboxMap: map.current,
+    mapboxMap: map,
     mapboxLibrary,
     mapboxToken: mapboxData?.mapboxToken || null,
+    mapboxData,
   }
 }
 

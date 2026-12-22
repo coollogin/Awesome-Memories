@@ -11,22 +11,32 @@ test('keeps media with identical coordinates clustered at maximum zoom', () => {
     on: (event: string, handler: () => void) => {
       handlers[event] = handler
     },
+    off: vi.fn(),
+    getSource: vi.fn(() => ({})),
+    isSourceLoaded: vi.fn(() => true),
     querySourceFeatures: vi.fn(() => []),
   } as unknown as mapboxgl.Map
   const mapboxLibrary = {
     NavigationControl: class {},
   } as unknown as typeof mapboxgl
+  const geoJson = JSON.stringify({
+    type: 'FeatureCollection',
+    features: [],
+  })
 
   configureMapbox({
-    mapboxData: undefined,
     dispatchMarkerMedia: vi.fn(),
-  })(map, mapboxLibrary)
+  })(map, mapboxLibrary, {
+    mapboxToken: 'pk.test',
+    myMediaGeoJson: geoJson as unknown as object,
+  })
   handlers.load()
 
   expect(addSource).toHaveBeenCalledWith(
     'media',
     expect.objectContaining({
       type: 'geojson',
+      data: geoJson,
       cluster: true,
       clusterRadius: 50,
       maxzoom: 22,

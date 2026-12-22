@@ -1,13 +1,11 @@
 import type mapboxgl from 'mapbox-gl'
 import type geojson from 'geojson'
 import React from 'react'
-import ReactDOM from 'react-dom'
+import { createRoot } from 'react-dom/client'
+import type { Root } from 'react-dom/client'
 import MapClusterMarker from '../../Pages/PlacesPage/MapClusterMarker'
 import { MediaMarker } from '../../Pages/PlacesPage/MapPresentMarker'
 import { PlacesAction } from '../../Pages/PlacesPage/placesReducer'
-
-const markers: { [key: string]: mapboxgl.Marker } = {}
-let markersOnScreen: typeof markers = {}
 
 type registerMediaMarkersArgs = {
   map: mapboxgl.Map
@@ -20,22 +18,21 @@ type registerMediaMarkersArgs = {
  * Expects the provided mapbox map to contain geojson source of media
  */
 export const registerMediaMarkers = (args: registerMediaMarkersArgs) => {
-  const updateMarkers = makeUpdateMarkers(args)
+  const markers: { [key: string]: mapboxgl.Marker } = {}
+  const markerRoots: { [key: string]: Root } = {}
+  const markerSignatures: { [key: string]: string } = {}
+  let markersOnScreen: { [key: string]: mapboxgl.Marker } = {}
 
-  args.map.on('move', updateMarkers)
-  args.map.on('moveend', updateMarkers)
-  args.map.on('sourcedata', updateMarkers)
-  updateMarkers()
-}
+  const updateMarkers = () => {
+    if (
+      args.map.getSource('media') == null ||
+      !args.map.isSourceLoaded('media')
+    ) {
+      return
+    }
 
-/**
- * Make a function that can be passed to Mapbox to tell it how to render and update the image markers
- */
-const makeUpdateMarkers =
-  ({ map, mapboxLibrary, dispatchMarkerMedia }: registerMediaMarkersArgs) =>
-  () => {
     const newMarkers: typeof markers = {}
-    const features = map.querySourceFeatures('media')
+    const features = args.map.querySourceFeatures('media')
 
     // for every media on the screen, create an HTML marker for it (if we didn't yet),
     // and add it to the map if it's not there already
@@ -51,19 +48,28 @@ const makeUpdateMarkers =
       const id = props.cluster
         ? `cluster_${props.cluster_id}`
         : `media_${props.media_id}`
+      const signature = JSON.stringify(props)
 
       let marker = markers[id]
       if (!marker) {
-        const el = createClusterPopupElement(props, {
-          dispatchMarkerMedia,
-        })
-        marker = markers[id] = new mapboxLibrary.Marker({
+        const el = document.createElement('div')
+        const root = createRoot(el)
+        markerRoots[id] = root
+        renderMarkerContent(root, props, args.dispatchMarkerMedia)
+        marker = markers[id] = new args.mapboxLibrary.Marker({
           element: el,
         }).setLngLat(coords)
+        markerSignatures[id] = signature
+      } else {
+        marker.setLngLat(coords)
+        if (markerSignatures[id] !== signature) {
+          renderMarkerContent(markerRoots[id], props, args.dispatchMarkerMedia)
+          markerSignatures[id] = signature
+        }
       }
       newMarkers[id] = marker
 
-      if (!markersOnScreen[id]) marker.addTo(map)
+      if (!markersOnScreen[id]) marker.addTo(args.map)
     }
     // for every marker we've added previously, remove those that are no longer visible
     for (const id in markersOnScreen) {
@@ -72,22 +78,32 @@ const makeUpdateMarkers =
     markersOnScreen = newMarkers
   }
 
-function createClusterPopupElement(
-  geojsonProps: MediaMarker,
-  {
-    dispatchMarkerMedia,
-  }: {
-    dispatchMarkerMedia: React.Dispatch<PlacesAction>
+  args.map.on('move', updateMarkers)
+  args.map.on('moveend', updateMarkers)
+  args.map.on('sourcedata', updateMarkers)
+  updateMarkers()
+
+  return () => {
+    args.map.off('move', updateMarkers)
+    args.map.off('moveend', updateMarkers)
+    args.map.off('sourcedata', updateMarkers)
+    for (const id in markers) {
+      markers[id].remove()
+      markerRoots[id].unmount()
+    }
+    markersOnScreen = {}
   }
+}
+
+function renderMarkerContent(
+  root: Root,
+  geojsonProps: MediaMarker,
+  dispatchMarkerMedia: React.Dispatch<PlacesAction>
 ) {
-  // setPresentMarker: React.Dispatch<React.SetStateAction<PresentMarker | null>>
-  const el = document.createElement('div')
-  ReactDOM.render(
+  root.render(
     <MapClusterMarker
       marker={geojsonProps}
       dispatchMarkerMedia={dispatchMarkerMedia}
-    />,
-    el
+    />
   )
-  return el
 }
