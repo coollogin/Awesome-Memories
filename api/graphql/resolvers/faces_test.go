@@ -2,6 +2,7 @@ package resolvers
 
 import (
 	"context"
+	"fmt"
 	"strings"
 	"testing"
 
@@ -70,6 +71,17 @@ func createFaceMutationFixtures(t *testing.T, r *mutationResolver) {
 	}
 	if err := db.Create(&testFaceGroups).Error; err != nil {
 		t.Fatal(err)
+	}
+
+	if db.Dialector.Name() == "postgres" {
+		for _, table := range []string{"media", "face_groups"} {
+			if err := db.Exec(fmt.Sprintf(
+				"SELECT setval(pg_get_serial_sequence('%s', 'id'), (SELECT MAX(id) FROM %s))",
+				table, table,
+			)).Error; err != nil {
+				t.Fatalf("sync %s sequence: %v", table, err)
+			}
+		}
 	}
 }
 
