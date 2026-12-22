@@ -217,6 +217,7 @@
       },
       "title": "Första Uppstart"
     },
+    "too_many_attempts": "För många inloggningsförsök. Försök igen om {{time}}.",
     "welcome": "Välkommen till Awesome Memories"
   },
   "meta": {

@@ -217,6 +217,7 @@
       },
       "title": "Førstegangsopsætning"
     },
+    "too_many_attempts": "For mange login-forsøg. Prøv igen om {{time}}.",
     "welcome": "Velkommen til Awesome Memories"
   },
   "meta": {

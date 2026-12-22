@@ -217,6 +217,7 @@
       },
       "title": "Configuración inicial"
     },
+    "too_many_attempts": "Demasiados intentos de inicio de sesión. Inténtalo de nuevo en {{time}}.",
     "welcome": "Bienvenido a Awesome Memories"
   },
   "meta": {

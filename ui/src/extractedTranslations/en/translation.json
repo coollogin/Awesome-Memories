@@ -217,6 +217,7 @@
       },
       "title": "Initial Setup"
     },
+    "too_many_attempts": "Too many sign-in attempts. Try again in {{time}}.",
     "welcome": "Welcome to Awesome Memories"
   },
   "meta": {

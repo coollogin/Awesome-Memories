@@ -3,18 +3,21 @@ package resolvers
 import (
 	"context"
 
+	"github.com/photoview/photoview/api/loginlimit"
 	"gorm.io/gorm"
 )
 
 //go:generate go tool github.com/99designs/gqlgen
 
 type Resolver struct {
-	database *gorm.DB
+	database     *gorm.DB
+	loginLimiter *loginlimit.Limiter
 }
 
-func NewRootResolver(db *gorm.DB) Resolver {
+func NewRootResolver(db *gorm.DB, loginLimiter *loginlimit.Limiter) Resolver {
 	return Resolver{
-		database: db,
+		database:     db,
+		loginLimiter: loginLimiter,
 	}
 }
 

@@ -2,6 +2,7 @@ package graphql_endpoint
 
 import (
 	"context"
+	"net/http"
 	"sync"
 	"time"
 
@@ -13,6 +14,7 @@ import (
 	photoview_graphql "github.com/photoview/photoview/api/graphql"
 	"github.com/photoview/photoview/api/graphql/auth"
 	"github.com/photoview/photoview/api/graphql/resolvers"
+	"github.com/photoview/photoview/api/loginlimit"
 	"github.com/photoview/photoview/api/maintenance"
 	"github.com/photoview/photoview/api/server"
 	"github.com/photoview/photoview/api/utils"
@@ -22,8 +24,9 @@ import (
 
 const maintenanceGraphQLError = "service temporarily unavailable during database restore"
 
-func GraphqlEndpoint(db *gorm.DB, gate *maintenance.Gate) *graphql_handler.Server {
-	graphqlResolver := resolvers.NewRootResolver(db)
+func GraphqlEndpoint(db *gorm.DB, gate *maintenance.Gate) http.Handler {
+	loginLimiter := loginlimit.NewLimiter(nil)
+	graphqlResolver := resolvers.NewRootResolver(db, loginLimiter)
 	graphqlDirective := photoview_graphql.DirectiveRoot{}
 	graphqlDirective.IsAdmin = photoview_graphql.IsAdmin
 	graphqlDirective.IsAuthorized = photoview_graphql.IsAuthorized
@@ -59,7 +62,7 @@ func GraphqlEndpoint(db *gorm.DB, gate *maintenance.Gate) *graphql_handler.Serve
 		graphqlServer.Use(extension.Introspection{})
 	}
 
-	return graphqlServer
+	return loginlimit.Middleware(graphqlServer)
 }
 
 func maintenanceOperationMiddleware(ctx context.Context, gate *maintenance.Gate, next graphql.OperationHandler) graphql.ResponseHandler {

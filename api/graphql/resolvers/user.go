@@ -15,6 +15,7 @@ import (
 	"github.com/photoview/photoview/api/graphql/auth"
 	"github.com/photoview/photoview/api/graphql/models"
 	"github.com/photoview/photoview/api/graphql/models/actions"
+	"github.com/photoview/photoview/api/loginlimit"
 	"github.com/photoview/photoview/api/scanner"
 	"golang.org/x/crypto/bcrypt"
 	"gorm.io/gorm"
@@ -22,14 +23,34 @@ import (
 
 // AuthorizeUser is the resolver for the authorizeUser field.
 func (r *mutationResolver) AuthorizeUser(ctx context.Context, username string, password string) (*models.AuthorizeResult, error) {
+	if r.loginLimiter == nil {
+		return nil, errors.New("login limiter unavailable")
+	}
+
+	ip := loginlimit.ClientIPFromContext(ctx)
+	if retryAfter := r.loginLimiter.RetryAfter(ip, username); retryAfter > 0 {
+		return blockedLoginResult(retryAfter), nil
+	}
+
 	db := r.DB(ctx)
 	user, err := models.AuthorizeUser(db, username, password)
 	if err != nil {
+		if errors.Is(err, models.ErrorInvalidUserCredentials) {
+			if retryAfter := r.loginLimiter.Fail(ip, username); retryAfter > 0 {
+				return blockedLoginResult(retryAfter), nil
+			}
+			return &models.AuthorizeResult{
+				Success: false,
+				Status:  err.Error(),
+			}, nil
+		}
 		return &models.AuthorizeResult{
 			Success: false,
 			Status:  err.Error(),
 		}, nil
 	}
+
+	r.loginLimiter.Succeed(ip, username)
 
 	var token *models.AccessToken
 

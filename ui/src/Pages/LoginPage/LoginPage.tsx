@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useQuery, gql, useMutation } from '@apollo/client'
 import { useForm } from 'react-hook-form'
 import { INITIAL_SETUP_QUERY, login } from './loginUtilities'
@@ -18,6 +18,7 @@ const authorizeMutation = gql`
       success
       status
       token
+      retryAfterSeconds
     }
   }
 `
@@ -39,6 +40,17 @@ const LogoHeader = () => {
   )
 }
 
+const formatRemainingTime = (totalSeconds: number) => {
+  const hours = Math.floor(totalSeconds / 3600)
+  const minutes = Math.floor((totalSeconds % 3600) / 60)
+  const seconds = totalSeconds % 60
+  const twoDigits = (value: number) => String(value).padStart(2, '0')
+
+  return hours > 0
+    ? `${hours}:${twoDigits(minutes)}:${twoDigits(seconds)}`
+    : `${minutes}:${twoDigits(seconds)}`
+}
+
 const LoginForm = () => {
   const { t } = useTranslation()
   const {
@@ -47,12 +59,42 @@ const LoginForm = () => {
     formState: { errors: formErrors },
   } = useForm<LoginInputs>()
 
+  const [blockedUntil, setBlockedUntil] = useState<number | null>(null)
+  const [remainingSeconds, setRemainingSeconds] = useState(0)
+
+  useEffect(() => {
+    if (blockedUntil === null) {
+      setRemainingSeconds(0)
+      return
+    }
+
+    const updateRemaining = () => {
+      const remaining = Math.max(
+        0,
+        Math.ceil((blockedUntil - Date.now()) / 1000)
+      )
+      setRemainingSeconds(remaining)
+      if (remaining === 0) {
+        setBlockedUntil(null)
+      }
+    }
+
+    updateRemaining()
+    const intervalId = window.setInterval(updateRemaining, 1000)
+    return () => window.clearInterval(intervalId)
+  }, [blockedUntil])
+
   const [authorize, { loading, data }] = useMutation<
     Authorize,
     AuthorizeVariables
   >(authorizeMutation, {
     onCompleted: data => {
-      const { success, token } = data.authorizeUser
+      const { success, token, retryAfterSeconds } = data.authorizeUser
+
+      if (retryAfterSeconds > 0) {
+        setBlockedUntil(Date.now() + retryAfterSeconds * 1000)
+        setRemainingSeconds(retryAfterSeconds)
+      }
 
       if (success && token) {
         login(token)
@@ -60,7 +102,11 @@ const LoginForm = () => {
     },
   })
 
+  const isBlocked = remainingSeconds > 0
+
   const onSubmit = (data: LoginInputs) => {
+    if (loading || isBlocked) return
+
     authorize({
       variables: {
         username: data.username,
@@ -69,8 +115,16 @@ const LoginForm = () => {
     })
   }
 
-  const errorMessage =
-    data && !data.authorizeUser.success ? data.authorizeUser.status : null
+  const errorMessage = isBlocked
+    ? t('login_page.too_many_attempts', {
+        time: formatRemainingTime(remainingSeconds),
+        defaultValue: 'Too many sign-in attempts. Try again in {{time}}.',
+      })
+    : data &&
+      !data.authorizeUser.success &&
+      data.authorizeUser.retryAfterSeconds === 0
+    ? data.authorizeUser.status
+    : null
 
   return (
     <form
@@ -103,7 +157,7 @@ const LoginForm = () => {
       />
       <input
         type="submit"
-        disabled={loading}
+        disabled={loading || isBlocked}
         value={t('login_page.field.submit', 'Sign in')}
         className="rounded-md px-8 py-2 mt-2 focus:outline-none cursor-pointer bg-gradient-to-bl from-[#FF8246] to-[#D6264D] text-white font-semibold focus:ring-2 focus:ring-red-200 disabled:cursor-default disabled:opacity-80"
       />

@@ -217,6 +217,7 @@
       },
       "title": "Setup iniziale"
     },
+    "too_many_attempts": "Troppi tentativi di accesso. Riprova tra {{time}}.",
     "welcome": "Benvenuti su Awesome Memories"
   },
   "meta": {

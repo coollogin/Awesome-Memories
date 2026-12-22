@@ -217,6 +217,7 @@
       },
       "title": "Aurreneko konfigurazioa"
     },
+    "too_many_attempts": "Saio-hasiera saiakera gehiegi. Saiatu berriro {{time}} barru.",
     "welcome": "Ongi etorri Awesome Memories-ra"
   },
   "meta": {

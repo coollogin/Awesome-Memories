@@ -25,6 +25,8 @@ type AuthorizeResult struct {
 	Status string `json:"status"`
 	// An access token used to authenticate new API requests as the newly authorized user. Is present when success is true
 	Token *string `json:"token,omitempty"`
+	// Seconds remaining before another sign-in attempt is allowed. Zero when not blocked
+	RetryAfterSeconds int `json:"retryAfterSeconds"`
 }
 
 type Coordinates struct {
