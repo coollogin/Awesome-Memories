@@ -1,9 +1,27 @@
 {
+  "login_page": {
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "Шлях до медіафайлів"
+        }
+      }
+    }
+  },
   "people_page": {
     "modal": {
       "merge_face_groups": {
         "description": "Усі світлини цієї групи обличь будуть обʼєднані з обраною групою."
       }
+    },
+    "recognize_unlabeled_faces_success": "Розпізнано облич: {{count}}"
+  },
+  "settings": {
+    "scanner": {
+      "title": "Сканер"
+    },
+    "user_preferences": {
+      "title": "Налаштування користувача"
     }
   }
 }

@@ -24,9 +24,33 @@ export type SettingsSectionDef = {
   href: string
   group: SettingsSectionGroup
   icon: SettingsSectionIconName
-  labelKey: string
-  defaultLabel: string
   adminOnly: boolean
+}
+
+export const translateSettingsSection = (
+  t: (key: string, defaultValue: string) => string,
+  section: SettingsSectionDef
+): string => {
+  switch (section.id) {
+    case 'appearance':
+      return t('settings.sections.appearance', 'Appearance')
+    case 'account':
+      return t('settings.sections.account', 'Account')
+    case 'users':
+      return t('settings.sections.users', 'Users')
+    case 'groups':
+      return t('settings.sections.groups', 'Groups')
+    case 'album-access':
+      return t('settings.sections.album_access', 'Album access')
+    case 'scanner':
+      return t('settings.sections.scanner', 'Library scanner')
+    case 'stats':
+      return t('settings.sections.stats', 'Library statistics')
+    case 'database-backup':
+      return t('settings.sections.database_backup', 'Database backup')
+    case 'about':
+      return t('settings.sections.about', 'About')
+  }
 }
 
 export const SETTINGS_SECTIONS: SettingsSectionDef[] = [
@@ -35,8 +59,6 @@ export const SETTINGS_SECTIONS: SettingsSectionDef[] = [
     href: '#appearance',
     group: 'personal',
     icon: 'appearance',
-    labelKey: 'settings.sections.appearance',
-    defaultLabel: 'Appearance',
     adminOnly: false,
   },
   {
@@ -44,8 +66,6 @@ export const SETTINGS_SECTIONS: SettingsSectionDef[] = [
     href: '#account',
     group: 'personal',
     icon: 'account',
-    labelKey: 'settings.sections.account',
-    defaultLabel: 'Account',
     adminOnly: false,
   },
   {
@@ -53,8 +73,6 @@ export const SETTINGS_SECTIONS: SettingsSectionDef[] = [
     href: '#users',
     group: 'admin',
     icon: 'users',
-    labelKey: 'settings.sections.users',
-    defaultLabel: 'Users',
     adminOnly: true,
   },
   {
@@ -62,8 +80,6 @@ export const SETTINGS_SECTIONS: SettingsSectionDef[] = [
     href: '#groups',
     group: 'admin',
     icon: 'groups',
-    labelKey: 'settings.sections.groups',
-    defaultLabel: 'Groups',
     adminOnly: true,
   },
   {
@@ -71,8 +87,6 @@ export const SETTINGS_SECTIONS: SettingsSectionDef[] = [
     href: '#album-access',
     group: 'admin',
     icon: 'album-access',
-    labelKey: 'settings.sections.album_access',
-    defaultLabel: 'Album access',
     adminOnly: true,
   },
   {
@@ -80,8 +94,6 @@ export const SETTINGS_SECTIONS: SettingsSectionDef[] = [
     href: '#scanner',
     group: 'admin',
     icon: 'scanner',
-    labelKey: 'settings.sections.scanner',
-    defaultLabel: 'Library scanner',
     adminOnly: true,
   },
   {
@@ -89,8 +101,6 @@ export const SETTINGS_SECTIONS: SettingsSectionDef[] = [
     href: '#stats',
     group: 'system',
     icon: 'stats',
-    labelKey: 'settings.sections.stats',
-    defaultLabel: 'Library statistics',
     adminOnly: true,
   },
   {
@@ -98,8 +108,6 @@ export const SETTINGS_SECTIONS: SettingsSectionDef[] = [
     href: '#database-backup',
     group: 'system',
     icon: 'database-backup',
-    labelKey: 'settings.sections.database_backup',
-    defaultLabel: 'Database backup',
     adminOnly: true,
   },
   {
@@ -107,8 +115,6 @@ export const SETTINGS_SECTIONS: SettingsSectionDef[] = [
     href: '#about',
     group: 'system',
     icon: 'about',
-    labelKey: 'settings.sections.about',
-    defaultLabel: 'About',
     adminOnly: false,
   },
 ]

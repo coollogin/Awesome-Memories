@@ -210,7 +210,6 @@
     "initial_setup": {
       "field": {
         "photo_path": {
-          "label": "Шлях до медіафайлів",
           "placeholder": "/шлях/до/медіафайлів"
         },
         "submit": "Налаштувати Awesome Memories"
@@ -283,7 +282,10 @@
     "recognize_unlabeled_faces_button": "Розпізнати обличчя без міток",
     "recognize_unlabeled_faces_error": "Не вдалося розпізнати непозначені обличчя. Спробуйте ще раз.",
     "recognize_unlabeled_faces_recognizing": "Розпізнавання...",
-    "recognize_unlabeled_faces_success": "Розпізнано облич: {{count}}",
+    "recognize_unlabeled_faces_success_one": "Розпізнано облич: {{count}}",
+    "recognize_unlabeled_faces_success_few": "Розпізнано облич: {{count}}",
+    "recognize_unlabeled_faces_success_many": "Розпізнано облич: {{count}}",
+    "recognize_unlabeled_faces_success_other": "Розпізнано облич: {{count}}",
     "tableselect_face_group": {
       "search_faces_placeholder": "Шукати обличчя..."
     },
@@ -302,9 +304,9 @@
   },
   "search_page": {
     "empty_query": "Введіть пошуковий запит",
-    "title": "Результати пошуку",
     "scoped_hint": "Пошук у цьому альбомі та його підальбомах",
-    "search_everywhere": "Шукати всюди"
+    "search_everywhere": "Шукати всюди",
+    "title": "Результати пошуку"
   },
   "settings": {
     "account": {
@@ -339,9 +341,9 @@
       "load_error": "Не вдалося завантажити групи",
       "member_select": "Виберіть користувача",
       "members": "Учасники",
+      "members_count_one": "{{count}} учасник",
       "members_count_few": "{{count}} учасники",
       "members_count_many": "{{count}} учасників",
-      "members_count_one": "{{count}} учасник",
       "members_count_other": "{{count}} учасника",
       "name": "Назва",
       "name_required": "Введіть назву групи",
@@ -395,7 +397,6 @@
       "status_progress_label": "Прогрес сканування",
       "status_scanning_button": "Сканування…",
       "status_scanning_title": "Триває сканування",
-      "title": "Сканер",
       "title_panel": "Сканер бібліотеки"
     },
     "sections": {
@@ -447,8 +448,7 @@
           "label": "Світла"
         },
         "title": "Налаштування теми"
-      },
-      "title": "Налаштування користувача"
+      }
     },
     "users": {
       "add_user": {
@@ -538,25 +538,25 @@
     },
     "download": {
       "filesize": {
+        "byte_one": "{{count}} Байт",
         "byte_few": "{{count}} байти",
         "byte_many": "{{count}} байтів",
-        "byte_one": "{{count}} Байт",
         "byte_other": "{{count}} Байтів",
+        "giga_byte_one": "{{count}} ГБ",
         "giga_byte_few": "{{count}} ГБ",
         "giga_byte_many": "{{count}} ГБ",
-        "giga_byte_one": "{{count}} ГБ",
         "giga_byte_other": "{{count}} ГБ",
+        "kilo_byte_one": "{{count}} КБ",
         "kilo_byte_few": "{{count}} КБ",
         "kilo_byte_many": "{{count}} КБ",
-        "kilo_byte_one": "{{count}} КБ",
         "kilo_byte_other": "{{count}} КБ",
+        "mega_byte_one": "{{count}} МБ",
         "mega_byte_few": "{{count}} МБ",
         "mega_byte_many": "{{count}} МБ",
-        "mega_byte_one": "{{count}} МБ",
         "mega_byte_other": "{{count}} МБ",
+        "tera_byte_one": "{{count}} ТБ",
         "tera_byte_few": "{{count}} ТБ",
         "tera_byte_many": "{{count}} ТБ",
-        "tera_byte_one": "{{count}} ТБ",
         "tera_byte_other": "{{count}} ТБ"
       },
       "table_columns": {
@@ -662,11 +662,11 @@
         "move_face": "Перемістити обличчя",
         "set_as_avatar": "Вибрати як аватар"
       },
-      "confirm_image_detach": "Ви впевнені, що бажаєте від’єднати це зображення?",
-      "title": "Люди",
       "avatar_current": "Поточний аватар",
+      "avatar_update_error": "Не вдалося оновити аватар. Спробуйте ще раз.",
       "avatar_updated": "Аватар оновлено",
-      "avatar_update_error": "Не вдалося оновити аватар. Спробуйте ще раз."
+      "confirm_image_detach": "Ви впевнені, що бажаєте від’єднати це зображення?",
+      "title": "Люди"
     },
     "sharing": {
       "add_share": "Додати спільний доступ",

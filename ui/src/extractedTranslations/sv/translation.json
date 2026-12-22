@@ -210,7 +210,6 @@
     "initial_setup": {
       "field": {
         "photo_path": {
-          "label": "Sökväg till bild",
           "placeholder": "/sökväg/till/bilder"
         },
         "submit": "Uppstart Awesome Memories"
@@ -283,7 +282,8 @@
     "recognize_unlabeled_faces_button": "Identifiera omärkta ansikten",
     "recognize_unlabeled_faces_error": "Det gick inte att identifiera omärkta ansikten. Försök igen.",
     "recognize_unlabeled_faces_recognizing": "Identifierar...",
-    "recognize_unlabeled_faces_success": "Identifierade ansikten: {{count}}",
+    "recognize_unlabeled_faces_success_one": "Identifierade ansikten: {{count}}",
+    "recognize_unlabeled_faces_success_other": "Identifierade ansikten: {{count}}",
     "tableselect_face_group": {
       "search_faces_placeholder": "Sök ansikten..."
     },
@@ -302,9 +302,9 @@
   },
   "search_page": {
     "empty_query": "Ange en sökfråga",
-    "title": "Sökresultat",
     "scoped_hint": "Söker i detta album och dess underalbum",
-    "search_everywhere": "Sök överallt"
+    "search_everywhere": "Sök överallt",
+    "title": "Sökresultat"
   },
   "settings": {
     "account": {
@@ -393,7 +393,6 @@
       "status_progress_label": "Skanningsförlopp",
       "status_scanning_button": "Skannar…",
       "status_scanning_title": "Skanning pågår",
-      "title": "Skanner",
       "title_panel": "Biblioteksskanner"
     },
     "sections": {
@@ -445,8 +444,7 @@
           "label": "Ljust"
         },
         "title": "Temainställningar"
-      },
-      "title": "Användarinställningar"
+      }
     },
     "users": {
       "add_user": {
@@ -650,11 +648,11 @@
         "move_face": "Flytta ansikte",
         "set_as_avatar": "Välj som avatar"
       },
-      "confirm_image_detach": "Är du säker på att du vill separera den här bilden?",
-      "title": "Personer",
       "avatar_current": "Aktuell avatar",
+      "avatar_update_error": "Det gick inte att uppdatera avataren. Försök igen.",
       "avatar_updated": "Avataren uppdaterades",
-      "avatar_update_error": "Det gick inte att uppdatera avataren. Försök igen."
+      "confirm_image_detach": "Är du säker på att du vill separera den här bilden?",
+      "title": "Personer"
     },
     "sharing": {
       "add_share": "Dela",

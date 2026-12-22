@@ -210,7 +210,6 @@
     "initial_setup": {
       "field": {
         "photo_path": {
-          "label": "Foto locatie",
           "placeholder": "/pad/naar/foto's"
         },
         "submit": "Awesome Memories instellen"
@@ -283,7 +282,8 @@
     "recognize_unlabeled_faces_button": "Herken onbekende gezichten",
     "recognize_unlabeled_faces_error": "Kan niet-gelabelde gezichten niet herkennen. Probeer het opnieuw.",
     "recognize_unlabeled_faces_recognizing": "Herkenning...",
-    "recognize_unlabeled_faces_success": "Herkende gezichten: {{count}}",
+    "recognize_unlabeled_faces_success_one": "Herkende gezichten: {{count}}",
+    "recognize_unlabeled_faces_success_other": "Herkende gezichten: {{count}}",
     "tableselect_face_group": {
       "search_faces_placeholder": "Zoek gezichten..."
     },
@@ -302,9 +302,9 @@
   },
   "search_page": {
     "empty_query": "Voer een zoekopdracht in",
-    "title": "Zoekresultaten",
     "scoped_hint": "Zoeken in dit album en de bijbehorende subalbums",
-    "search_everywhere": "Overal zoeken"
+    "search_everywhere": "Overal zoeken",
+    "title": "Zoekresultaten"
   },
   "settings": {
     "account": {
@@ -393,7 +393,6 @@
       "status_progress_label": "Scanvoortgang",
       "status_scanning_button": "Scannen…",
       "status_scanning_title": "Scannen bezig",
-      "title": "Scanner",
       "title_panel": "Bibliotheekscanner"
     },
     "sections": {
@@ -445,8 +444,7 @@
           "label": "Licht"
         },
         "title": "Thema-instellingen"
-      },
-      "title": "Gebruikersvoorkeuren"
+      }
     },
     "users": {
       "add_user": {
@@ -650,11 +648,11 @@
         "move_face": "Gezicht verplaatsen",
         "set_as_avatar": "Als avatar kiezen"
       },
-      "confirm_image_detach": "Weet je zeker dat je deze afbeelding wilt loskoppelen?",
-      "title": "Personen",
       "avatar_current": "Huidige avatar",
+      "avatar_update_error": "Kan avatar niet bijwerken. Probeer het opnieuw.",
       "avatar_updated": "Avatar bijgewerkt",
-      "avatar_update_error": "Kan avatar niet bijwerken. Probeer het opnieuw."
+      "confirm_image_detach": "Weet je zeker dat je deze afbeelding wilt loskoppelen?",
+      "title": "Personen"
     },
     "sharing": {
       "add_share": "Share toevoegen",

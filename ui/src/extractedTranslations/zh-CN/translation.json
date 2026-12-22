@@ -210,7 +210,6 @@
     "initial_setup": {
       "field": {
         "photo_path": {
-          "label": "相册路径",
           "placeholder": "/path/to/photos"
         },
         "submit": "设置 Awesome Memories"
@@ -283,7 +282,7 @@
     "recognize_unlabeled_faces_button": "已识别的未命名面孔",
     "recognize_unlabeled_faces_error": "无法识别未标记的面孔，请重试。",
     "recognize_unlabeled_faces_recognizing": "正在识别...",
-    "recognize_unlabeled_faces_success": "已识别面孔：{{count}}",
+    "recognize_unlabeled_faces_success_other": "已识别面孔：{{count}}",
     "tableselect_face_group": {
       "search_faces_placeholder": "搜寻面孔..."
     },
@@ -302,9 +301,9 @@
   },
   "search_page": {
     "empty_query": "输入搜索内容",
-    "title": "搜索结果",
     "scoped_hint": "正在此相册及其子相册中搜索",
-    "search_everywhere": "全局搜索"
+    "search_everywhere": "全局搜索",
+    "title": "搜索结果"
   },
   "settings": {
     "account": {
@@ -393,7 +392,6 @@
       "status_progress_label": "扫描进度",
       "status_scanning_button": "扫描中…",
       "status_scanning_title": "正在扫描",
-      "title": "扫描",
       "title_panel": "媒体库扫描器"
     },
     "sections": {
@@ -445,8 +443,7 @@
           "label": "明亮"
         },
         "title": "主题设置"
-      },
-      "title": "用户选项"
+      }
     },
     "users": {
       "add_user": {
@@ -646,11 +643,11 @@
         "move_face": "移动面孔",
         "set_as_avatar": "设为头像"
       },
-      "confirm_image_detach": "您确认要取消该图片的面孔标记吗？",
-      "title": "人物",
       "avatar_current": "当前头像",
+      "avatar_update_error": "无法更新头像，请重试。",
       "avatar_updated": "头像已更新",
-      "avatar_update_error": "无法更新头像，请重试。"
+      "confirm_image_detach": "您确认要取消该图片的面孔标记吗？",
+      "title": "人物"
     },
     "sharing": {
       "add_share": "新增分享",

@@ -210,7 +210,6 @@
     "initial_setup": {
       "field": {
         "photo_path": {
-          "label": "Foto Pfad",
           "placeholder": "/pfad/zu/fotos"
         },
         "submit": "Awesome Memories einrichten"
@@ -283,7 +282,8 @@
     "recognize_unlabeled_faces_button": "Nicht zugeordnete Gesichter erkennen",
     "recognize_unlabeled_faces_error": "Nicht gekennzeichnete Gesichter konnten nicht erkannt werden. Bitte erneut versuchen.",
     "recognize_unlabeled_faces_recognizing": "Erkennung läuft...",
-    "recognize_unlabeled_faces_success": "Erkannte Gesichter: {{count}}",
+    "recognize_unlabeled_faces_success_one": "Erkannte Gesichter: {{count}}",
+    "recognize_unlabeled_faces_success_other": "Erkannte Gesichter: {{count}}",
     "tableselect_face_group": {
       "search_faces_placeholder": "Gesichter suchen..."
     },
@@ -302,9 +302,9 @@
   },
   "search_page": {
     "empty_query": "Suchbegriff eingeben",
-    "title": "Suchergebnisse",
     "scoped_hint": "Suche in diesem Album und seinen Unteralben",
-    "search_everywhere": "Überall suchen"
+    "search_everywhere": "Überall suchen",
+    "title": "Suchergebnisse"
   },
   "settings": {
     "account": {
@@ -393,7 +393,6 @@
       "status_progress_label": "Scanfortschritt",
       "status_scanning_button": "Scanne…",
       "status_scanning_title": "Scan läuft",
-      "title": "Scanner",
       "title_panel": "Bibliotheksscanner"
     },
     "sections": {
@@ -445,8 +444,7 @@
           "label": "hell"
         },
         "title": "Darstellung Einstellungen"
-      },
-      "title": "Persönliche Einstellungen"
+      }
     },
     "users": {
       "add_user": {
@@ -650,11 +648,11 @@
         "move_face": "Gesicht verschieben",
         "set_as_avatar": "Als Avatar auswählen"
       },
-      "confirm_image_detach": "Ablösen",
-      "title": "Bilder ablösen",
       "avatar_current": "Aktueller Avatar",
+      "avatar_update_error": "Avatar konnte nicht aktualisiert werden. Bitte erneut versuchen.",
       "avatar_updated": "Avatar aktualisiert",
-      "avatar_update_error": "Avatar konnte nicht aktualisiert werden. Bitte erneut versuchen."
+      "confirm_image_detach": "Ablösen",
+      "title": "Bilder ablösen"
     },
     "sharing": {
       "add_share": "Freigabe hinzufügen",

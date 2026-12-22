@@ -4,6 +4,7 @@ import classNames from 'classnames'
 import {
   SettingsSectionIcon,
   getVisibleSettingsSections,
+  translateSettingsSection,
   useActiveSettingsSection,
   useSettingsSectionGroups,
 } from '../../components/layout/settingsNavigation'
@@ -87,9 +88,7 @@ const SettingsSectionsDisclosure = ({
         />
         <span>{t('settings.sections.title', 'Settings sections')}</span>
         <span className="ml-auto text-xs font-medium text-gray-500 dark:text-gray-400">
-          {activeSection
-            ? t(activeSection.labelKey, activeSection.defaultLabel)
-            : ''}
+          {activeSection ? translateSettingsSection(t, activeSection) : ''}
         </span>
         <svg
           viewBox="0 0 24 24"
@@ -144,7 +143,7 @@ const SettingsSectionsDisclosure = ({
                             : 'text-gray-400 dark:text-gray-500'
                         )}
                       />
-                      {t(section.labelKey, section.defaultLabel)}
+                      {translateSettingsSection(t, section)}
                     </a>
                   )
                 })}

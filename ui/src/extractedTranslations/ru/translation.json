@@ -210,7 +210,6 @@
     "initial_setup": {
       "field": {
         "photo_path": {
-          "label": "Путь к фото",
           "placeholder": "/path/to/photos"
         },
         "submit": "Настроить Awesome Memories"
@@ -283,7 +282,10 @@
     "recognize_unlabeled_faces_button": "Распознавать непомеченные лица",
     "recognize_unlabeled_faces_error": "Не удалось распознать непомеченные лица. Попробуйте ещё раз.",
     "recognize_unlabeled_faces_recognizing": "Распознавание...",
-    "recognize_unlabeled_faces_success": "Распознано лиц: {{count}}",
+    "recognize_unlabeled_faces_success_one": "Распознано лиц: {{count}}",
+    "recognize_unlabeled_faces_success_few": "Распознано лиц: {{count}}",
+    "recognize_unlabeled_faces_success_many": "Распознано лиц: {{count}}",
+    "recognize_unlabeled_faces_success_other": "Распознано лиц: {{count}}",
     "tableselect_face_group": {
       "search_faces_placeholder": "Поиск лиц..."
     },
@@ -302,9 +304,9 @@
   },
   "search_page": {
     "empty_query": "Введите поисковый запрос",
-    "title": "Результаты поиска",
     "scoped_hint": "Поиск в этом альбоме и его подальбомах",
-    "search_everywhere": "Искать везде"
+    "search_everywhere": "Искать везде",
+    "title": "Результаты поиска"
   },
   "settings": {
     "account": {
@@ -339,9 +341,9 @@
       "load_error": "Не удалось загрузить группы",
       "member_select": "Выберите пользователя",
       "members": "Участники",
+      "members_count_one": "{{count}} участник",
       "members_count_few": "{{count}} участника",
       "members_count_many": "{{count}} участников",
-      "members_count_one": "{{count}} участник",
       "members_count_other": "{{count}} участника",
       "name": "Название",
       "name_required": "Введите название группы",
@@ -395,7 +397,6 @@
       "status_progress_label": "Прогресс сканирования",
       "status_scanning_button": "Сканирование…",
       "status_scanning_title": "Идёт сканирование",
-      "title": "Сканер",
       "title_panel": "Сканер библиотеки"
     },
     "sections": {
@@ -447,8 +448,7 @@
           "label": "Светлая"
         },
         "title": "Настройки темы"
-      },
-      "title": "Пользовательские настройки"
+      }
     },
     "users": {
       "add_user": {
@@ -538,25 +538,25 @@
     },
     "download": {
       "filesize": {
+        "byte_one": "{{count}} байт",
         "byte_few": "{{count}} байта",
         "byte_many": "{{count}} байт",
-        "byte_one": "{{count}} байт",
         "byte_other": "{{count}} байта",
+        "giga_byte_one": "{{count}} ГБ",
         "giga_byte_few": "{{count}} ГБ",
         "giga_byte_many": "{{count}} ГБ",
-        "giga_byte_one": "{{count}} ГБ",
         "giga_byte_other": "{{count}} ГБ",
+        "kilo_byte_one": "{{count}} КБ",
         "kilo_byte_few": "{{count}} КБ",
         "kilo_byte_many": "{{count}} КБ",
-        "kilo_byte_one": "{{count}} КБ",
         "kilo_byte_other": "{{count}} КБ",
+        "mega_byte_one": "{{count}} МБ",
         "mega_byte_few": "{{count}} МБ",
         "mega_byte_many": "{{count}} МБ",
-        "mega_byte_one": "{{count}} МБ",
         "mega_byte_other": "{{count}} МБ",
+        "tera_byte_one": "{{count}} ТБ",
         "tera_byte_few": "{{count}} ТБ",
         "tera_byte_many": "{{count}} ТБ",
-        "tera_byte_one": "{{count}} ТБ",
         "tera_byte_other": "{{count}} ТБ"
       },
       "table_columns": {
@@ -662,11 +662,11 @@
         "move_face": "Переместить лицо",
         "set_as_avatar": "Выбрать в качестве аватара"
       },
-      "confirm_image_detach": "Вы уверены, что хотите отделить это изображение?",
-      "title": "Люди",
       "avatar_current": "Текущий аватар",
+      "avatar_update_error": "Не удалось обновить аватар. Попробуйте ещё раз.",
       "avatar_updated": "Аватар обновлён",
-      "avatar_update_error": "Не удалось обновить аватар. Попробуйте ещё раз."
+      "confirm_image_detach": "Вы уверены, что хотите отделить это изображение?",
+      "title": "Люди"
     },
     "sharing": {
       "add_share": "Поделится",

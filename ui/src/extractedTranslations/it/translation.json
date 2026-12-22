@@ -210,7 +210,6 @@
     "initial_setup": {
       "field": {
         "photo_path": {
-          "label": "Percorso foto",
           "placeholder": "/path/to/photos"
         },
         "submit": "Setup Awesome Memories"
@@ -283,7 +282,9 @@
     "recognize_unlabeled_faces_button": "Identifica facce senza etichetta",
     "recognize_unlabeled_faces_error": "Impossibile riconoscere i volti senza etichetta. Riprova.",
     "recognize_unlabeled_faces_recognizing": "Riconoscimento...",
-    "recognize_unlabeled_faces_success": "Volti riconosciuti: {{count}}",
+    "recognize_unlabeled_faces_success_one": "Volti riconosciuti: {{count}}",
+    "recognize_unlabeled_faces_success_many": "Volti riconosciuti: {{count}}",
+    "recognize_unlabeled_faces_success_other": "Volti riconosciuti: {{count}}",
     "tableselect_face_group": {
       "search_faces_placeholder": "Ricerca visi..."
     },
@@ -302,9 +303,9 @@
   },
   "search_page": {
     "empty_query": "Inserisci una query di ricerca",
-    "title": "Risultati della ricerca",
     "scoped_hint": "Ricerca in questo album e nei suoi sottoalbum",
-    "search_everywhere": "Cerca ovunque"
+    "search_everywhere": "Cerca ovunque",
+    "title": "Risultati della ricerca"
   },
   "settings": {
     "account": {
@@ -339,8 +340,8 @@
       "load_error": "Impossibile caricare i gruppi",
       "member_select": "Seleziona utente",
       "members": "Membri",
-      "members_count_many": "{{count}} membri",
       "members_count_one": "{{count}} membro",
+      "members_count_many": "{{count}} membri",
       "members_count_other": "{{count}} membri",
       "name": "Nome",
       "name_required": "Inserisci un nome di gruppo",
@@ -394,7 +395,6 @@
       "status_progress_label": "Avanzamento della scansione",
       "status_scanning_button": "Scansione…",
       "status_scanning_title": "Scansione in corso",
-      "title": "Scansioni",
       "title_panel": "Scanner della libreria"
     },
     "sections": {
@@ -446,8 +446,7 @@
           "label": "Chiaro"
         },
         "title": "Preferenze tema"
-      },
-      "title": "Preferenze utente"
+      }
     },
     "users": {
       "add_user": {
@@ -537,20 +536,20 @@
     },
     "download": {
       "filesize": {
-        "byte_many": "{{count}} byte",
         "byte_one": "{{count}} byte",
+        "byte_many": "{{count}} byte",
         "byte_other": "{{count}} byte",
-        "giga_byte_many": "{{count}} GB",
         "giga_byte_one": "{{count}} GB",
+        "giga_byte_many": "{{count}} GB",
         "giga_byte_other": "{{count}} GB",
-        "kilo_byte_many": "{{count}} KB",
         "kilo_byte_one": "{{count}} KB",
+        "kilo_byte_many": "{{count}} KB",
         "kilo_byte_other": "{{count}} KB",
-        "mega_byte_many": "{{count}} MB",
         "mega_byte_one": "{{count}} MB",
+        "mega_byte_many": "{{count}} MB",
         "mega_byte_other": "{{count}} MB",
-        "tera_byte_many": "{{count}} TB",
         "tera_byte_one": "{{count}} TB",
+        "tera_byte_many": "{{count}} TB",
         "tera_byte_other": "{{count}} TB"
       },
       "table_columns": {
@@ -656,11 +655,11 @@
         "move_face": "Sposta viso",
         "set_as_avatar": "Scegli come avatar"
       },
-      "confirm_image_detach": "Sei sicuro di volere scollegare questa immagine?",
-      "title": "Persone",
       "avatar_current": "Avatar attuale",
+      "avatar_update_error": "Impossibile aggiornare l'avatar. Riprova.",
       "avatar_updated": "Avatar aggiornato",
-      "avatar_update_error": "Impossibile aggiornare l'avatar. Riprova."
+      "confirm_image_detach": "Sei sicuro di volere scollegare questa immagine?",
+      "title": "Persone"
     },
     "sharing": {
       "add_share": "Aggiungi condivisione",

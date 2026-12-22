@@ -210,7 +210,6 @@
     "initial_setup": {
       "field": {
         "photo_path": {
-          "label": "Fotoğraf yolu",
           "placeholder": "/path/to/photos"
         },
         "submit": "Awesome Memories Kurulumu"
@@ -283,7 +282,8 @@
     "recognize_unlabeled_faces_button": "Etiketlenmemiş yüzleri tanı",
     "recognize_unlabeled_faces_error": "Etiketlenmemiş yüzler tanınamadı. Lütfen tekrar deneyin.",
     "recognize_unlabeled_faces_recognizing": "Tanınıyor...",
-    "recognize_unlabeled_faces_success": "Tanınan yüzler: {{count}}",
+    "recognize_unlabeled_faces_success_one": "Tanınan yüzler: {{count}}",
+    "recognize_unlabeled_faces_success_other": "Tanınan yüzler: {{count}}",
     "tableselect_face_group": {
       "search_faces_placeholder": "Yüzlerde ara..."
     },
@@ -302,9 +302,9 @@
   },
   "search_page": {
     "empty_query": "Bir arama sorgusu girin",
-    "title": "Arama sonuçları",
     "scoped_hint": "Bu albümde ve alt albümlerinde aranıyor",
-    "search_everywhere": "Her yerde ara"
+    "search_everywhere": "Her yerde ara",
+    "title": "Arama sonuçları"
   },
   "settings": {
     "account": {
@@ -393,7 +393,6 @@
       "status_progress_label": "Tarama ilerlemesi",
       "status_scanning_button": "Taranıyor…",
       "status_scanning_title": "Tarama sürüyor",
-      "title": "Tarayıcı",
       "title_panel": "Kitaplık tarayıcısı"
     },
     "sections": {
@@ -445,8 +444,7 @@
           "label": "Açık"
         },
         "title": "Tema tercihleri"
-      },
-      "title": "Kullanıcı tercihleri"
+      }
     },
     "users": {
       "add_user": {
@@ -650,11 +648,11 @@
         "move_face": "Yüzü taşı",
         "set_as_avatar": "Avatar olarak seç"
       },
-      "confirm_image_detach": "Bu resmi ayırmak istediğinizden emin misiniz?",
-      "title": "Kişiler",
       "avatar_current": "Mevcut avatar",
+      "avatar_update_error": "Avatar güncellenemedi. Lütfen tekrar deneyin.",
       "avatar_updated": "Avatar güncellendi",
-      "avatar_update_error": "Avatar güncellenemedi. Lütfen tekrar deneyin."
+      "confirm_image_detach": "Bu resmi ayırmak istediğinizden emin misiniz?",
+      "title": "Kişiler"
     },
     "sharing": {
       "add_share": "Paylaşımlara ekle",

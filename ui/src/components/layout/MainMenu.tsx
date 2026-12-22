@@ -11,6 +11,7 @@ import { useIsAdmin } from '../routes/AuthorizedRoute'
 import {
   SettingsSectionDef,
   SettingsSectionIcon,
+  translateSettingsSection,
   useActiveSettingsSection,
   useSettingsSectionGroups,
 } from './settingsNavigation'
@@ -269,7 +270,7 @@ export const MainMenu = () => {
                 className={submenuIconClass(active)}
               />
               <span className="truncate">
-                {t(section.labelKey, section.defaultLabel)}
+                {translateSettingsSection(t, section)}
               </span>
             </a>
           )

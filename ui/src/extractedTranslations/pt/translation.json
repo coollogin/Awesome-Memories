@@ -210,7 +210,6 @@
     "initial_setup": {
       "field": {
         "photo_path": {
-          "label": "Caminho para fotos",
           "placeholder": "/caminho/para/fotos"
         },
         "submit": "Configurações Iniciais"
@@ -283,7 +282,9 @@
     "recognize_unlabeled_faces_button": "Reconhecer caras sem etiqueta",
     "recognize_unlabeled_faces_error": "Não foi possível reconhecer os rostos não marcados. Tente novamente.",
     "recognize_unlabeled_faces_recognizing": "Reconhecendo...",
-    "recognize_unlabeled_faces_success": "Rostos reconhecidos: {{count}}",
+    "recognize_unlabeled_faces_success_one": "Rostos reconhecidos: {{count}}",
+    "recognize_unlabeled_faces_success_many": "Rostos reconhecidos: {{count}}",
+    "recognize_unlabeled_faces_success_other": "Rostos reconhecidos: {{count}}",
     "tableselect_face_group": {
       "search_faces_placeholder": "Procurar caras..."
     },
@@ -302,9 +303,9 @@
   },
   "search_page": {
     "empty_query": "Introduza um termo de pesquisa",
-    "title": "Resultados da pesquisa",
     "scoped_hint": "Pesquisando neste álbum e nos seus subálbuns",
-    "search_everywhere": "Pesquisar em todo o lado"
+    "search_everywhere": "Pesquisar em todo o lado",
+    "title": "Resultados da pesquisa"
   },
   "settings": {
     "account": {
@@ -339,8 +340,8 @@
       "load_error": "Não foi possível carregar os grupos",
       "member_select": "Selecionar utilizador",
       "members": "Membros",
-      "members_count_many": "{{count}} membros",
       "members_count_one": "{{count}} membro",
+      "members_count_many": "{{count}} membros",
       "members_count_other": "{{count}} membros",
       "name": "Nome",
       "name_required": "Introduza um nome de grupo",
@@ -394,7 +395,6 @@
       "status_progress_label": "Progresso da digitalização",
       "status_scanning_button": "A digitalizar…",
       "status_scanning_title": "Digitalização em curso",
-      "title": "Procurar fotos dos utilizadores",
       "title_panel": "Verificador da biblioteca"
     },
     "sections": {
@@ -446,8 +446,7 @@
           "label": "Claro"
         },
         "title": "Preferências de tema"
-      },
-      "title": "Preferências do utilizador"
+      }
     },
     "users": {
       "add_user": {
@@ -537,20 +536,20 @@
     },
     "download": {
       "filesize": {
-        "byte_many": "{{count}} bytes",
         "byte_one": "{{count}} byte",
+        "byte_many": "{{count}} bytes",
         "byte_other": "{{count}} bytes",
-        "giga_byte_many": "{{count}} GB",
         "giga_byte_one": "{{count}} GB",
+        "giga_byte_many": "{{count}} GB",
         "giga_byte_other": "{{count}} GB",
-        "kilo_byte_many": "{{count}} KB",
         "kilo_byte_one": "{{count}} KB",
+        "kilo_byte_many": "{{count}} KB",
         "kilo_byte_other": "{{count}} KB",
-        "mega_byte_many": "{{count}} MB",
         "mega_byte_one": "{{count}} MB",
+        "mega_byte_many": "{{count}} MB",
         "mega_byte_other": "{{count}} MB",
-        "tera_byte_many": "{{count}} TB",
         "tera_byte_one": "{{count}} TB",
+        "tera_byte_many": "{{count}} TB",
         "tera_byte_other": "{{count}} TB"
       },
       "table_columns": {
@@ -656,11 +655,11 @@
         "move_face": "Mover rosto",
         "set_as_avatar": "Escolher como avatar"
       },
-      "confirm_image_detach": "Tem certeza de que deseja separar esta imagem?",
-      "title": "Pessoas",
       "avatar_current": "Avatar atual",
+      "avatar_update_error": "Não foi possível atualizar o avatar. Tente novamente.",
       "avatar_updated": "Avatar atualizado",
-      "avatar_update_error": "Não foi possível atualizar o avatar. Tente novamente."
+      "confirm_image_detach": "Tem certeza de que deseja separar esta imagem?",
+      "title": "Pessoas"
     },
     "sharing": {
       "add_share": "Adicionar partilha",

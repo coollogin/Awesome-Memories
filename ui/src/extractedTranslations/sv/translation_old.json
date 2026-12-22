@@ -23,6 +23,15 @@
       }
     }
   },
+  "login_page": {
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "Sökväg till bild"
+        }
+      }
+    }
+  },
   "people_page": {
     "action_label": {
       "change_label": null,
@@ -79,6 +88,7 @@
         "title": null
       }
     },
+    "recognize_unlabeled_faces_success": "Identifierade ansikten: {{count}}",
     "table": {
       "select_face_group": {
         "search_faces_placeholder": null
@@ -98,6 +108,9 @@
     "title": null
   },
   "settings": {
+    "scanner": {
+      "title": "Skanner"
+    },
     "thumbnails": {
       "method": {
         "description": "",
@@ -112,6 +125,9 @@
         "label": ""
       },
       "title": ""
+    },
+    "user_preferences": {
+      "title": "Användarinställningar"
     },
     "users": {
       "table": {

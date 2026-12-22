@@ -210,7 +210,6 @@
     "initial_setup": {
       "field": {
         "photo_path": {
-          "label": "相片路徑",
           "placeholder": "/path/to/photos"
         },
         "submit": "設定 Awesome Memories"
@@ -283,7 +282,7 @@
     "recognize_unlabeled_faces_button": "辨識未標示的人臉",
     "recognize_unlabeled_faces_error": "無法辨識未標記的臉孔，請重試。",
     "recognize_unlabeled_faces_recognizing": "正在辨識...",
-    "recognize_unlabeled_faces_success": "已辨識臉孔：{{count}}",
+    "recognize_unlabeled_faces_success_other": "已辨識臉孔：{{count}}",
     "tableselect_face_group": {
       "search_faces_placeholder": "搜尋人臉..."
     },
@@ -302,9 +301,9 @@
   },
   "search_page": {
     "empty_query": "輸入搜尋內容",
-    "title": "搜尋結果",
     "scoped_hint": "正在此相簿及其子相簿中搜尋",
-    "search_everywhere": "全域搜尋"
+    "search_everywhere": "全域搜尋",
+    "title": "搜尋結果"
   },
   "settings": {
     "account": {
@@ -393,7 +392,6 @@
       "status_progress_label": "掃描進度",
       "status_scanning_button": "掃描中…",
       "status_scanning_title": "正在掃描",
-      "title": "掃描器",
       "title_panel": "媒體庫掃描器"
     },
     "sections": {
@@ -445,8 +443,7 @@
           "label": "淺色"
         },
         "title": "佈景主題偏好設定"
-      },
-      "title": "使用者偏好設定"
+      }
     },
     "users": {
       "add_user": {
@@ -650,11 +647,11 @@
         "move_face": "移動人臉",
         "set_as_avatar": "設為頭像"
       },
-      "confirm_image_detach": "您確定要移除這張相片嗎？",
-      "title": "人物",
       "avatar_current": "目前頭像",
+      "avatar_update_error": "無法更新頭像，請再試一次。",
       "avatar_updated": "頭像已更新",
-      "avatar_update_error": "無法更新頭像，請再試一次。"
+      "confirm_image_detach": "您確定要移除這張相片嗎？",
+      "title": "人物"
     },
     "sharing": {
       "add_share": "新增分享",

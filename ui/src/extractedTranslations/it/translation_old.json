@@ -23,6 +23,15 @@
       }
     }
   },
+  "login_page": {
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "Percorso foto"
+        }
+      }
+    }
+  },
   "people_page": {
     "action_label": {
       "change_label": null,
@@ -51,6 +60,7 @@
         "title": "Unisci immagini volto"
       }
     },
+    "recognize_unlabeled_faces_success": "Volti riconosciuti: {{count}}",
     "table": {
       "select_face_group": {
         "search_faces_placeholder": "Cerca volti..."
@@ -67,6 +77,9 @@
     }
   },
   "settings": {
+    "scanner": {
+      "title": "Scansioni"
+    },
     "thumbnails": {
       "method": {
         "description": "",
@@ -81,6 +94,9 @@
         "label": ""
       },
       "title": ""
+    },
+    "user_preferences": {
+      "title": "Preferenze utente"
     },
     "users": {
       "table": {

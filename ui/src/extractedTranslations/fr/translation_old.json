@@ -19,6 +19,15 @@
       }
     }
   },
+  "login_page": {
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "Chemin des photos"
+        }
+      }
+    }
+  },
   "people_page": {
     "face_group": {
       "action": {
@@ -69,6 +78,7 @@
         "title": null
       }
     },
+    "recognize_unlabeled_faces_success": "Visages reconnus : {{count}}",
     "table": {
       "select_face_group": {
         "search_faces_placeholder": null
@@ -79,6 +89,9 @@
     }
   },
   "settings": {
+    "scanner": {
+      "title": "Analyse"
+    },
     "thumbnails": {
       "method": {
         "description": "",
@@ -93,6 +106,9 @@
         "label": ""
       },
       "title": ""
+    },
+    "user_preferences": {
+      "title": "Préférences Utilisateur"
     },
     "users": {
       "table": {

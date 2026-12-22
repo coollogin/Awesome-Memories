@@ -23,6 +23,15 @@
       }
     }
   },
+  "login_page": {
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "Ścieżka zdjęcia"
+        }
+      }
+    }
+  },
   "people_page": {
     "action_label": {
       "change_label": null,
@@ -79,6 +88,7 @@
         "title": null
       }
     },
+    "recognize_unlabeled_faces_success": "Rozpoznane twarze: {{count}}",
     "table": {
       "select_face_group": {
         "search_faces_placeholder": null
@@ -95,6 +105,9 @@
     }
   },
   "settings": {
+    "scanner": {
+      "title": "Skaner"
+    },
     "thumbnails": {
       "method": {
         "description": "",
@@ -109,6 +122,9 @@
         "label": ""
       },
       "title": ""
+    },
+    "user_preferences": {
+      "title": "Preferencje użytkownika"
     },
     "users": {
       "table": {

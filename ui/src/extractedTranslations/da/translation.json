@@ -210,7 +210,6 @@
     "initial_setup": {
       "field": {
         "photo_path": {
-          "label": "Billedesti",
           "placeholder": "/sti/til/billeder"
         },
         "submit": "Opsæt Awesome Memories"
@@ -283,7 +282,8 @@
     "recognize_unlabeled_faces_button": "Genkend ikke navngivede ansigter",
     "recognize_unlabeled_faces_error": "Kunne ikke genkende umærkede ansigter. Prøv igen.",
     "recognize_unlabeled_faces_recognizing": "Genkender...",
-    "recognize_unlabeled_faces_success": "Genkendte ansigter: {{count}}",
+    "recognize_unlabeled_faces_success_one": "Genkendte ansigter: {{count}}",
+    "recognize_unlabeled_faces_success_other": "Genkendte ansigter: {{count}}",
     "tableselect_face_group": {
       "search_faces_placeholder": "Søg ansigter..."
     },
@@ -302,9 +302,9 @@
   },
   "search_page": {
     "empty_query": "Indtast en søgeforespørgsel",
-    "title": "Søgeresultater",
     "scoped_hint": "Søger i dette album og dets underalbum",
-    "search_everywhere": "Søg overalt"
+    "search_everywhere": "Søg overalt",
+    "title": "Søgeresultater"
   },
   "settings": {
     "account": {
@@ -393,7 +393,6 @@
       "status_progress_label": "Scannefremdrift",
       "status_scanning_button": "Scanner…",
       "status_scanning_title": "Scanner i gang",
-      "title": "Scanner",
       "title_panel": "Biblioteksscanner"
     },
     "sections": {
@@ -445,8 +444,7 @@
           "label": "Lys"
         },
         "title": "Temaindstillinger"
-      },
-      "title": "Brugerindstillinger"
+      }
     },
     "users": {
       "add_user": {
@@ -650,11 +648,11 @@
         "move_face": "Flyt person",
         "set_as_avatar": "Vælg som avatar"
       },
-      "confirm_image_detach": "Er du sikker på at du vil løsrive dette billede?",
-      "title": "Personer",
       "avatar_current": "Aktuel avatar",
+      "avatar_update_error": "Kunne ikke opdatere avataren. Prøv igen.",
       "avatar_updated": "Avatar opdateret",
-      "avatar_update_error": "Kunne ikke opdatere avataren. Prøv igen."
+      "confirm_image_detach": "Er du sikker på at du vil løsrive dette billede?",
+      "title": "Personer"
     },
     "sharing": {
       "add_share": "Tilføj deling",

@@ -19,6 +19,15 @@
       }
     }
   },
+  "login_page": {
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "Photo path"
+        }
+      }
+    }
+  },
   "people_page": {
     "face_group": {
       "action": {
@@ -41,6 +50,7 @@
         "title": "Merge Face Groups"
       }
     },
+    "recognize_unlabeled_faces_success": "Recognized faces: {{count}}",
     "table": {
       "select_face_group": {
         "search_faces_placeholder": "Search faces..."
@@ -51,6 +61,9 @@
     }
   },
   "settings": {
+    "scanner": {
+      "title": "Scanner"
+    },
     "thumbnails": {
       "method": {
         "description": "The filter to use when generating thumbnails",
@@ -65,6 +78,9 @@
         "label": "Downsampling method"
       },
       "title": "Thumbnail preferences"
+    },
+    "user_preferences": {
+      "title": "User preferences"
     },
     "users": {
       "table": {

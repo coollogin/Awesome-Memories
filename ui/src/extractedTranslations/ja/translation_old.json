@@ -1,0 +1,22 @@
+{
+  "login_page": {
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "写真の場所"
+        }
+      }
+    }
+  },
+  "people_page": {
+    "recognize_unlabeled_faces_success": "認識された顔: {{count}}"
+  },
+  "settings": {
+    "scanner": {
+      "title": "スキャン"
+    },
+    "user_preferences": {
+      "title": "ユーザー設定"
+    }
+  }
+}

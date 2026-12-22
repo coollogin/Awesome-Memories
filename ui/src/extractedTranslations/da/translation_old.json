@@ -19,6 +19,15 @@
       }
     }
   },
+  "login_page": {
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "Billedesti"
+        }
+      }
+    }
+  },
   "people_page": {
     "action_label": {
       "change_label": null,
@@ -47,6 +56,7 @@
         "title": "Vælg gruppe at flette med"
       }
     },
+    "recognize_unlabeled_faces_success": "Genkendte ansigter: {{count}}",
     "table": {
       "select_face_group": {
         "search_faces_placeholder": "Søg ansigter..."
@@ -57,6 +67,9 @@
     }
   },
   "settings": {
+    "scanner": {
+      "title": "Scanner"
+    },
     "thumbnails": {
       "method": {
         "description": "",
@@ -71,6 +84,9 @@
         "label": ""
       },
       "title": ""
+    },
+    "user_preferences": {
+      "title": "Brugerindstillinger"
     },
     "users": {
       "table": {

@@ -29,36 +29,6 @@ type BackupErrorKey =
   | 'export_failed'
   | 'network'
 
-const ERROR_KEYS: Record<BackupErrorKey, string> = {
-  invalid_file: 'database_backup.settings.error_invalid_file',
-  too_large: 'database_backup.settings.error_too_large',
-  busy: 'database_backup.settings.error_busy',
-  scanner_active: 'database_backup.settings.error_scanner_active',
-  unauthorized: 'database_backup.settings.error_unauthorized',
-  forbidden: 'database_backup.settings.error_forbidden',
-  unavailable: 'database_backup.settings.error_unavailable',
-  failed: 'database_backup.settings.error_failed',
-  export_failed: 'database_backup.settings.error_export_failed',
-  network: 'database_backup.settings.error_network',
-}
-
-const ERROR_FALLBACKS: Record<BackupErrorKey, string> = {
-  invalid_file:
-    'The selected file is not a valid Awesome Memories database backup for this database type.',
-  too_large: 'The backup file exceeds the maximum allowed size (4 GiB).',
-  busy: 'Another database backup or restore operation is already in progress.',
-  scanner_active:
-    'The library scanner is currently running. Wait for scanning to finish and try again.',
-  unauthorized: 'Your session has expired. Sign in again and retry.',
-  forbidden: 'You do not have permission to perform this operation.',
-  unavailable:
-    'The service is temporarily unavailable during database restore. Try again shortly.',
-  failed:
-    'Could not restore the database. The current database was not changed.',
-  export_failed: 'Could not create the database backup. Try again.',
-  network: 'Could not reach the server. Check your connection and try again.',
-}
-
 const errorKeyFor = (
   status: number | null,
   code: string | undefined,
@@ -151,8 +121,60 @@ const DatabaseBackupSection: React.FC<DatabaseBackupSectionProps> = ({
   const [summary, setSummary] = useState<RestoreSummary | null>(null)
 
   const busy = exporting || restoring
-  const translateError = (key: BackupErrorKey) =>
-    t(ERROR_KEYS[key], ERROR_FALLBACKS[key])
+  const translateError = (key: BackupErrorKey) => {
+    switch (key) {
+      case 'invalid_file':
+        return t(
+          'database_backup.settings.error_invalid_file',
+          'The selected file is not a valid Awesome Memories database backup for this database type.'
+        )
+      case 'too_large':
+        return t(
+          'database_backup.settings.error_too_large',
+          'The backup file exceeds the maximum allowed size (4 GiB).'
+        )
+      case 'busy':
+        return t(
+          'database_backup.settings.error_busy',
+          'Another database backup or restore operation is already in progress.'
+        )
+      case 'scanner_active':
+        return t(
+          'database_backup.settings.error_scanner_active',
+          'The library scanner is currently running. Wait for scanning to finish and try again.'
+        )
+      case 'unauthorized':
+        return t(
+          'database_backup.settings.error_unauthorized',
+          'Your session has expired. Sign in again and retry.'
+        )
+      case 'forbidden':
+        return t(
+          'database_backup.settings.error_forbidden',
+          'You do not have permission to perform this operation.'
+        )
+      case 'unavailable':
+        return t(
+          'database_backup.settings.error_unavailable',
+          'The service is temporarily unavailable during database restore. Try again shortly.'
+        )
+      case 'failed':
+        return t(
+          'database_backup.settings.error_failed',
+          'Could not restore the database. The current database was not changed.'
+        )
+      case 'export_failed':
+        return t(
+          'database_backup.settings.error_export_failed',
+          'Could not create the database backup. Try again.'
+        )
+      case 'network':
+        return t(
+          'database_backup.settings.error_network',
+          'Could not reach the server. Check your connection and try again.'
+        )
+    }
+  }
 
   const handleExport = async () => {
     setExporting(true)

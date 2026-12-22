@@ -1,0 +1,22 @@
+{
+  "login_page": {
+    "initial_setup": {
+      "field": {
+        "photo_path": {
+          "label": "Fotoğraf yolu"
+        }
+      }
+    }
+  },
+  "people_page": {
+    "recognize_unlabeled_faces_success": "Tanınan yüzler: {{count}}"
+  },
+  "settings": {
+    "scanner": {
+      "title": "Tarayıcı"
+    },
+    "user_preferences": {
+      "title": "Kullanıcı tercihleri"
+    }
+  }
+}

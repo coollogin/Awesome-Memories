@@ -210,7 +210,6 @@
     "initial_setup": {
       "field": {
         "photo_path": {
-          "label": "Argazkien bidea",
           "placeholder": "/argazkiak/dauden/direktorioa"
         },
         "submit": "Konfiguratu Awesome Memories"
@@ -283,7 +282,8 @@
     "recognize_unlabeled_faces_button": "Antzeman etiketarik gabeko aurpegiak",
     "recognize_unlabeled_faces_error": "Ezin izan dira etiketatu gabeko aurpegiak ezagutu. Saiatu berriro.",
     "recognize_unlabeled_faces_recognizing": "Ezagutzen...",
-    "recognize_unlabeled_faces_success": "Ezagututako aurpegiak: {{count}}",
+    "recognize_unlabeled_faces_success_one": "Ezagututako aurpegiak: {{count}}",
+    "recognize_unlabeled_faces_success_other": "Ezagututako aurpegiak: {{count}}",
     "tableselect_face_group": {
       "search_faces_placeholder": "Bilatu aurpegiak…"
     },
@@ -302,9 +302,9 @@
   },
   "search_page": {
     "empty_query": "Idatzi bilaketa-kontsulta bat",
-    "title": "Bilaketa-emaitzak",
     "scoped_hint": "Bilatzen album honetan eta azpialbumetan",
-    "search_everywhere": "Bilatu leku guztietan"
+    "search_everywhere": "Bilatu leku guztietan",
+    "title": "Bilaketa-emaitzak"
   },
   "settings": {
     "account": {
@@ -393,7 +393,6 @@
       "status_progress_label": "Eskaneatzearen aurrerapena",
       "status_scanning_button": "Eskaneatzen…",
       "status_scanning_title": "Eskaneatzea abian da",
-      "title": "Azterketa",
       "title_panel": "Liburutegi eskanerra"
     },
     "sections": {
@@ -445,8 +444,7 @@
           "label": "Argia"
         },
         "title": "Itxura-aukerak"
-      },
-      "title": "Erabiltzaile-ezarpenak"
+      }
     },
     "users": {
       "add_user": {
@@ -650,11 +648,11 @@
         "move_face": "Mugitu aurpegia",
         "set_as_avatar": "Avatar gisa aukeratu"
       },
-      "confirm_image_detach": "Ziur al zaude irudi hau kendu nahi duzula?",
-      "title": "Jendea",
       "avatar_current": "Uneko avatarra",
+      "avatar_update_error": "Ezin izan da avatarra eguneratu. Saiatu berriro.",
       "avatar_updated": "Avatarra eguneratu da",
-      "avatar_update_error": "Ezin izan da avatarra eguneratu. Saiatu berriro."
+      "confirm_image_detach": "Ziur al zaude irudi hau kendu nahi duzula?",
+      "title": "Jendea"
     },
     "sharing": {
       "add_share": "Gehitu partekatzeak",

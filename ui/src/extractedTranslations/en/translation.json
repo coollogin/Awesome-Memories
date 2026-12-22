@@ -210,7 +210,6 @@
     "initial_setup": {
       "field": {
         "photo_path": {
-          "label": "Photo path",
           "placeholder": "/path/to/photos"
         },
         "submit": "Setup Awesome Memories"
@@ -283,7 +282,8 @@
     "recognize_unlabeled_faces_button": "Recognize unlabeled faces",
     "recognize_unlabeled_faces_error": "Could not recognize unlabeled faces. Please try again.",
     "recognize_unlabeled_faces_recognizing": "Recognizing...",
-    "recognize_unlabeled_faces_success": "Recognized faces: {{count}}",
+    "recognize_unlabeled_faces_success_one": "Recognized faces: {{count}}",
+    "recognize_unlabeled_faces_success_other": "Recognized faces: {{count}}",
     "tableselect_face_group": {
       "search_faces_placeholder": "Search faces..."
     },
@@ -302,9 +302,9 @@
   },
   "search_page": {
     "empty_query": "Enter a search query",
-    "title": "Search results",
     "scoped_hint": "Searching in this album and its subalbums",
-    "search_everywhere": "Search everywhere"
+    "search_everywhere": "Search everywhere",
+    "title": "Search results"
   },
   "settings": {
     "account": {
@@ -393,7 +393,6 @@
       "status_progress_label": "Scanning progress",
       "status_scanning_button": "Scanning…",
       "status_scanning_title": "Scanning in progress",
-      "title": "Scanner",
       "title_panel": "Library scanner"
     },
     "sections": {
@@ -445,8 +444,7 @@
           "label": "Light"
         },
         "title": "Theme preferences"
-      },
-      "title": "User preferences"
+      }
     },
     "users": {
       "add_user": {
@@ -650,11 +648,11 @@
         "move_face": "Move face",
         "set_as_avatar": "Set as avatar"
       },
-      "confirm_image_detach": "Are you sure you want to detach this image?",
-      "title": "People",
       "avatar_current": "Current avatar",
+      "avatar_update_error": "Could not update avatar. Please try again.",
       "avatar_updated": "Avatar updated",
-      "avatar_update_error": "Could not update avatar. Please try again."
+      "confirm_image_detach": "Are you sure you want to detach this image?",
+      "title": "People"
     },
     "sharing": {
       "add_share": "Add shares",
