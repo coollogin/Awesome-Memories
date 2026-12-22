@@ -13,6 +13,8 @@ type FaceGroup {
   label: String
   "Whether this face group is hidden from the People page and future recognition"
   hidden: Boolean!
+  "The face chosen as the avatar of this face group"
+  avatarImageFace: ImageFace
   imageFaces(paginate: Pagination): [ImageFace!]!
   "The total number of images in this collection"
   imageFaceCount: Int!
@@ -46,6 +48,9 @@ extend type Mutation {
 
   "Hide or restore a face group without deleting its faces"
   setFaceGroupHidden(faceGroupID: ID!, hidden: Boolean!): FaceGroup! @isAdmin
+
+  "Choose which face of a face group is used as its avatar"
+  setFaceGroupAvatar(faceGroupID: ID!, imageFaceID: ID!): FaceGroup! @isAdmin
 
   "Merge two face groups into a single one, all ImageFaces from source will be moved to destination"
   combineFaceGroups(destinationFaceGroupID: ID!, sourceFaceGroupIDs: [ID!]!): FaceGroup! @isAdmin

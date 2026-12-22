@@ -647,10 +647,14 @@
       "action_label": {
         "detach_image": "Bilder ablösen",
         "merge_face": "Gesichter zusammenführen",
-        "move_face": "Gesicht verschieben"
+        "move_face": "Gesicht verschieben",
+        "set_as_avatar": "Als Avatar auswählen"
       },
       "confirm_image_detach": "Ablösen",
-      "title": "Bilder ablösen"
+      "title": "Bilder ablösen",
+      "avatar_current": "Aktueller Avatar",
+      "avatar_updated": "Avatar aktualisiert",
+      "avatar_update_error": "Avatar konnte nicht aktualisiert werden. Bitte erneut versuchen."
     },
     "sharing": {
       "add_share": "Freigabe hinzufügen",

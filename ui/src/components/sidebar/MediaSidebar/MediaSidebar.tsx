@@ -105,6 +105,9 @@ export const SIDEBAR_MEDIA_QUERY = gql`
           id
           label
           imageFaceCount
+          avatarImageFace {
+            id
+          }
         }
         media {
           id

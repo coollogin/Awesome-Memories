@@ -114,11 +114,12 @@ type ComplexityRoot struct {
 	}
 
 	FaceGroup struct {
-		Hidden         func(childComplexity int) int
-		ID             func(childComplexity int) int
-		ImageFaceCount func(childComplexity int) int
-		ImageFaces     func(childComplexity int, paginate *models.Pagination) int
-		Label          func(childComplexity int) int
+		AvatarImageFace func(childComplexity int) int
+		Hidden          func(childComplexity int) int
+		ID              func(childComplexity int) int
+		ImageFaceCount  func(childComplexity int) int
+		ImageFaces      func(childComplexity int, paginate *models.Pagination) int
+		Label           func(childComplexity int) int
 	}
 
 	FaceRectangle struct {
@@ -296,6 +297,7 @@ type ComplexityRoot struct {
 		SetAlbumCover                 func(childComplexity int, coverID int) int
 		SetAlbumFaceRecognitionMode   func(childComplexity int, albumID int, mode models.FaceRecognitionMode) int
 		SetExpireShareToken           func(childComplexity int, token string, expire *time.Time) int
+		SetFaceGroupAvatar            func(childComplexity int, faceGroupID int, imageFaceID int) int
 		SetFaceGroupHidden            func(childComplexity int, faceGroupID int, hidden bool) int
 		SetFaceGroupLabel             func(childComplexity int, faceGroupID int, label *string) int
 		SetMediaDefaultDescription    func(childComplexity int, mediaID int, lang string, expectedRevision int) int
@@ -468,6 +470,7 @@ type AlbumACLEntryResolver interface {
 	Deny(ctx context.Context, obj *models.AlbumACLEntry) ([]models.AlbumPermission, error)
 }
 type FaceGroupResolver interface {
+	AvatarImageFace(ctx context.Context, obj *models.FaceGroup) (*models.ImageFace, error)
 	ImageFaces(ctx context.Context, obj *models.FaceGroup, paginate *models.Pagination) ([]*models.ImageFace, error)
 	ImageFaceCount(ctx context.Context, obj *models.FaceGroup) (int, error)
 }
@@ -512,6 +515,7 @@ type MutationResolver interface {
 	SetAlbumFaceRecognitionMode(ctx context.Context, albumID int, mode models.FaceRecognitionMode) (*models.Album, error)
 	SetFaceGroupLabel(ctx context.Context, faceGroupID int, label *string) (*models.FaceGroup, error)
 	SetFaceGroupHidden(ctx context.Context, faceGroupID int, hidden bool) (*models.FaceGroup, error)
+	SetFaceGroupAvatar(ctx context.Context, faceGroupID int, imageFaceID int) (*models.FaceGroup, error)
 	CombineFaceGroups(ctx context.Context, destinationFaceGroupID int, sourceFaceGroupIDs []int) (*models.FaceGroup, error)
 	MoveImageFaces(ctx context.Context, imageFaceIDs []int, destinationFaceGroupID int) (*models.FaceGroup, error)
 	RecognizeUnlabeledFaces(ctx context.Context) ([]*models.ImageFace, error)
@@ -877,6 +881,12 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.EffectiveAlbumPermission.Source(childComplexity), true
 
+	case "FaceGroup.avatarImageFace":
+		if e.ComplexityRoot.FaceGroup.AvatarImageFace == nil {
+			break
+		}
+
+		return e.ComplexityRoot.FaceGroup.AvatarImageFace(childComplexity), true
 	case "FaceGroup.hidden":
 		if e.ComplexityRoot.FaceGroup.Hidden == nil {
 			break
@@ -1793,6 +1803,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.SetExpireShareToken(childComplexity, args["token"].(string), args["expire"].(*time.Time)), true
+	case "Mutation.setFaceGroupAvatar":
+		if e.ComplexityRoot.Mutation.SetFaceGroupAvatar == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_setFaceGroupAvatar_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.SetFaceGroupAvatar(childComplexity, args["faceGroupID"].(int), args["imageFaceID"].(int)), true
 	case "Mutation.setFaceGroupHidden":
 		if e.ComplexityRoot.Mutation.SetFaceGroupHidden == nil {
 			break
@@ -2879,6 +2900,8 @@ func (ec *executionContext) childFields_FaceGroup(ctx context.Context, field gra
 		return ec.fieldContext_FaceGroup_label(ctx, field)
 	case "hidden":
 		return ec.fieldContext_FaceGroup_hidden(ctx, field)
+	case "avatarImageFace":
+		return ec.fieldContext_FaceGroup_avatarImageFace(ctx, field)
 	case "imageFaces":
 		return ec.fieldContext_FaceGroup_imageFaces(ctx, field)
 	case "imageFaceCount":
@@ -4092,6 +4115,28 @@ func (ec *executionContext) field_Mutation_setExpireShareToken_args(ctx context.
 		return nil, err
 	}
 	args["expire"] = arg1
+	return args, nil
+}
+
+func (ec *executionContext) field_Mutation_setFaceGroupAvatar_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
+	var err error
+	args := map[string]any{}
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "faceGroupID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["faceGroupID"] = arg0
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "imageFaceID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
+	if err != nil {
+		return nil, err
+	}
+	args["imageFaceID"] = arg1
 	return args, nil
 }
 
@@ -6187,6 +6232,38 @@ func (ec *executionContext) _FaceGroup_hidden(ctx context.Context, field graphql
 }
 func (ec *executionContext) fieldContext_FaceGroup_hidden(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("FaceGroup", field, false, false, "Boolean")
+}
+
+func (ec *executionContext) _FaceGroup_avatarImageFace(ctx context.Context, field graphql.CollectedField, obj *models.FaceGroup) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_FaceGroup_avatarImageFace(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return ec.Resolvers.FaceGroup().AvatarImageFace(ctx, obj)
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *models.ImageFace) graphql.Marshaler {
+			return ec.marshalOImageFace2ᚖgithubᚗcomᚋphotoviewᚋphotoviewᚋapiᚋgraphqlᚋmodelsᚐImageFace(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_FaceGroup_avatarImageFace(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "FaceGroup",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_ImageFace(ctx, field)
+		},
+	}
+	return fc, nil
 }
 
 func (ec *executionContext) _FaceGroup_imageFaces(ctx context.Context, field graphql.CollectedField, obj *models.FaceGroup) (ret graphql.Marshaler) {
@@ -9402,6 +9479,63 @@ func (ec *executionContext) fieldContext_Mutation_setFaceGroupHidden(ctx context
 	}()
 	ctx = graphql.WithFieldContext(ctx, fc)
 	if fc.Args, err = ec.field_Mutation_setFaceGroupHidden_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
+		ec.Error(ctx, err)
+		return fc, err
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _Mutation_setFaceGroupAvatar(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_setFaceGroupAvatar(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().SetFaceGroupAvatar(ctx, fc.Args["faceGroupID"].(int), fc.Args["imageFaceID"].(int))
+		},
+		func(ctx context.Context, next graphql.Resolver) graphql.Resolver {
+			directive0 := next
+
+			directive1 := func(ctx context.Context) (any, error) {
+				if ec.Directives.IsAdmin == nil {
+					var zeroVal *models.FaceGroup
+					return zeroVal, errors.New("directive isAdmin is not implemented")
+				}
+				return ec.Directives.IsAdmin(ctx, nil, directive0)
+			}
+
+			next = directive1
+			return next
+		},
+		func(ctx context.Context, selections ast.SelectionSet, v *models.FaceGroup) graphql.Marshaler {
+			return ec.marshalNFaceGroup2ᚖgithubᚗcomᚋphotoviewᚋphotoviewᚋapiᚋgraphqlᚋmodelsᚐFaceGroup(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_setFaceGroupAvatar(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "Mutation",
+		Field:      field,
+		IsMethod:   true,
+		IsResolver: true,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.childFields_FaceGroup(ctx, field)
+		},
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = ec.Recover(ctx, r)
+			ec.Error(ctx, err)
+		}
+	}()
+	ctx = graphql.WithFieldContext(ctx, fc)
+	if fc.Args, err = ec.field_Mutation_setFaceGroupAvatar_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
 		ec.Error(ctx, err)
 		return fc, err
 	}
@@ -15701,6 +15835,12 @@ func (ec *executionContext) _FaceGroup(ctx context.Context, sel ast.SelectionSet
 			if out.Values[i] == graphql.Null {
 				atomic.AddUint32(&out.Invalids, 1)
 			}
+		case "avatarImageFace":
+			out.ResolveConcurrently(ec.OperationContext, &deferred, i,
+				true, false,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._FaceGroup_avatarImageFace(ctx, field, obj)
+				})
 		case "imageFaces":
 			out.ResolveConcurrently(ec.OperationContext, &deferred, i,
 				true, true,
@@ -16805,6 +16945,13 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 		case "setFaceGroupHidden":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_setFaceGroupHidden(ctx, field)
+			})
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "setFaceGroupAvatar":
+			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
+				return ec._Mutation_setFaceGroupAvatar(ctx, field)
 			})
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
@@ -19244,6 +19391,13 @@ func (ec *executionContext) marshalOID2ᚖint(ctx context.Context, sel ast.Selec
 	_ = ctx
 	res := graphql.MarshalIntID(*v)
 	return res
+}
+
+func (ec *executionContext) marshalOImageFace2ᚖgithubᚗcomᚋphotoviewᚋphotoviewᚋapiᚋgraphqlᚋmodelsᚐImageFace(ctx context.Context, sel ast.SelectionSet, v *models.ImageFace) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	return ec._ImageFace(ctx, sel, v)
 }
 
 func (ec *executionContext) unmarshalOInt2ᚖint(ctx context.Context, v any) (*int, error) {

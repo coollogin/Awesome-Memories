@@ -1,10 +1,15 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import { gql, useMutation } from '@apollo/client'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
 import FaceCircleImage from '../../../Pages/PeoplePage/FaceCircleImage'
 import { SidebarSection } from '../SidebarComponents'
 import { MediaSidebarMedia, SIDEBAR_MEDIA_QUERY } from './MediaSidebar'
 import { sidebarMediaQuery_media_faces } from './__generated__/sidebarMediaQuery'
+import {
+  setFaceGroupAvatar,
+  setFaceGroupAvatarVariables,
+} from './__generated__/setFaceGroupAvatar'
 
 import { ReactComponent as PeopleDotsIcon } from './icons/peopleDotsIcon.svg'
 import { Menu } from '@headlessui/react'
@@ -18,6 +23,17 @@ import { useDetachImageFaces } from '../../../Pages/PeoplePage/SingleFaceGroup/D
 import MoveImageFacesModal from '../../../Pages/PeoplePage/SingleFaceGroup/MoveImageFacesModal'
 import { FaceDetails } from '../../../Pages/PeoplePage/PeoplePage'
 import { useIsAdmin } from '../../routes/AuthorizedRoute'
+
+export const SET_FACE_GROUP_AVATAR_MUTATION = gql`
+  mutation setFaceGroupAvatar($faceGroupID: ID!, $imageFaceID: ID!) {
+    setFaceGroupAvatar(faceGroupID: $faceGroupID, imageFaceID: $imageFaceID) {
+      id
+      avatarImageFace {
+        id
+      }
+    }
+  }
+`
 
 type PersonMoreMenuItemProps = {
   label: string
@@ -171,7 +187,44 @@ const MediaSidebarPerson = ({
   menuFlipped,
   canManage,
 }: MediaSidebarFaceProps) => {
+  const { t } = useTranslation()
   const [changeLabel, setChangeLabel] = useState(false)
+  const [avatarStatus, setAvatarStatus] = useState<
+    'idle' | 'success' | 'error'
+  >('idle')
+  const [selectedAvatarFaceID, setSelectedAvatarFaceID] = useState<
+    string | null
+  >(null)
+  const [setFaceGroupAvatar, { loading: settingAvatar }] = useMutation<
+    setFaceGroupAvatar,
+    setFaceGroupAvatarVariables
+  >(SET_FACE_GROUP_AVATAR_MUTATION)
+
+  const avatarImageFaceID = face.faceGroup.avatarImageFace?.id ?? null
+
+  useEffect(() => {
+    setSelectedAvatarFaceID(null)
+  }, [avatarImageFaceID])
+
+  const canSelectAvatar = canManage && face.faceGroup.label !== null
+  const isCurrentAvatar =
+    (selectedAvatarFaceID ?? avatarImageFaceID) === face.id
+
+  const handleSetAvatar = async () => {
+    setAvatarStatus('idle')
+    try {
+      await setFaceGroupAvatar({
+        variables: {
+          faceGroupID: face.faceGroup.id,
+          imageFaceID: face.id,
+        },
+      })
+      setSelectedAvatarFaceID(face.id)
+      setAvatarStatus('success')
+    } catch {
+      setAvatarStatus('error')
+    }
+  }
 
   return (
     <li className="flex flex-col items-center">
@@ -196,6 +249,45 @@ const MediaSidebarPerson = ({
           />
         )}
       </div>
+      {canSelectAvatar && (
+        <div className="mt-1 flex w-full flex-col items-center gap-1">
+          <button
+            type="button"
+            disabled={isCurrentAvatar || settingAvatar}
+            onClick={() => {
+              void handleSetAvatar()
+            }}
+            className={
+              isCurrentAvatar
+                ? 'w-full rounded-lg border border-emerald-200 bg-emerald-50 px-1.5 py-1.5 text-center text-xs font-semibold leading-tight text-emerald-800 disabled:cursor-default disabled:opacity-100 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200'
+                : 'w-full rounded-lg border border-transparent bg-blue-600 px-1.5 py-1.5 text-center text-xs font-semibold leading-tight text-white transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-blue-600 dark:hover:bg-blue-500'
+            }
+          >
+            {isCurrentAvatar
+              ? t('sidebar.people.avatar_current', 'Current avatar')
+              : t('sidebar.people.action_label.set_as_avatar', 'Set as avatar')}
+          </button>
+          {avatarStatus === 'success' && (
+            <span
+              role="status"
+              className="text-center text-xs font-medium text-emerald-700 dark:text-emerald-300"
+            >
+              {t('sidebar.people.avatar_updated', 'Avatar updated')}
+            </span>
+          )}
+          {avatarStatus === 'error' && (
+            <span
+              role="alert"
+              className="text-center text-xs font-medium text-red-700 dark:text-red-300"
+            >
+              {t(
+                'sidebar.people.avatar_update_error',
+                'Could not update avatar. Please try again.'
+              )}
+            </span>
+          )}
+        </div>
+      )}
     </li>
   )
 }

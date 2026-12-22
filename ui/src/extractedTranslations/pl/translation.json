@@ -659,10 +659,14 @@
       "action_label": {
         "detach_image": "Odłącz zdjęcie",
         "merge_face": "Połącz twarz",
-        "move_face": "Przesuń twarz"
+        "move_face": "Przesuń twarz",
+        "set_as_avatar": "Ustaw jako avatar"
       },
       "confirm_image_detach": "Czy na pewno chcesz odłączyć to zdjęcie?",
-      "title": "Ludzie"
+      "title": "Ludzie",
+      "avatar_current": "Bieżący avatar",
+      "avatar_updated": "Avatar zaktualizowany",
+      "avatar_update_error": "Nie udało się zaktualizować awatara. Spróbuj ponownie."
     },
     "sharing": {
       "add_share": "Dodaj udział",

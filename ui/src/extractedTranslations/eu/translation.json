@@ -647,10 +647,14 @@
       "action_label": {
         "detach_image": "Kendu irudia",
         "merge_face": "Bateratu aurpegia",
-        "move_face": "Mugitu aurpegia"
+        "move_face": "Mugitu aurpegia",
+        "set_as_avatar": "Avatar gisa aukeratu"
       },
       "confirm_image_detach": "Ziur al zaude irudi hau kendu nahi duzula?",
-      "title": "Jendea"
+      "title": "Jendea",
+      "avatar_current": "Uneko avatarra",
+      "avatar_updated": "Avatarra eguneratu da",
+      "avatar_update_error": "Ezin izan da avatarra eguneratu. Saiatu berriro."
     },
     "sharing": {
       "add_share": "Gehitu partekatzeak",

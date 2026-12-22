@@ -659,10 +659,14 @@
       "action_label": {
         "detach_image": "Отделить изображение",
         "merge_face": "Объединить лица",
-        "move_face": "Переместить лицо"
+        "move_face": "Переместить лицо",
+        "set_as_avatar": "Выбрать в качестве аватара"
       },
       "confirm_image_detach": "Вы уверены, что хотите отделить это изображение?",
-      "title": "Люди"
+      "title": "Люди",
+      "avatar_current": "Текущий аватар",
+      "avatar_updated": "Аватар обновлён",
+      "avatar_update_error": "Не удалось обновить аватар. Попробуйте ещё раз."
     },
     "sharing": {
       "add_share": "Поделится",

@@ -647,10 +647,14 @@
       "action_label": {
         "detach_image": "Detach image",
         "merge_face": "Merge face",
-        "move_face": "Move face"
+        "move_face": "Move face",
+        "set_as_avatar": "Set as avatar"
       },
       "confirm_image_detach": "Are you sure you want to detach this image?",
-      "title": "People"
+      "title": "People",
+      "avatar_current": "Current avatar",
+      "avatar_updated": "Avatar updated",
+      "avatar_update_error": "Could not update avatar. Please try again."
     },
     "sharing": {
       "add_share": "Add shares",

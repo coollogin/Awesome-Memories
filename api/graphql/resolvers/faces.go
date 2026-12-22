@@ -17,6 +17,47 @@ import (
 	"gorm.io/gorm"
 )
 
+// AvatarImageFace is the resolver for the avatarImageFace field.
+func (r *faceGroupResolver) AvatarImageFace(ctx context.Context, obj *models.FaceGroup) (*models.ImageFace, error) {
+	db := r.DB(ctx)
+	user := auth.UserFromContext(ctx)
+	if user == nil {
+		return nil, errors.New("unauthorized")
+	}
+
+	if face_detection.GlobalFaceDetector == nil {
+		return nil, ErrFaceDetectorNotInitialized
+	}
+
+	if obj.AvatarImageFaceID == nil {
+		return nil, nil
+	}
+
+	readAlbumIDs, err := r.ACL(ctx).AccessibleAlbumIDs(user, authorization.PermissionRead)
+	if err != nil {
+		return nil, err
+	}
+	if len(readAlbumIDs) == 0 {
+		return nil, nil
+	}
+
+	var imageFace models.ImageFace
+	err = db.
+		Joins("JOIN media ON media.id = image_faces.media_id").
+		Where("image_faces.id = ?", *obj.AvatarImageFaceID).
+		Where("image_faces.face_group_id = ?", obj.ID).
+		Where("media.album_id IN ?", readAlbumIDs).
+		First(&imageFace).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+
+	return &imageFace, nil
+}
+
 // ImageFaces is the resolver for the imageFaces field.
 func (r *faceGroupResolver) ImageFaces(ctx context.Context, obj *models.FaceGroup, paginate *models.Pagination) ([]*models.ImageFace, error) {
 	db := r.DB(ctx)
@@ -40,7 +81,8 @@ func (r *faceGroupResolver) ImageFaces(ctx context.Context, obj *models.FaceGrou
 	query := db.
 		Joins("JOIN media ON media.id = image_faces.media_id").
 		Where(faceGroupIDIsQuestion, obj.ID).
-		Where("media.album_id IN ?", readAlbumIDs)
+		Where("media.album_id IN ?", readAlbumIDs).
+		Order("image_faces.id ASC")
 
 	query = models.FormatSQL(query, nil, paginate)
 
@@ -183,6 +225,47 @@ func (r *mutationResolver) SetFaceGroupHidden(ctx context.Context, faceGroupID i
 	return faceGroup, nil
 }
 
+// SetFaceGroupAvatar is the resolver for the setFaceGroupAvatar field.
+func (r *mutationResolver) SetFaceGroupAvatar(ctx context.Context, faceGroupID int, imageFaceID int) (*models.FaceGroup, error) {
+	db := r.DB(ctx)
+	user := auth.UserFromContext(ctx)
+	if user == nil {
+		return nil, errors.New("unauthorized")
+	}
+
+	if err := requireAdminResolver(ctx); err != nil {
+		return nil, err
+	}
+
+	if face_detection.GlobalFaceDetector == nil {
+		return nil, ErrFaceDetectorNotInitialized
+	}
+
+	faceGroup, err := userOwnedFaceGroup(db, user, faceGroupID)
+	if err != nil {
+		return nil, err
+	}
+
+	var imageFace models.ImageFace
+	if err := db.First(&imageFace, imageFaceID).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, errors.New("image face not found")
+		}
+		return nil, err
+	}
+	if imageFace.FaceGroupID != faceGroup.ID {
+		return nil, errors.New("image face does not belong to face group")
+	}
+
+	if err := db.Model(faceGroup).Update("avatar_image_face_id", imageFace.ID).Error; err != nil {
+		return nil, err
+	}
+	avatarID := imageFace.ID
+	faceGroup.AvatarImageFaceID = &avatarID
+
+	return faceGroup, nil
+}
+
 // CombineFaceGroups is the resolver for the combineFaceGroups field.
 func (r *mutationResolver) CombineFaceGroups(ctx context.Context, destinationFaceGroupID int, sourceFaceGroupIDs []int) (*models.FaceGroup, error) {
 	db := r.DB(ctx)
@@ -259,7 +342,7 @@ func (r *mutationResolver) CombineFaceGroups(ctx context.Context, destinationFac
 		if err != nil {
 			return err
 		}
-		return nil
+		return models.ClearInvalidFaceGroupAvatars(tx)
 	})
 
 	if updateError != nil {
@@ -335,7 +418,7 @@ func (r *mutationResolver) MoveImageFaces(ctx context.Context, imageFaceIDs []in
 			return err
 		}
 
-		return nil
+		return models.ClearInvalidFaceGroupAvatars(tx)
 	})
 
 	if transErr != nil {
@@ -423,7 +506,7 @@ func (r *mutationResolver) DetachImageFaces(ctx context.Context, imageFaceIDs []
 			return err
 		}
 
-		return nil
+		return models.ClearInvalidFaceGroupAvatars(tx)
 	})
 
 	if transactionError != nil {

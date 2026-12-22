@@ -647,10 +647,14 @@
       "action_label": {
         "detach_image": "Afbeelding loskoppelen",
         "merge_face": "Gezicht samenvoegen",
-        "move_face": "Gezicht verplaatsen"
+        "move_face": "Gezicht verplaatsen",
+        "set_as_avatar": "Als avatar kiezen"
       },
       "confirm_image_detach": "Weet je zeker dat je deze afbeelding wilt loskoppelen?",
-      "title": "Personen"
+      "title": "Personen",
+      "avatar_current": "Huidige avatar",
+      "avatar_updated": "Avatar bijgewerkt",
+      "avatar_update_error": "Kan avatar niet bijwerken. Probeer het opnieuw."
     },
     "sharing": {
       "add_share": "Share toevoegen",

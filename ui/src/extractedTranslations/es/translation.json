@@ -653,10 +653,14 @@
       "action_label": {
         "detach_image": "Separar imagen",
         "merge_face": "Combinar rostro",
-        "move_face": "Mover rostro"
+        "move_face": "Mover rostro",
+        "set_as_avatar": "Elegir como avatar"
       },
       "confirm_image_detach": "¿Seguro que quieres separar esta imagen?",
-      "title": "Personas"
+      "title": "Personas",
+      "avatar_current": "Avatar actual",
+      "avatar_updated": "Avatar actualizado",
+      "avatar_update_error": "No se pudo actualizar el avatar. Inténtalo de nuevo."
     },
     "sharing": {
       "add_share": "Añadir compartido",

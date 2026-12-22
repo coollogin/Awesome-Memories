@@ -647,10 +647,14 @@
       "action_label": {
         "detach_image": "Løsriv billede",
         "merge_face": "Sammenflet person",
-        "move_face": "Flyt person"
+        "move_face": "Flyt person",
+        "set_as_avatar": "Vælg som avatar"
       },
       "confirm_image_detach": "Er du sikker på at du vil løsrive dette billede?",
-      "title": "Personer"
+      "title": "Personer",
+      "avatar_current": "Aktuel avatar",
+      "avatar_updated": "Avatar opdateret",
+      "avatar_update_error": "Kunne ikke opdatere avataren. Prøv igen."
     },
     "sharing": {
       "add_share": "Tilføj deling",

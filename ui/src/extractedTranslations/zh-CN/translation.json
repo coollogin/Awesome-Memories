@@ -643,10 +643,14 @@
       "action_label": {
         "detach_image": "解除面孔标记",
         "merge_face": "合并面孔",
-        "move_face": "移动面孔"
+        "move_face": "移动面孔",
+        "set_as_avatar": "设为头像"
       },
       "confirm_image_detach": "您确认要取消该图片的面孔标记吗？",
-      "title": "人物"
+      "title": "人物",
+      "avatar_current": "当前头像",
+      "avatar_updated": "头像已更新",
+      "avatar_update_error": "无法更新头像，请重试。"
     },
     "sharing": {
       "add_share": "新增分享",

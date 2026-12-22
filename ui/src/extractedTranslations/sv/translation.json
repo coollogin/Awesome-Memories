@@ -647,10 +647,14 @@
       "action_label": {
         "detach_image": "Separera bild",
         "merge_face": "Slå samman ansikte",
-        "move_face": "Flytta ansikte"
+        "move_face": "Flytta ansikte",
+        "set_as_avatar": "Välj som avatar"
       },
       "confirm_image_detach": "Är du säker på att du vill separera den här bilden?",
-      "title": "Personer"
+      "title": "Personer",
+      "avatar_current": "Aktuell avatar",
+      "avatar_updated": "Avataren uppdaterades",
+      "avatar_update_error": "Det gick inte att uppdatera avataren. Försök igen."
     },
     "sharing": {
       "add_share": "Dela",

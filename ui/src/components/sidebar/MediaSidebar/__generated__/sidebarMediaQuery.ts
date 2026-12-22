@@ -159,6 +159,11 @@ export interface sidebarMediaQuery_media_faces_rectangle {
   maxY: number;
 }
 
+export interface sidebarMediaQuery_media_faces_faceGroup_avatarImageFace {
+  __typename: "ImageFace";
+  id: string;
+}
+
 export interface sidebarMediaQuery_media_faces_faceGroup {
   __typename: "FaceGroup";
   id: string;
@@ -170,6 +175,10 @@ export interface sidebarMediaQuery_media_faces_faceGroup {
    * The total number of images in this collection
    */
   imageFaceCount: number;
+  /**
+   * The face chosen as the avatar of this face group
+   */
+  avatarImageFace: sidebarMediaQuery_media_faces_faceGroup_avatarImageFace | null;
 }
 
 export interface sidebarMediaQuery_media_faces_media_thumbnail {

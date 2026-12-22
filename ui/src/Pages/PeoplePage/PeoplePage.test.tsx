@@ -43,6 +43,7 @@ describe('PeoplePage component', () => {
           myFaceGroups: [
             {
               __typename: 'FaceGroup',
+              avatarImageFace: null,
               id: '3',
               label: 'Person A',
               imageFaceCount: 2,
@@ -73,6 +74,7 @@ describe('PeoplePage component', () => {
             },
             {
               __typename: 'FaceGroup',
+              avatarImageFace: null,
               id: '1',
               label: 'Person B',
               imageFaceCount: 1,
@@ -80,6 +82,7 @@ describe('PeoplePage component', () => {
             },
             {
               __typename: 'FaceGroup',
+              avatarImageFace: null,
               id: '4',
               label: null,
               imageFaceCount: 1,
@@ -187,6 +190,7 @@ describe('PeoplePage component', () => {
           myFaceGroups: [
             {
               __typename: 'FaceGroup',
+              avatarImageFace: null,
               id: '3',
               label: 'Person Updated',
               imageFaceCount: 3,
@@ -262,6 +266,7 @@ describe('PeoplePage component', () => {
   test('shows hidden groups collapsed and restores them', async () => {
     const hiddenGroup = {
       __typename: 'FaceGroup',
+      avatarImageFace: null,
       id: '9',
       label: null,
       imageFaceCount: 1,
@@ -277,6 +282,7 @@ describe('PeoplePage component', () => {
           myFaceGroups: [
             {
               __typename: 'FaceGroup',
+              avatarImageFace: null,
               id: '1',
               label: 'Person B',
               imageFaceCount: 1,
@@ -309,6 +315,7 @@ describe('PeoplePage component', () => {
         data: {
           setFaceGroupHidden: {
             __typename: 'FaceGroup',
+            avatarImageFace: null,
             id: '9',
             label: null,
             hidden: false,
@@ -369,6 +376,7 @@ describe('PeoplePage component', () => {
   test('shows hidden confirmation and opens hidden section after hiding a person', async () => {
     const hiddenGroup = {
       __typename: 'FaceGroup',
+      avatarImageFace: null,
       id: '9',
       label: null,
       imageFaceCount: 1,
@@ -384,6 +392,7 @@ describe('PeoplePage component', () => {
           myFaceGroups: [
             {
               __typename: 'FaceGroup',
+              avatarImageFace: null,
               id: '1',
               label: 'Person B',
               imageFaceCount: 1,
@@ -455,6 +464,7 @@ describe('PeoplePage component', () => {
           myHiddenFaceGroups: [
             {
               __typename: 'FaceGroup',
+              avatarImageFace: null,
               id: '9',
               label: 'Hidden Person',
               imageFaceCount: 1,
@@ -506,11 +516,82 @@ describe('PeoplePage component', () => {
   })
 })
 
+describe('FaceGroup component', () => {
+  test('uses the selected avatar face for the preview', () => {
+    const group: myFaces_myFaceGroups = {
+      __typename: 'FaceGroup',
+      id: '3',
+      label: 'Person A',
+      imageFaceCount: 2,
+      avatarImageFace: {
+        __typename: 'ImageFace',
+        id: '4',
+        rectangle: {
+          __typename: 'FaceRectangle',
+          minX: 0.1,
+          maxX: 0.2,
+          minY: 0.1,
+          maxY: 0.2,
+        },
+        media: {
+          __typename: 'Media',
+          id: '64',
+          title: 'avatar.jpg',
+          thumbnail: {
+            __typename: 'MediaURL',
+            url: '/photo/avatar.jpg',
+            width: 200,
+            height: 200,
+          },
+        },
+      },
+      imageFaces: [
+        {
+          __typename: 'ImageFace',
+          id: '5',
+          rectangle: {
+            __typename: 'FaceRectangle',
+            minX: 0.3,
+            maxX: 0.4,
+            minY: 0.3,
+            maxY: 0.4,
+          },
+          media: {
+            __typename: 'Media',
+            id: '65',
+            title: 'fallback.jpg',
+            thumbnail: {
+              __typename: 'MediaURL',
+              url: '/photo/fallback.jpg',
+              width: 200,
+              height: 200,
+            },
+          },
+        },
+      ],
+    }
+
+    render(
+      <MemoryRouter>
+        <MockedProvider mocks={[]} addTypename={false}>
+          <FaceGroup group={group} />
+        </MockedProvider>
+      </MemoryRouter>
+    )
+
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      'http://localhost:3000/photo/avatar.jpg'
+    )
+  })
+})
+
 describe('FaceDetails component', () => {
   const faceGroup: myFaces_myFaceGroups = {
     id: '3',
     label: null,
     imageFaceCount: 2,
+    avatarImageFace: null,
     imageFaces: [
       {
         id: '3',
@@ -536,6 +617,7 @@ describe('FaceDetails component', () => {
       },
     ],
     __typename: 'FaceGroup',
+    avatarImageFace: null,
   }
 
   test('unlabeled, no images', () => {
@@ -615,6 +697,7 @@ describe('FaceDetails component', () => {
           data: {
             setFaceGroupLabel: {
               __typename: 'FaceGroup',
+              avatarImageFace: null,
               id: '3',
               label: 'John Doe',
             },
@@ -661,6 +744,7 @@ describe('FaceDetails component', () => {
         data: {
           setFaceGroupHidden: {
             __typename: 'FaceGroup',
+            avatarImageFace: null,
             id: '3',
             label: null,
             hidden: true,

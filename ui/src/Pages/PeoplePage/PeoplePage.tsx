@@ -43,6 +43,24 @@ export const MY_FACES_QUERY = gql`
       id
       label
       imageFaceCount
+      avatarImageFace {
+        id
+        rectangle {
+          minX
+          maxX
+          minY
+          maxY
+        }
+        media {
+          id
+          title
+          thumbnail {
+            url
+            width
+            height
+          }
+        }
+      }
       imageFaces(paginate: { limit: 1 }) {
         id
         rectangle {
@@ -80,6 +98,24 @@ export const HIDDEN_FACES_QUERY = gql`
       id
       label
       imageFaceCount
+      avatarImageFace {
+        id
+        rectangle {
+          minX
+          maxX
+          minY
+          maxY
+        }
+        media {
+          id
+          title
+          thumbnail {
+            url
+            width
+            height
+          }
+        }
+      }
       imageFaces(paginate: { limit: 1 }) {
         id
         rectangle {
@@ -291,7 +327,7 @@ export const FaceGroup = ({
   canEdit = false,
 }: FaceGroupProps) => {
   const { t } = useTranslation()
-  const previewFace = group.imageFaces[0]
+  const previewFace = group.avatarImageFace ?? group.imageFaces[0]
   const [editLabel, setEditLabel] = useState(false)
 
   const [setGroupHidden, { loading: hiding }] = useMutation<

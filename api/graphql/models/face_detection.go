@@ -15,9 +15,17 @@ import (
 
 type FaceGroup struct {
 	Model
-	Label      *string
-	Hidden     bool        `gorm:"not null;default:false"`
-	ImageFaces []ImageFace `gorm:"constraint:OnDelete:CASCADE;"`
+	Label             *string
+	Hidden            bool        `gorm:"not null;default:false"`
+	AvatarImageFaceID *int        `gorm:"index"`
+	ImageFaces        []ImageFace `gorm:"constraint:OnDelete:CASCADE;"`
+}
+
+func ClearInvalidFaceGroupAvatars(db *gorm.DB) error {
+	return db.Model(&FaceGroup{}).
+		Where("avatar_image_face_id IS NOT NULL").
+		Where("NOT EXISTS (SELECT 1 FROM image_faces WHERE image_faces.id = face_groups.avatar_image_face_id AND image_faces.face_group_id = face_groups.id)").
+		Update("avatar_image_face_id", nil).Error
 }
 
 type ImageFace struct {

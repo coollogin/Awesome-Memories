@@ -16,5 +16,9 @@ func updateRecognizedImageFace(tx *gorm.DB, imageFaceID int, faceGroupID int32) 
 	}
 	imageFace.FaceGroupID = int(faceGroupID)
 
+	if err := models.ClearInvalidFaceGroupAvatars(tx); err != nil {
+		return nil, err
+	}
+
 	return &imageFace, nil
 }

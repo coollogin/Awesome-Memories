@@ -647,10 +647,14 @@
       "action_label": {
         "detach_image": "移除相片",
         "merge_face": "合併人臉",
-        "move_face": "移動人臉"
+        "move_face": "移動人臉",
+        "set_as_avatar": "設為頭像"
       },
       "confirm_image_detach": "您確定要移除這張相片嗎？",
-      "title": "人物"
+      "title": "人物",
+      "avatar_current": "目前頭像",
+      "avatar_updated": "頭像已更新",
+      "avatar_update_error": "無法更新頭像，請再試一次。"
     },
     "sharing": {
       "add_share": "新增分享",

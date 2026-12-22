@@ -7,6 +7,53 @@
 // GraphQL query operation: myFaces
 // ====================================================
 
+export interface myFaces_myFaceGroups_avatarImageFace_rectangle {
+  __typename: "FaceRectangle";
+  minX: number;
+  maxX: number;
+  minY: number;
+  maxY: number;
+}
+
+export interface myFaces_myFaceGroups_avatarImageFace_media_thumbnail {
+  __typename: "MediaURL";
+  /**
+   * URL for previewing the image
+   */
+  url: string;
+  /**
+   * Width of the image in pixels
+   */
+  width: number;
+  /**
+   * Height of the image in pixels
+   */
+  height: number;
+}
+
+export interface myFaces_myFaceGroups_avatarImageFace_media {
+  __typename: "Media";
+  id: string;
+  title: string;
+  /**
+   * URL to display the media in a smaller resolution
+   */
+  thumbnail: myFaces_myFaceGroups_avatarImageFace_media_thumbnail | null;
+}
+
+export interface myFaces_myFaceGroups_avatarImageFace {
+  __typename: "ImageFace";
+  id: string;
+  /**
+   * A bounding box of where on the image the face is present
+   */
+  rectangle: myFaces_myFaceGroups_avatarImageFace_rectangle;
+  /**
+   * A reference to the image the face appears on
+   */
+  media: myFaces_myFaceGroups_avatarImageFace_media;
+}
+
 export interface myFaces_myFaceGroups_imageFaces_rectangle {
   __typename: "FaceRectangle";
   minX: number;
@@ -65,6 +112,10 @@ export interface myFaces_myFaceGroups {
    * The total number of images in this collection
    */
   imageFaceCount: number;
+  /**
+   * The face chosen as the avatar of this face group
+   */
+  avatarImageFace: myFaces_myFaceGroups_avatarImageFace | null;
   imageFaces: myFaces_myFaceGroups_imageFaces[];
 }
 

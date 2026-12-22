@@ -46,6 +46,9 @@ func deleteFacesForAlbumsDB(db *gorm.DB, albumIDs []int) error {
 		if err := tx.Where("media_id IN (?)", mediaIDs).Delete(&models.ImageFace{}).Error; err != nil {
 			return err
 		}
+		if err := models.ClearInvalidFaceGroupAvatars(tx); err != nil {
+			return err
+		}
 		return tx.Where("NOT EXISTS (SELECT 1 FROM image_faces WHERE image_faces.face_group_id = face_groups.id)").
 			Delete(&models.FaceGroup{}).Error
 	})

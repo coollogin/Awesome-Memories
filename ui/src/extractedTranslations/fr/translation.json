@@ -653,10 +653,14 @@
       "action_label": {
         "detach_image": "Détacher l'image",
         "merge_face": "Fusionner le visage",
-        "move_face": "Déplacer le visage"
+        "move_face": "Déplacer le visage",
+        "set_as_avatar": "Choisir comme avatar"
       },
       "confirm_image_detach": "Êtes-vous sûr de vouloir détacher cette image ?",
-      "title": "Personnes"
+      "title": "Personnes",
+      "avatar_current": "Avatar actuel",
+      "avatar_updated": "Avatar mis à jour",
+      "avatar_update_error": "Impossible de mettre à jour l'avatar. Veuillez réessayer."
     },
     "sharing": {
       "add_share": "Ajouter un partage",

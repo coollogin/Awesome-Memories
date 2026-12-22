@@ -73,6 +73,8 @@ models:
   FaceGroup:
     model: github.com/photoview/photoview/api/graphql/models.FaceGroup
     fields:
+      avatarImageFace:
+        resolver: true
       imageFaces:
         resolver: true
   ImageFace:
