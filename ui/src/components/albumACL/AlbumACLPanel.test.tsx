@@ -60,6 +60,7 @@ const makeEntry = (
   id,
   albumId: ALBUM_ID,
   user: { id: userId, username },
+  group: null,
   allow,
   deny,
 })
@@ -97,11 +98,14 @@ const aclQueryMock = (data: AlbumACLQueryData) => ({
   result: { data },
 })
 
-const groupsQueryMock = (
-  groups: { id: string; name: string }[] = []
-) => ({
+const groupsQueryMock = (groups: { id: string; name: string }[] = []) => ({
   request: { query: ALBUM_ACL_GROUPS_QUERY },
   result: { data: { groups } },
+})
+
+const usersQueryMock = (users: { id: string; username: string }[] = []) => ({
+  request: { query: ALBUM_ACL_USERS_QUERY },
+  result: { data: { user: users } },
 })
 
 const setRuleMock = (
@@ -169,20 +173,22 @@ describe('AlbumACLPanel', () => {
   test('admin sees direct rules and saves a rule with the selected preset', async () => {
     const existing = makeEntry('rule-1', '2', 'alice', ['read', 'write'])
     const adminPermissions = permissionsFromSource('direct')
-    const created = makeEntry(
-      'rule-2',
-      '7',
-      '7',
-      ALBUM_PERMISSIONS
-    )
+    const created = makeEntry('rule-2', '7', '7', ALBUM_PERMISSIONS)
 
     render(
       <MockedProvider
         addTypename={false}
         mocks={[
           aclQueryMock(makeAclData([existing], adminPermissions, true)),
+          usersQueryMock([
+            { id: '2', username: 'alice' },
+            { id: '7', username: '7' },
+          ]),
+          groupsQueryMock(),
           setRuleMock('7', ALBUM_PERMISSIONS, [], created),
-          aclQueryMock(makeAclData([existing, created], adminPermissions, true)),
+          aclQueryMock(
+            makeAclData([existing, created], adminPermissions, true)
+          ),
         ]}
       >
         <AlbumACLPanel albumId={ALBUM_ID} />
@@ -199,24 +205,18 @@ describe('AlbumACLPanel', () => {
         'ACL rules do not keep an album available if its root path is missing.'
       )
     ).toBeInTheDocument()
-    expect(screen.queryByText('Effective permissions')).not.toBeInTheDocument()
-    expect(screen.queryByLabelText('User')).not.toBeInTheDocument()
+    expect(screen.getByText('Effective permissions')).toBeInTheDocument()
+    expect(await screen.findByLabelText('User')).toBeInTheDocument()
 
     fireEvent.change(screen.getByLabelText('Permission preset'), {
       target: { value: 'manager' },
     })
 
-    for (const permission of [
-      'Read',
-      'Download',
-      'Write',
-      'Share',
-      'Manage',
-    ]) {
+    for (const permission of ['Read', 'Download', 'Write', 'Share', 'Manage']) {
       expect(screen.getByLabelText(`Allow ${permission}`)).toBeChecked()
     }
 
-    fireEvent.change(screen.getByLabelText('User ID'), {
+    fireEvent.change(screen.getByLabelText('User'), {
       target: { value: '7' },
     })
     fireEvent.click(screen.getByRole('button', { name: 'Save rule' }))
@@ -296,6 +296,11 @@ describe('AlbumACLPanel', () => {
         addTypename={false}
         mocks={[
           aclQueryMock(makeAclData([alice, bob], adminPermissions, true)),
+          usersQueryMock([
+            { id: '2', username: 'alice' },
+            { id: '3', username: 'bob' },
+          ]),
+          groupsQueryMock(),
           setRuleMock('2', ['read'], [], editedAlice),
           aclQueryMock(makeAclData([editedAlice, bob], adminPermissions, true)),
           deleteRuleMock('3'),
@@ -310,7 +315,7 @@ describe('AlbumACLPanel', () => {
       await screen.findByRole('button', { name: 'Edit ACL for alice' })
     )
 
-    expect(screen.getByLabelText('User ID')).toHaveValue('2')
+    expect(await screen.findByLabelText('User')).toHaveValue('2')
     expect(screen.getByLabelText('Permission preset')).toHaveValue('editor')
 
     fireEvent.click(screen.getByLabelText('Allow Write'))
@@ -345,6 +350,11 @@ describe('AlbumACLPanel', () => {
         addTypename={false}
         mocks={[
           aclQueryMock(makeAclData([alice], adminPermissions, true)),
+          usersQueryMock([
+            { id: '2', username: 'alice' },
+            { id: '9', username: 'new-user' },
+          ]),
+          groupsQueryMock(),
           {
             request: {
               query: SET_ALBUM_ACL_MUTATION,
@@ -372,7 +382,7 @@ describe('AlbumACLPanel', () => {
 
     await screen.findByRole('button', { name: 'Edit ACL for alice' })
 
-    fireEvent.change(screen.getByLabelText('User ID'), {
+    fireEvent.change(await screen.findByLabelText('User'), {
       target: { value: '9' },
     })
     fireEvent.click(screen.getByRole('button', { name: 'Save rule' }))
@@ -413,13 +423,7 @@ describe('AlbumACLPanel', () => {
       <MockedProvider
         addTypename={false}
         mocks={[
-          aclQueryMock(
-            makeAclData(
-              [],
-              permissionsFromSource('direct'),
-              false
-            )
-          ),
+          aclQueryMock(makeAclData([], permissionsFromSource('direct'), false)),
         ]}
       >
         <AlbumACLPanel albumId={ALBUM_ID} />
@@ -574,11 +578,7 @@ describe('AlbumACLPanel', () => {
         addTypename={false}
         mocks={[
           aclQueryMock(
-            makeAclData(
-              [],
-              permissionsFromSource('system_admin'),
-              true
-            )
+            makeAclData([], permissionsFromSource('system_admin'), true)
           ),
           {
             request: { query: ALBUM_ACL_USERS_QUERY },
