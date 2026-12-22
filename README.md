@@ -1,6 +1,6 @@
 # Awesome Memories
 
-**Версия 1.0.1** — домашняя фотомедиатека: веб-интерфейс, мобильный доступ через DS Photo, управление доступом к альбомам, работа с метаданными XMP/IPTC/EXIF и резервное копирование базы данных. Запускается в Docker на Linux, Windows и Synology DSM.
+**Версия 1.1.0** — домашняя фотомедиатека: веб-интерфейс, мобильный доступ через DS Photo, управление доступом к альбомам, работа с метаданными XMP/IPTC/EXIF и резервное копирование базы данных. Запускается в Docker на Linux, Windows и Synology DSM.
 
 ## Возможности
 
@@ -27,13 +27,13 @@ docker build -t awesome-memories:local .
 
 ## Быстрый старт на Synology DSM 7.2.2
 
-1. Используйте образ `awesome-memories:1.0.1` из релиза или соберите его на ПК с Docker Desktop:
+1. Используйте образ `awesome-memories:1.1.0` из релиза или соберите его на ПК с Docker Desktop:
 
    ```powershell
-   powershell -ExecutionPolicy Bypass -File deploy/dsm/export-image.ps1 -Version 1.0.1
+   powershell -ExecutionPolicy Bypass -File deploy/dsm/export-image.ps1 -Version 1.1.0
    ```
 
-   Скрипт создаст `dist/dsm/awesome-memories-1.0.1-amd64.tar` и файл `.sha256`. Для обновления, когда MariaDB 12.3.4 уже импортирована на NAS, добавьте `-SkipMariadb`.
+   Скрипт создаст `dist/dsm/awesome-memories-1.1.0-amd64.tar` и файл `.sha256`. Для обновления, когда MariaDB 12.3.4 уже импортирована на NAS, добавьте `-SkipMariadb`.
 
 2. Скопируйте на NAS каталог `deploy/dsm/`: `docker-compose.yml` и `.env.example` → `.env`. Заполните пути NAS, `PUID`/`PGID`, свободный `AWESOME_MEMORIES_HOST_PORT` и уникальные пароли MariaDB. Не коммитьте `.env`.
 3. Импортируйте tar-образы в Container Manager (или через `docker load`), создайте Compose-проект из `docker-compose.yml` и запустите его.
@@ -46,9 +46,9 @@ docker build -t awesome-memories:local .
 - [Инструкция по приложению](docs/USER_GUIDE.md)
 - [Резервное копирование и восстановление](docs/BACKUP_RESTORE.md)
 
-## Релиз 1.0.1
+## Релиз 1.1.0
 
-Версия `1.0.1` включает оптимизацию повторных сканирований, прогресс по файлам и альбомам, постраничные результаты поиска, выбор языка описания метаданных, обновлённые настройки со статистикой библиотеки и управление доступом к альбомам в настройках и панели альбома. Образ `awesome-memories:1.0.1` подходит для Docker на Linux/Windows и Synology Container Manager; MariaDB 12.3.4 закреплена отдельно и при обновлении приложения не пересобирается.
+Версия `1.1.0` включает исправления карты Places (кластеризация фото с одинаковыми координатами и отображение маркеров при первой загрузке), улучшения раздела «Люди» (рамки лиц, выбор аватара и скрытие людей из раздела «Без имени»), поиск в пределах открытого альбома, ограничение попыток входа и исправления CI-тестов. Образ `awesome-memories:1.1.0` подходит для Docker на Linux/Windows и Synology Container Manager; MariaDB 12.3.4 закреплена отдельно и при обновлении приложения не пересобирается.
 
 ## Разработка и тесты
 
