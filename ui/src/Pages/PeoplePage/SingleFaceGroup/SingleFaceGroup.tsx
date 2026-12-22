@@ -107,6 +107,7 @@ const SingleFaceGroup = ({ faceGroupID }: SingleFaceGroupProps) => {
           dispatchMedia={dispatchMedia}
           mediaState={mediaState}
           faceRectanglesByMediaID={faceRectanglesByMediaID}
+          revealFaceFramesOnHover={Boolean(faceGroup?.label)}
         />
         <PaginateLoader
           active={!finishedLoadingMore && !loading}

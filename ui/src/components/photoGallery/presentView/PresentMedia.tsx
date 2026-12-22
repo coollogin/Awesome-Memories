@@ -31,12 +31,14 @@ type PresentMediaProps = {
   media: MediaGalleryFields
   imageLoaded?(): void
   faceRectangles?: FaceRectangle[]
+  revealFaceFramesOnHover?: boolean
 }
 
 const PresentMedia = ({
   media,
   imageLoaded,
   faceRectangles,
+  revealFaceFramesOnHover,
   ...otherProps
 }: PresentMediaProps) => {
   switch (media.type) {
@@ -60,10 +62,12 @@ const PresentMedia = ({
             }}
           />
           <FaceRectanglesOverlay
+            key={media.id}
             fit="contain"
             mediaWidth={media.thumbnail?.width}
             mediaHeight={media.thumbnail?.height}
             rectangles={faceRectangles}
+            revealOnHover={revealFaceFramesOnHover}
           />
         </div>
       )

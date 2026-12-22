@@ -132,68 +132,128 @@ test('single face group', async () => {
   })
 })
 
-test.each([
-  ['a named face group', 'Face Group Name'],
-  ['an unlabeled face group', null],
-])(
-  'shows face frames on previews and in fullscreen for %s',
-  async (_description, label) => {
-    render(
-      <MemoryRouter initialEntries={['/person/123']}>
-        <MockedProvider mocks={singleFaceGroupMocks(label)}>
-          <SingleFaceGroup faceGroupID="123" />
-        </MockedProvider>
-      </MemoryRouter>
-    )
+test('shows face frames always for an unlabeled face group', async () => {
+  render(
+    <MemoryRouter initialEntries={['/person/123']}>
+      <MockedProvider mocks={singleFaceGroupMocks(null)}>
+        <SingleFaceGroup faceGroupID="123" />
+      </MockedProvider>
+    </MemoryRouter>
+  )
 
-    await waitFor(() => {
-      expect(screen.getAllByTestId('face-rectangles-overlay')).toHaveLength(2)
-    })
+  await waitFor(() => {
+    expect(screen.getAllByTestId('face-rectangles-overlay')).toHaveLength(2)
+  })
 
-    const previewOverlays = screen.getAllByTestId('face-rectangles-overlay')
+  const previewOverlays = screen.getAllByTestId('face-rectangles-overlay')
+  expect(
+    previewOverlays.map(overlay => overlay.getAttribute('viewBox'))
+  ).toEqual(['0 0 1024 1024', '0 0 1024 699'])
+  expect(previewOverlays[0]).toHaveAttribute(
+    'preserveAspectRatio',
+    'xMidYMid slice'
+  )
+  for (const overlay of previewOverlays) {
     expect(
-      previewOverlays.map(overlay => overlay.getAttribute('viewBox'))
-    ).toEqual(['0 0 1024 1024', '0 0 1024 699'])
-    expect(previewOverlays[0]).toHaveAttribute(
-      'preserveAspectRatio',
-      'xMidYMid slice'
-    )
-
-    const previewFrame = within(previewOverlays[0]).getByTestId(
-      'face-rectangle'
-    )
-    expect(previewFrame.querySelector('rect')).toBeNull()
-    const previewCircle = previewFrame.querySelector('circle')
-    expect(Number(previewCircle?.getAttribute('cx'))).toBeCloseTo(
-      ((0.4912109971046448 + 0.5927730202674866) / 2) * 1024
-    )
-    expect(Number(previewCircle?.getAttribute('cy'))).toBeCloseTo(
-      ((0.2998049855232239 + 0.4013670086860657) / 2) * 1024
-    )
-    expect(Number(previewCircle?.getAttribute('r'))).toBeCloseTo(
-      ((0.5927730202674866 - 0.4912109971046448) / 2) * 1024
-    )
-
-    const firstThumbnail = screen.getByTestId(
-      'photo-gallery-wrapper'
-    ).firstElementChild
-    expect(firstThumbnail).not.toBeNull()
-    fireEvent.click(firstThumbnail!)
-
-    await waitFor(() => {
-      expect(screen.getByTestId('present-overlay')).toBeInTheDocument()
-    })
-
-    const fullscreenOverlay = within(
-      screen.getByTestId('present-overlay')
-    ).getByTestId('face-rectangles-overlay')
-    expect(fullscreenOverlay).toHaveAttribute('viewBox', '0 0 1024 1024')
-    expect(fullscreenOverlay).toHaveAttribute(
-      'preserveAspectRatio',
-      'xMidYMid meet'
-    )
-    expect(
-      within(fullscreenOverlay).getAllByTestId('face-rectangle')
-    ).toHaveLength(1)
+      within(overlay).queryByTestId('face-rectangle-hover-target')
+    ).not.toBeInTheDocument()
   }
-)
+
+  const previewFrame = within(previewOverlays[0]).getByTestId('face-rectangle')
+  expect(previewFrame.querySelector('rect')).toBeNull()
+  const previewCircle = previewFrame.querySelector('circle')
+  expect(Number(previewCircle?.getAttribute('cx'))).toBeCloseTo(
+    ((0.4912109971046448 + 0.5927730202674866) / 2) * 1024
+  )
+  expect(Number(previewCircle?.getAttribute('cy'))).toBeCloseTo(
+    ((0.2998049855232239 + 0.4013670086860657) / 2) * 1024
+  )
+  expect(Number(previewCircle?.getAttribute('r'))).toBeCloseTo(
+    ((0.5927730202674866 - 0.4912109971046448) / 2) * 1024
+  )
+
+  const firstThumbnail = screen.getByTestId(
+    'photo-gallery-wrapper'
+  ).firstElementChild
+  expect(firstThumbnail).not.toBeNull()
+  fireEvent.click(firstThumbnail!)
+
+  await waitFor(() => {
+    expect(screen.getByTestId('present-overlay')).toBeInTheDocument()
+  })
+
+  const fullscreenOverlay = within(
+    screen.getByTestId('present-overlay')
+  ).getByTestId('face-rectangles-overlay')
+  expect(fullscreenOverlay).toHaveAttribute('viewBox', '0 0 1024 1024')
+  expect(fullscreenOverlay).toHaveAttribute(
+    'preserveAspectRatio',
+    'xMidYMid meet'
+  )
+  expect(
+    within(fullscreenOverlay).getAllByTestId('face-rectangle')
+  ).toHaveLength(1)
+})
+
+test('reveals face frames only on face hover for a named face group', async () => {
+  render(
+    <MemoryRouter initialEntries={['/person/123']}>
+      <MockedProvider mocks={singleFaceGroupMocks('Face Group Name')}>
+        <SingleFaceGroup faceGroupID="123" />
+      </MockedProvider>
+    </MemoryRouter>
+  )
+
+  await waitFor(() => {
+    expect(screen.getAllByTestId('face-rectangles-overlay')).toHaveLength(2)
+  })
+
+  const previewOverlays = screen.getAllByTestId('face-rectangles-overlay')
+  for (const overlay of previewOverlays) {
+    expect(
+      within(overlay).queryByTestId('face-rectangle')
+    ).not.toBeInTheDocument()
+  }
+
+  const previewHoverTarget = within(previewOverlays[0]).getByTestId(
+    'face-rectangle-hover-target'
+  )
+  fireEvent.mouseEnter(previewHoverTarget)
+  expect(
+    within(previewOverlays[0]).getByTestId('face-rectangle')
+  ).toBeInTheDocument()
+  expect(
+    within(previewOverlays[1]).queryByTestId('face-rectangle')
+  ).not.toBeInTheDocument()
+
+  fireEvent.mouseLeave(previewHoverTarget)
+  expect(
+    within(previewOverlays[0]).queryByTestId('face-rectangle')
+  ).not.toBeInTheDocument()
+
+  const firstThumbnail = screen.getByTestId(
+    'photo-gallery-wrapper'
+  ).firstElementChild
+  expect(firstThumbnail).not.toBeNull()
+  fireEvent.click(firstThumbnail!)
+
+  await waitFor(() => {
+    expect(screen.getByTestId('present-overlay')).toBeInTheDocument()
+  })
+
+  const fullscreenOverlay = within(
+    screen.getByTestId('present-overlay')
+  ).getByTestId('face-rectangles-overlay')
+  expect(
+    within(fullscreenOverlay).queryByTestId('face-rectangle')
+  ).not.toBeInTheDocument()
+
+  const fullscreenHoverTarget = within(fullscreenOverlay).getByTestId(
+    'face-rectangle-hover-target'
+  )
+  fireEvent.mouseEnter(fullscreenHoverTarget)
+  const fullscreenFrame =
+    within(fullscreenOverlay).getByTestId('face-rectangle')
+  expect(fullscreenFrame.querySelector('rect')).toBeNull()
+  expect(fullscreenFrame.querySelectorAll('circle')).toHaveLength(2)
+})

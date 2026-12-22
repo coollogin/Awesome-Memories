@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import styled from 'styled-components'
 
 export type FaceRectangle = {
@@ -23,6 +23,7 @@ type FaceRectanglesOverlayProps = {
   mediaWidth?: number | null
   mediaHeight?: number | null
   fit: 'cover' | 'contain'
+  revealOnHover?: boolean
 }
 
 const FaceRectanglesOverlay = ({
@@ -30,7 +31,10 @@ const FaceRectanglesOverlay = ({
   mediaWidth,
   mediaHeight,
   fit,
+  revealOnHover = false,
 }: FaceRectanglesOverlayProps) => {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+
   if (!rectangles || rectangles.length === 0) return null
   if (!mediaWidth || !mediaHeight || mediaWidth <= 0 || mediaHeight <= 0)
     return null
@@ -53,25 +57,45 @@ const FaceRectanglesOverlay = ({
         const radius = Math.max(width, height) / 2
 
         return (
-          <g key={index} data-testid="face-rectangle">
-            <circle
-              cx={cx}
-              cy={cy}
-              r={radius}
-              fill="none"
-              stroke="rgba(0, 0, 0, 0.55)"
-              strokeWidth={3}
-              vectorEffect="non-scaling-stroke"
-            />
-            <circle
-              cx={cx}
-              cy={cy}
-              r={radius}
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth={1.25}
-              vectorEffect="non-scaling-stroke"
-            />
+          <g key={index}>
+            {revealOnHover && (
+              <circle
+                data-testid="face-rectangle-hover-target"
+                cx={cx}
+                cy={cy}
+                r={radius}
+                fill="transparent"
+                style={{ pointerEvents: 'all' }}
+                onMouseEnter={() => setHoveredIndex(index)}
+                onMouseLeave={() =>
+                  setHoveredIndex(current =>
+                    current === index ? null : current
+                  )
+                }
+              />
+            )}
+            {(!revealOnHover || hoveredIndex === index) && (
+              <g data-testid="face-rectangle">
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r={radius}
+                  fill="none"
+                  stroke="rgba(0, 0, 0, 0.55)"
+                  strokeWidth={3}
+                  vectorEffect="non-scaling-stroke"
+                />
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r={radius}
+                  fill="none"
+                  stroke="#ffffff"
+                  strokeWidth={1.25}
+                  vectorEffect="non-scaling-stroke"
+                />
+              </g>
+            )}
           </g>
         )
       })}

@@ -60,12 +60,14 @@ type MediaGalleryProps = {
   mediaState: MediaGalleryState
   dispatchMedia: React.Dispatch<PhotoGalleryAction>
   faceRectanglesByMediaID?: Record<string, FaceRectangle[]>
+  revealFaceFramesOnHover?: boolean
 }
 
 const MediaGallery = ({
   mediaState,
   dispatchMedia,
   faceRectanglesByMediaID,
+  revealFaceFramesOnHover,
 }: MediaGalleryProps) => {
   const [markFavorite] = useMarkFavoriteMutation()
 
@@ -84,6 +86,7 @@ const MediaGallery = ({
           media={media}
           active={active}
           faceRectangles={faceRectanglesByMediaID?.[media.id]}
+          revealFaceFramesOnHover={revealFaceFramesOnHover}
           selectImage={() => {
             dispatchMedia({
               type: 'selectImage',
@@ -122,6 +125,7 @@ const MediaGallery = ({
           activeMedia={activeMedia}
           dispatchMedia={dispatchMedia}
           faceRectangles={faceRectanglesByMediaID?.[activeMedia.id]}
+          revealFaceFramesOnHover={revealFaceFramesOnHover}
         />
       )}
     </>

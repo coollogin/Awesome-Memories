@@ -52,6 +52,7 @@ type PresentViewProps = {
   dispatchMedia: React.Dispatch<GalleryAction>
   disableSaveCloseInHistory?: boolean
   faceRectangles?: FaceRectangle[]
+  revealFaceFramesOnHover?: boolean
 }
 
 const PresentView = ({
@@ -61,6 +62,7 @@ const PresentView = ({
   dispatchMedia,
   disableSaveCloseInHistory,
   faceRectangles,
+  revealFaceFramesOnHover,
 }: PresentViewProps) => {
   const {
     updateSidebar,
@@ -161,6 +163,7 @@ const PresentView = ({
           media={activeMedia}
           imageLoaded={imageLoaded}
           faceRectangles={faceRectangles}
+          revealFaceFramesOnHover={revealFaceFramesOnHover}
         />
       </PresentNavigationOverlay>
     </StyledContainer>

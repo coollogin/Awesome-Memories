@@ -44,6 +44,7 @@ const PhotoOverlay = styled.div<{ active: boolean }>`
   position: absolute;
   top: 0;
   left: 0;
+  pointer-events: none;
 
   ${({ active }) =>
     active &&
@@ -60,6 +61,7 @@ const HoverIcon = styled.button`
   text-shadow: 0 0 4px black;
   opacity: 0;
   position: relative;
+  pointer-events: auto;
 
   border-radius: 50%;
   width: 34px;
@@ -145,6 +147,7 @@ type MediaThumbnailProps = {
   media: MediaGalleryFields
   active: boolean
   faceRectangles?: FaceRectangle[]
+  revealFaceFramesOnHover?: boolean
   selectImage(): void
   clickPresent(): void
   clickFavorite(): void
@@ -154,6 +157,7 @@ export const MediaThumbnail = ({
   media,
   active,
   faceRectangles,
+  revealFaceFramesOnHover,
   selectImage,
   clickPresent,
   clickFavorite,
@@ -208,6 +212,7 @@ export const MediaThumbnail = ({
           mediaWidth={media.thumbnail?.width}
           mediaHeight={media.thumbnail?.height}
           rectangles={faceRectangles}
+          revealOnHover={revealFaceFramesOnHover}
         />
       </div>
       <PhotoOverlay active={active}>
