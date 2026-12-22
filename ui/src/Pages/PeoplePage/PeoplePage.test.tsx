@@ -144,6 +144,22 @@ describe('PeoplePage component', () => {
         .some(x => x.getAttribute('href') == '/people/3')
     ).toBeTruthy()
 
+    const namedLink = screen
+      .getAllByRole('link')
+      .find(x => x.getAttribute('href') == '/people/3')
+    expect(namedLink).toBeTruthy()
+    expect(namedLink?.parentElement).toHaveClass('w-[174px]')
+    expect(namedLink?.parentElement).not.toHaveClass(
+      'rounded-2xl',
+      'border',
+      'bg-white',
+      'p-3',
+      'shadow-sm'
+    )
+    expect(
+      screen.queryByRole('button', { name: 'Hide' })
+    ).not.toBeInTheDocument()
+
     expect(
       screen
         .queryAllByRole('link')
@@ -152,11 +168,23 @@ describe('PeoplePage component', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /^Unlabeled\s+\d+$/i }))
 
-    expect(
-      screen
-        .getAllByRole('link')
-        .some(x => x.getAttribute('href') == '/people/4')
-    ).toBeTruthy()
+    const unlabeledLink = screen
+      .getAllByRole('link')
+      .find(x => x.getAttribute('href') == '/people/4')
+    expect(unlabeledLink).toBeTruthy()
+    expect(unlabeledLink?.parentElement).toHaveClass(
+      'rounded-2xl',
+      'border',
+      'bg-white',
+      'p-3',
+      'shadow-sm'
+    )
+
+    const hideButton = screen.getByRole('button', { name: 'Hide' })
+    expect(hideButton).toHaveClass(
+      ...settingsButtonClass('subtle', 'sm').split(' ')
+    )
+    expect(unlabeledLink?.parentElement).toContainElement(hideButton)
     expect(
       screen.queryByRole('button', { name: /Hidden/i })
     ).not.toBeInTheDocument()
@@ -584,6 +612,38 @@ describe('FaceGroup component', () => {
       'http://localhost:3000/photo/avatar.jpg'
     )
   })
+
+  test('renders named people without card chrome or hide action', () => {
+    const group: myFaces_myFaceGroups = {
+      __typename: 'FaceGroup',
+      id: '3',
+      label: 'Person A',
+      imageFaceCount: 2,
+      avatarImageFace: null,
+      imageFaces: [],
+    }
+
+    render(
+      <MemoryRouter>
+        <MockedProvider mocks={[]} addTypename={false}>
+          <FaceGroup group={group} canEdit frameless />
+        </MockedProvider>
+      </MemoryRouter>
+    )
+
+    const card = screen.getByRole('link').parentElement
+    expect(card).toHaveClass('w-[174px]')
+    expect(card).not.toHaveClass(
+      'rounded-2xl',
+      'border',
+      'bg-white',
+      'p-3',
+      'shadow-sm'
+    )
+    expect(
+      screen.queryByRole('button', { name: 'Hide' })
+    ).not.toBeInTheDocument()
+  })
 })
 
 describe('FaceDetails component', () => {
@@ -755,7 +815,7 @@ describe('FaceDetails component', () => {
     render(
       <MockedProvider mocks={[hideMutation]} addTypename={false}>
         <MemoryRouter>
-          <FaceGroup group={faceGroup} canEdit />
+          <FaceGroup group={faceGroup} canHide />
         </MemoryRouter>
       </MockedProvider>
     )

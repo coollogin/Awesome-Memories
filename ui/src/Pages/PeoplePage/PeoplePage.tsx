@@ -319,12 +319,16 @@ type FaceGroupProps = {
   group: myFaces_myFaceGroups
   hidden?: boolean
   canEdit?: boolean
+  canHide?: boolean
+  frameless?: boolean
 }
 
 export const FaceGroup = ({
   group,
   hidden = false,
   canEdit = false,
+  canHide = false,
+  frameless = false,
 }: FaceGroupProps) => {
   const { t } = useTranslation()
   const previewFace = group.avatarImageFace ?? group.imageFaces[0]
@@ -342,7 +346,13 @@ export const FaceGroup = ({
   })
 
   return (
-    <div className="flex w-[174px] flex-col items-center rounded-2xl border border-gray-200 bg-white p-3 shadow-sm transition-colors hover:border-blue-200 dark:border-dark-border dark:bg-dark-bg2 dark:hover:border-blue-500/40">
+    <div
+      className={classNames(
+        'flex w-[174px] flex-col items-center',
+        !frameless &&
+          'rounded-2xl border border-gray-200 bg-white p-3 shadow-sm transition-colors hover:border-blue-200 dark:border-dark-border dark:bg-dark-bg2 dark:hover:border-blue-500/40'
+      )}
+    >
       <Link to={`/people/${group.id}`}>
         <FaceCircleImage imageFace={previewFace} selectable />
       </Link>
@@ -357,7 +367,7 @@ export const FaceGroup = ({
         setEditLabel={setEditLabel}
         canEdit={canEdit}
       />
-      {canEdit && (
+      {canHide && (
         <SettingsButton
           variant="subtle"
           size="sm"
@@ -519,7 +529,12 @@ export const PeoplePage = () => {
     : []
 
   const labeledFaces = labeledGroups.map(faceGroup => (
-    <FaceGroup key={faceGroup.id} group={faceGroup} canEdit={canManage} />
+    <FaceGroup
+      key={faceGroup.id}
+      group={faceGroup}
+      canEdit={canManage}
+      frameless
+    />
   ))
 
   let modals = null
@@ -619,7 +634,11 @@ export const PeoplePage = () => {
           count={unlabeledGroups.length}
         >
           {unlabeledGroups.map(faceGroup => (
-            <FaceGroup key={faceGroup.id} group={faceGroup} />
+            <FaceGroup
+              key={faceGroup.id}
+              group={faceGroup}
+              canHide={canManage}
+            />
           ))}
         </CollapsibleSection>
       )}
@@ -635,6 +654,7 @@ export const PeoplePage = () => {
               group={faceGroup}
               hidden
               canEdit={canManage}
+              canHide={canManage}
             />
           ))}
         </CollapsibleSection>
