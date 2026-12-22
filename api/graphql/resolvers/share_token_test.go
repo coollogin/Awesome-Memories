@@ -73,6 +73,8 @@ func TestSetShareTokenLabel(t *testing.T) {
 	password := "password"
 	owner, err := models.RegisterUser(db, "share-label-owner", &password, false)
 	assert.NoError(t, err)
+	admin, err := models.RegisterUser(db, "share-label-admin", &password, true)
+	assert.NoError(t, err)
 	album := models.Album{Title: "label-album", Path: "/photos/label-album"}
 	assert.NoError(t, db.Create(&album).Error)
 	assert.NoError(t, db.Model(&owner).Association("Albums").Append(&album))
@@ -108,7 +110,6 @@ func TestSetShareTokenLabel(t *testing.T) {
 	})
 
 	t.Run("administrator", func(t *testing.T) {
-		admin := &models.User{Model: models.Model{ID: owner.ID + 2}, Admin: true}
 		ctx := auth.AddUserToContext(context.Background(), admin)
 		adminLabel := "Admin label"
 		result, err := resolver.SetShareTokenLabel(ctx, share.Value, &adminLabel)
