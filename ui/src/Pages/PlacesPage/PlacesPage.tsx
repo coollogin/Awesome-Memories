@@ -93,7 +93,7 @@ const MapPage = () => {
   )
 }
 
-const configureMapbox =
+export const configureMapbox =
   ({
     mapboxData,
     dispatchMarkerMedia,
@@ -116,6 +116,8 @@ const configureMapbox =
         data: mapboxData?.myMediaGeoJson as never,
         cluster: true,
         clusterRadius: 50,
+        maxzoom: 22,
+        clusterMaxZoom: 22,
         clusterProperties: {
           thumbnail: ['coalesce', ['get', 'thumbnail'], false],
         },
