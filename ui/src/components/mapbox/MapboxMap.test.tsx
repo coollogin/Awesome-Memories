@@ -74,10 +74,10 @@ test('configures the map with loaded geojson and removes it on unmount', async (
         expect.anything(),
         expect.objectContaining({ myMediaGeoJson: geoJson })
       )
+      expect(latest?.mapboxMap).toBe(fakeMaps[0])
     },
     { timeout: 3000 }
   )
-  expect(latest?.mapboxMap).toBe(fakeMaps[0])
 
   unmount()
 

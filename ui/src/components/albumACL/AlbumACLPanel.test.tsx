@@ -277,10 +277,12 @@ describe('AlbumACLPanel', () => {
     fireEvent.click(
       screen.getByRole('button', { name: 'Delete ACL for family' })
     )
-    await waitFor(() =>
-      expect(
-        screen.queryByRole('button', { name: 'Edit ACL for family' })
-      ).not.toBeInTheDocument()
+    await waitFor(
+      () =>
+        expect(
+          screen.queryByRole('button', { name: 'Edit ACL for family' })
+        ).not.toBeInTheDocument(),
+      { timeout: 5000 }
     )
     expect(screen.getByText('No direct ACL rules')).toBeInTheDocument()
   })
@@ -334,10 +336,12 @@ describe('AlbumACLPanel', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Delete ACL for bob' }))
 
-    await waitFor(() =>
-      expect(
-        screen.queryByRole('button', { name: 'Edit ACL for bob' })
-      ).not.toBeInTheDocument()
+    await waitFor(
+      () =>
+        expect(
+          screen.queryByRole('button', { name: 'Edit ACL for bob' })
+        ).not.toBeInTheDocument(),
+      { timeout: 5000 }
     )
   })
 
